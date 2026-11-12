@@ -643,6 +643,10 @@ class LocalAIBrain:
                 "usando reglas locales.",
                 flush=True,
             )
+            try:
+                self._lan_iniciar()
+            except Exception:
+                pass
 
     @staticmethod
     def _model_allowed() -> bool:
@@ -681,6 +685,11 @@ class LocalAIBrain:
             self._enlace_iniciar_vigia()
         except Exception:
             pass
+        # Enlace directo con ASAGI por WiFi / Bluetooth / cable USB (lan.py). Nunca bloquea.
+        try:
+            self._lan_iniciar()
+        except Exception:
+            pass
 
     def generate_local(self, prompt: str, max_tokens: int = 160) -> str:
         eng = getattr(self, "_engine", None)
@@ -690,6 +699,8 @@ class LocalAIBrain:
             return eng.generate(prompt, max_tokens=max_tokens)
         except Exception:
             return ""
+
+    _gen_lock = threading.Lock()          # compartido: un solo motor local
 
     def generate_chat(self, msg: str, history=None, on_token=None) -> str:
         eng = getattr(self, "_engine", None)
@@ -717,6 +728,13 @@ class LocalAIBrain:
             _guia = ""
         if _guia.strip():
             sistema += "\n\nGuia social: " + _guia.strip()
+        try:
+            import recuerdos as _rec
+            _ctx = _rec.Recuerdos().contexto(msg)
+            if _ctx:
+                sistema += "\n\n" + _ctx
+        except Exception:
+            pass
         # (b) Memoria por significado: trae recuerdos relevantes a este mensaje
         #     (no solo las ultimas vueltas). Usa embeddings si hay, si no TF-IDF.
         try:
@@ -737,10 +755,13 @@ class LocalAIBrain:
                 if h and len(h) > 1 and h[1]:
                     messages.append({"role": "assistant", "content": str(h[1])})
         messages.append({"role": "user", "content": msg})
+        # Un solo modelo local: los bots de ASAGI, el equipo y el chat pueden llegar a la vez;
+        # se turnan aqui en vez de pisarse dentro del motor.
         try:
-            if on_token is not None and hasattr(eng, "chat_stream"):
-                return eng.chat_stream(messages, on_token, max_tokens=200)
-            return eng.chat(messages)
+            with self._gen_lock:
+                if on_token is not None and hasattr(eng, "chat_stream"):
+                    return eng.chat_stream(messages, on_token, max_tokens=200)
+                return eng.chat(messages)
         except Exception:
             return ""
 
@@ -777,6 +798,95 @@ class LocalAIBrain:
 
         t = threading.Thread(target=_loop, name="aria-enlace-vigia", daemon=True)
         t.start()
+
+    def _lan_iniciar(self):
+        """Escucha a ASAGI (solo dispositivos con la clave). Si ARIA piensa rapido, contesta en el acto."""
+        if getattr(self, "_lan_srv", None) is not None:
+            return
+        try:
+            import lan as _lan
+        except Exception:
+            return
+        clave = _lan.clave_guardada()          # vacia = espera a que ASAGI se empareje por WiFi
+        if not hasattr(self, "_enlace_nuevos"):
+            self._enlace_nuevos = []
+
+        def _al_recibir(c):
+            if c.get("t") == "nivel":            # ASAGI cuenta su nivel; ARIA responde con el suyo
+                try:
+                    import json as _j
+                    os.makedirs(os.path.join(ARIA_APP, "data"), exist_ok=True)
+                    with open(os.path.join(ARIA_APP, "data", "asagi_nivel.json"), "w", encoding="utf-8") as f:
+                        _j.dump({k: c.get(k) for k in ("nivel", "nombre", "puntaje", "progreso")} | {"ts": int(time.time())}, f)
+                except Exception:
+                    pass
+                try:
+                    import modos as _modos
+                    e = _modos.evolucion_actual()
+                    return {"ok": True, "aria": {"nivel": e["idx"] + 1, "nombre": e["nombre"], "puntaje": e["puntaje"], "progreso": e["progreso"]}}
+                except Exception:
+                    return {"ok": True}
+            if c.get("t") == "estado":           # ASAGI pregunta qué agentes tiene activos ARIA
+                try:
+                    import bots_agenda as _ba
+                    e = _ba.resumen_estado(_ba.Agenda().bots())
+                except Exception:
+                    e = {"activos": 0, "proximo": None, "lista": []}
+                e["ocupada"] = bool(getattr(self, "_gen_lock", None) and self._gen_lock.locked())
+                return {"ok": True, "estado": e}
+            if c.get("t") == "bot":              # un bot de ASAGI piensa con ARIA (sin key en el celular)
+                prompt = str(c.get("prompt", "")).strip()[:6000]
+                if not prompt:
+                    return {"ok": False}
+                res = {}
+
+                def _bot():
+                    try:
+                        res["r"] = self.generate_chat(prompt)
+                    except Exception as exc:
+                        res["e"] = str(exc)
+                hb = threading.Thread(target=_bot, daemon=True)
+                hb.start()
+                hb.join(45.0)                    # el celular espera 50 s para los bots
+                r = str(res.get("r") or "").strip()
+                return {"ok": bool(r), "respuesta": r[:4000]} if r else {"ok": False, "error": res.get("e", "tardó")}
+            texto = str(c.get("texto", "")).strip()
+            if not texto:
+                return {"ok": True}
+            self._enlace_nuevos.append({"de": "asagi", "texto": texto, "via": "lan", "ts": int(time.time())})
+            self._enlace_nuevos = self._enlace_nuevos[-50:]
+            cb = getattr(self, "_enlace_cb", None)
+            if cb:
+                try:
+                    cb()
+                except Exception:
+                    pass
+            out = {}
+
+            def _pensar():
+                try:
+                    out["r"] = self.generate_chat(texto)
+                except Exception:
+                    pass
+            t = threading.Thread(target=_pensar, daemon=True)
+            t.start()
+            t.join(6.0)                     # el celular espera ~8 s; si tarda mas, solo confirma
+            r = str(out.get("r") or "").strip()
+            return {"ok": True, "respuesta": r[:900]} if r else {"ok": True, "recibido": True}
+
+        try:
+            self._lan_srv = _lan.Servidor(clave, _al_recibir)
+
+            def _par(k, cod):
+                _lan.guardar_clave(k)
+                print("[VA] Emparejada con ASAGI por WiFi. Codigo: %s" % cod, flush=True)
+                self._enlace_nuevos.append({"de": "asagi", "texto": "ASAGI emparejada sin cable (codigo %s)" % cod, "via": "lan", "ts": int(time.time())})
+            self._lan_srv.al_emparejar = _par
+            est = self._lan_srv.iniciar()
+            print("[VA] Enlace ASAGI directo: WiFi=%s Bluetooth=%s" % (est.get("wifi"), est.get("bluetooth")), flush=True)
+        except Exception as exc:
+            self._lan_srv = None
+            print("[VA] Enlace ASAGI directo no arranco: %s" % exc, flush=True)
 
     def _enlace_disponible(self):
         if _ENLACE_ADB_OK and _enlace_adb is not None and _enlace_adb.disponible():
@@ -1085,6 +1195,11 @@ class LocalAIBrain:
         }
         _append_jsonl(CONVERSATIONS_FILE, entry)
         self._sem_guardar(user_msg, bot_msg, source)
+        try:                                        # memoria como ciclo: solo hechos que valen la pena
+            import recuerdos as _rec
+            _rec.Recuerdos().observar(user_msg)
+        except Exception:
+            pass
         memory_retain(bot_msg, tipo="experiencias", fuente="sistema", confianza="sistema")
         self.history.append([user_msg, bot_msg])
         if len(self.history) > 200:
@@ -1398,6 +1513,10 @@ class LocalSkills:
             {"id": "rollercoin_play", "name": "Jugar RollerCoin", "category": "automatizacion"},
             {"id": "rollercoin_daily", "name": "RollerCoin diario", "category": "automatizacion"},
             {"id": "rollercoin_sched", "name": "Programar RollerCoin", "category": "automatizacion"},
+            {"id": "rollercoin_engine", "name": "Motor RollerCoin (jugar+estudiar)", "category": "automatizacion"},
+            {"id": "rollercoin_schedule", "name": "Horario RollerCoin", "category": "automatizacion"},
+            {"id": "rollercoin_sigilo", "name": "Nivel de sigilo RollerCoin", "category": "automatizacion"},
+            {"id": "rollercoin_reporte", "name": "Reporte de estudio RollerCoin", "category": "automatizacion"},
             {"id": "aria_browser", "name": "Navegador ARIA", "category": "navegador"},
             {"id": "aria_activities", "name": "Actividades (reels/minijuegos)", "category": "automatizacion"},
             {"id": "social_analysis", "name": "Analisis social", "category": "social"},
@@ -1480,6 +1599,14 @@ class LocalSkills:
             return self._rollercoin_daily(params)
         if skill_id == "rollercoin_sched":
             return self._rollercoin_sched(params)
+        if skill_id == "rollercoin_engine":
+            return self._rollercoin_engine(params)
+        if skill_id == "rollercoin_schedule":
+            return self._rollercoin_schedule(params)
+        if skill_id == "rollercoin_sigilo":
+            return self._rollercoin_sigilo(params)
+        if skill_id == "rollercoin_reporte":
+            return self._rollercoin_reporte(params)
         if skill_id == "aria_browser":
             return self._aria_browser(params)
         if skill_id == "aria_activities":
@@ -1936,6 +2063,108 @@ class LocalSkills:
         if action == "estado":
             return estado()
         return iniciar(params.get("hora", 15))
+
+    def _rollercoin_engine(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_engine import (
+                jugar, jugar_todos_juegos, listar_juegos, explorar,
+                estado_motor, resumen_estudio, listar_juegos_estudio,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "play_all")
+        if action == "play_all":
+            return jugar_todos_juegos(
+                duration_per_game=params.get("duration_per_game"),
+                headless=params.get("headless", True),
+                stealth_level=params.get("stealth_level", 2),
+            )
+        if action == "play":
+            return jugar(
+                action="play",
+                url=params.get("url", "https://rollercoin.com/game/choose_game"),
+                headless=params.get("headless", True),
+                duration=params.get("duration", 10),
+                stealth_level=params.get("stealth_level", 2),
+            )
+        if action == "explore":
+            return explorar(
+                url=params.get("url", "https://rollercoin.com"),
+                headless=params.get("headless", True),
+                stealth_level=params.get("stealth_level", 2),
+            )
+        if action == "list_games":
+            return listar_juegos(
+                headless=params.get("headless", True),
+                stealth_level=params.get("stealth_level", 2),
+            )
+        if action == "estado":
+            return estado_motor()
+        if action == "resumen":
+            return resumen_estudio()
+        if action == "juegos":
+            return {"juegos": listar_juegos_estudio()}
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _rollercoin_schedule(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_schedule import (
+                iniciar, detener, estado, configurar_franjas, configurar_sigilo,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "estado")
+        if action == "iniciar":
+            return iniciar(
+                franjas=params.get("franjas"),
+                activo=params.get("activo", True),
+                nivel_sigilo_inicial=params.get("nivel_sigilo_inicial", 2),
+                subir_sigilo_despues_de_sesiones=params.get("subir_sigilo_despues_de_sesiones", 5),
+            )
+        if action == "detener":
+            return detener()
+        if action == "estado":
+            return estado()
+        if action == "configurar_franjas":
+            return configurar_franjas(params.get("franjas", []))
+        if action == "configurar_sigilo":
+            return configurar_sigilo(params.get("nivel", 2))
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _rollercoin_sigilo(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_engine import (
+                subir_nivel_sigilo, obtener_config_sigilo, estado_motor,
+            )
+            from rollercoin_schedule import configurar_sigilo, estado
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "configurar")
+        if action == "configurar":
+            return configurar_sigilo(params.get("nivel", 2))
+        if action == "subir":
+            nivel_actual = int(estado().get("nivel_sigilo_actual", 2))
+            nuevo = subir_nivel_sigilo(nivel_actual)
+            return configurar_sigilo(nuevo)
+        if action == "config":
+            return {"config": obtener_config_sigilo(params.get("nivel", 2))}
+        if action == "estado":
+            return estado()
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _rollercoin_reporte(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_engine import (
+                estado_motor, resumen_estudio, listar_juegos_estudio,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        return {
+            "motor": estado_motor(),
+            "resumen": resumen_estudio(),
+            "juegos_top": listar_juegos_estudio()[:10],
+            "generado": datetime.now().isoformat(),
+        }
 
     def _discord_memory(self, params: Dict[str, Any]) -> Dict[str, Any]:
         try:
