@@ -1517,6 +1517,10 @@ class LocalSkills:
             {"id": "rollercoin_schedule", "name": "Horario RollerCoin", "category": "automatizacion"},
             {"id": "rollercoin_sigilo", "name": "Nivel de sigilo RollerCoin", "category": "automatizacion"},
             {"id": "rollercoin_reporte", "name": "Reporte de estudio RollerCoin", "category": "automatizacion"},
+            {"id": "google_link", "name": "Vincular cuenta Google", "category": "red"},
+            {"id": "gmail_code", "name": "Codigo Gmail 2FA", "category": "red"},
+            {"id": "rollercoin_login_grabado", "name": "Login RollerCoin grabado", "category": "automatizacion"},
+            {"id": "rollercoin_sesiones", "name": "Sesiones grabadas RollerCoin", "category": "automatizacion"},
             {"id": "aria_browser", "name": "Navegador ARIA", "category": "navegador"},
             {"id": "aria_activities", "name": "Actividades (reels/minijuegos)", "category": "automatizacion"},
             {"id": "social_analysis", "name": "Analisis social", "category": "social"},
@@ -1607,6 +1611,14 @@ class LocalSkills:
             return self._rollercoin_sigilo(params)
         if skill_id == "rollercoin_reporte":
             return self._rollercoin_reporte(params)
+        if skill_id == "google_link":
+            return self._google_link(params)
+        if skill_id == "gmail_code":
+            return self._gmail_code(params)
+        if skill_id == "rollercoin_login_grabado":
+            return self._rollercoin_login_grabado(params)
+        if skill_id == "rollercoin_sesiones":
+            return self._rollercoin_sesiones(params)
         if skill_id == "aria_browser":
             return self._aria_browser(params)
         if skill_id == "aria_activities":
@@ -2165,6 +2177,90 @@ class LocalSkills:
             "juegos_top": listar_juegos_estudio()[:10],
             "generado": datetime.now().isoformat(),
         }
+
+    def _google_link(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from google_link import (
+                solicitar_codigo, esperar_token, obtener_info_usuario,
+                estado_vinculacion, configurar_client_id,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "estado")
+        if action == "configurar_client_id":
+            return configurar_client_id(params.get("client_id", ""))
+        if action == "solicitar_codigo":
+            return solicitar_codigo(params.get("client_id"))
+        if action == "esperar_token":
+            return esperar_token(
+                params.get("device_code", ""),
+                params.get("client_id"),
+                params.get("max_espera", 900),
+            )
+        if action == "info_usuario":
+            return obtener_info_usuario(params.get("access_token", ""))
+        if action == "estado":
+            return estado_vinculacion()
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _gmail_code(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from gmail_code import (
+                buscar_codigos_rollercoin, esperar_codigo_rollercoin,
+                estado_gmail, conectar,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "estado")
+        if action == "buscar_codigos":
+            return buscar_codigos_rollercoin(
+                params.get("email", ""),
+                params.get("app_password", ""),
+                params.get("desde_ts", 0),
+                params.get("limite", 10),
+            )
+        if action == "esperar_codigo":
+            return esperar_codigo_rollercoin(
+                params.get("email", ""),
+                params.get("app_password", ""),
+                params.get("timeout_s", 120),
+                params.get("intervalo_s", 10),
+            )
+        if action == "estado":
+            return estado_gmail()
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _rollercoin_login_grabado(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_daily import login, daily_run
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "login")
+        if action == "login":
+            return login(
+                headless=params.get("headless", True),
+                grabar=params.get("grabar", True),
+                usar_gmail=params.get("usar_gmail", False),
+            )
+        if action == "daily":
+            return daily_run(
+                headless=params.get("headless", True),
+                grabar=params.get("grabar", True),
+                usar_gmail=params.get("usar_gmail", False),
+            )
+        return {"status": "error", "error": "acción desconocida: %s" % action}
+
+    def _rollercoin_sesiones(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from rollercoin_daily import listar_sesiones_grabadas, estado_grabaciones
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "estado")
+        if action == "listar":
+            return {"sesiones": listar_sesiones_grabadas()}
+        if action == "estado":
+            return estado_grabaciones()
+        return {"status": "error", "error": "acción desconocida: %s" % action}
 
     def _discord_memory(self, params: Dict[str, Any]) -> Dict[str, Any]:
         try:
