@@ -1,9 +1,13 @@
 """AI Router - multi-provider AI gateway with automatic failover."""
 import json
 import os
+import socket
+import time
 from dataclasses import dataclass
 from typing import Optional, Dict, List, AsyncGenerator
 import httpx
+
+from backend.eventlog import EventLog, now_ms
 
 
 @dataclass
@@ -22,12 +26,25 @@ class ProviderConfig:
 
 
 class AIRouter:
-    def __init__(self, state_file: str = "ai_router_state.json"):
+    # Health probe cache a NIVEL DE CLASE: se comparte entre instancias.
+    _health_cache: Dict[str, bool] = {}
+    _health_probed_at: float = 0.0
+    _health_source: str = "unavailable"
+
+    def __init__(
+        self,
+        state_file: str = "ai_router_state.json",
+        event_log: Optional[EventLog] = None,
+    ):
         self.state_file = state_file
         self.state = self._load_state()
+        self._state = self.state  # alias para tests existentes
+        self.event_log = event_log
         self.providers: Dict[str, ProviderConfig] = {}
         for p in self.default_providers():
             self.providers[p.name] = p
+        self._providers = list(self.providers.values())  # alias para tests existentes
+        self._health_ttl: float = 60.0  # segundos entre sondeos
 
     def _load_state(self) -> dict:
         if not os.path.exists(self.state_file):
@@ -47,6 +64,10 @@ class AIRouter:
 
     @staticmethod
     def default_providers() -> List[ProviderConfig]:
+        jan_base_url = os.environ.get("JAN_BASE_URL", "http://localhost:1337/v1")
+        jan_model = os.environ.get("JAN_MODEL", "gemma-3-1b-it")
+        jan_timeout = float(os.environ.get("JAN_TIMEOUT", "60.0"))
+        jan_priority = int(os.environ.get("JAN_PRIORITY", "0"))
         return [
             ProviderConfig("groq", "https://api.groq.com/openai/v1", "GROQ_API_KEY", "llama-3.3-70b-versatile", 15.0, 1),
             ProviderConfig("mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", "mistral-small-latest", 20.0, 2),
@@ -56,11 +77,19 @@ class AIRouter:
             ProviderConfig("nvidia", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "meta/llama-3.1-70b-instruct", 30.0, 6),
             ProviderConfig("zai", "https://api.z.ai/v1", "ZAI_API_KEY", "glm-4-plus", 30.0, 7),
             ProviderConfig("local-ollama", "http://localhost:11434/v1", "", "qwen3:4b", 30.0, 0, True),
-            ProviderConfig("jan", "http://localhost:1337/v1", "", "gemma-3-1b-it", 60.0, 0, True),
+            ProviderConfig("jan", jan_base_url, "", jan_model, jan_timeout, jan_priority, True),
         ]
 
     def _get_provider_order(self, context: Optional[dict] = None) -> List[ProviderConfig]:
+        now = time.time()
         providers = [p for p in self.providers.values() if p.enabled]
+        # Excluir proveedores con circuito abierto (circuit_until en el futuro).
+        providers = [
+            p for p in providers
+            if self.state.get("circuit_until", {}).get(p.name, 0) <= now
+        ]
+        # Excluir proveedores marcados como no saludables en el cache de sondeo.
+        providers = [p for p in providers if self._health_cache.get(p.name, True)]
         providers.sort(key=lambda p: p.priority)
         return providers
 
@@ -76,6 +105,77 @@ class AIRouter:
         self.state["circuit_until"][provider] = 0
         self._save_state()
 
+    def _log_event(self, kind: str, **fields: object) -> None:
+        if self.event_log is None:
+            return
+        try:
+            self.event_log.append(kind, **fields)
+        except Exception:
+            pass
+
+    def _probe_provider(self, provider: ProviderConfig) -> bool:
+        """Sonda la salud de un proveedor: prueba conexion TCP al host:puerto."""
+        try:
+            from urllib.parse import urlparse
+            parsed = urlparse(provider.base_url)
+            host = parsed.hostname or "localhost"
+            port = parsed.port or (443 if parsed.scheme == "https" else 80)
+            with socket.create_connection((host, port), timeout=3.0):
+                return True
+        except OSError:
+            return False
+
+    def prime_health(self) -> None:
+        """Fuerza un sondeo completo de todos los proveedores."""
+        self.probe_once(force=True)
+
+    def probe_once(self, force: bool = False) -> None:
+        """Sonda la salud de todos los proveedores una vez.
+
+        Si `force` es False y estamos dentro del TTL, reusa el cache.
+        Los resultados se cachean en `_health_cache` y se usa para excluir
+        proveedores caidos del orden de peticiones.
+        """
+        now = time.time()
+        if not force and self._health_probed_at > 0 and (now - self._health_probed_at) < self._health_ttl:
+            return  # dentro del TTL, no repetir
+
+        previous = dict(self._health_cache)
+        self._health_cache = {}
+        any_measured = False
+        for provider in self.providers.values():
+            healthy = self._probe_provider(provider)
+            self._health_cache[provider.name] = healthy
+            if healthy:
+                any_measured = True
+
+        # Emitir eventos de sonda solo cuando cambia la disponibilidad.
+        if self.event_log is not None:
+            for name, healthy in self._health_cache.items():
+                was_healthy = previous.get(name)
+                if was_healthy is None or was_healthy != healthy:
+                    self._log_event(
+                        "provider.probe",
+                        provider=name,
+                        available=healthy,
+                        outcome="ok" if healthy else "error",
+                        error=None if healthy else "unreachable",
+                        data_source="measured",
+                    )
+
+        self._health_probed_at = now
+        self._health_source = "measured" if any_measured else "unavailable"
+
+    def health_snapshot(self) -> dict:
+        """Retorna un dict con el origen de datos y el estado de cada proveedor."""
+        if self._health_probed_at == 0:
+            self.probe_once(force=True)
+        return {
+            "data_source": self._health_source,
+            "probed_at": self._health_probed_at,
+            "providers": {name: bool(self._health_cache.get(name, True)) for name in self.providers},
+        }
+
     async def generate_response(
         self,
         prompt: str,
@@ -85,17 +185,60 @@ class AIRouter:
         temperature: float = 0.7,
     ) -> AsyncGenerator[str, None]:
         providers = self._get_provider_order(context)
+        session_id = (context or {}).get("session_id") if context else None
+        attempted: List[str] = []
         last_error = None
+        start_ms = now_ms()
         for provider in providers:
+            attempted.append(provider.name)
             try:
+                chunks: List[str] = []
                 async for chunk in self._call_provider(provider, prompt, context, system_prompt, max_tokens, temperature):
+                    chunks.append(chunk)
                     yield chunk
+                full_text = "".join(chunks)
+                latency_ms = round(now_ms() - start_ms, 3)
                 self._record_success(provider.name)
+                self._log_event(
+                    "routing.decision",
+                    session_id=session_id,
+                    provider=provider.name,
+                    model=provider.model,
+                    latency_ms=latency_ms,
+                    tokens=None,
+                    cost_usd=None,
+                    outcome="ok",
+                    data_source="measured",
+                    unmeasured=["tokens", "cost_usd"],
+                    attempted=attempted,
+                )
                 return
             except Exception as e:
                 last_error = str(e)
                 self._record_failure(provider.name, last_error)
+                self._log_event(
+                    "routing.provider_error",
+                    session_id=session_id,
+                    provider=provider.name,
+                    error=last_error,
+                    data_source="measured",
+                )
                 continue
+        latency_ms = round(now_ms() - start_ms, 3)
+        self._log_event(
+            "routing.decision",
+            session_id=session_id,
+            provider="none",
+            model=None,
+            latency_ms=latency_ms,
+            tokens=None,
+            cost_usd=None,
+            outcome="error",
+            error=last_error or "all providers failed",
+            data_source="measured",
+            unmeasured=["tokens", "cost_usd"],
+            attempted=attempted,
+        )
         yield f"[All providers failed. Last error: {last_error}]"
 
     async def _call_provider(self, provider: ProviderConfig, prompt, context, system_prompt, max_tokens, temperature):

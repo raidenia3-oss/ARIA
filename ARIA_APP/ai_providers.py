@@ -25,7 +25,7 @@ class AIProviderManager:
     def __init__(self) -> None:
         self.providers: Dict[str, Dict[str, Any]] = {
             "ollama": {"available": False, "base_url": "http://localhost:11434", "model": "dolphin-2_6-phi-2", "priority": 1},
-            "gemini": {"available": False, "api_key": "", "model": "gemini-2.0-flash", "priority": 3},
+            "gemini": {"available": False, "api_key": "", "model": "gemini-flash-lite-latest", "priority": 3},
             "groq": {"available": False, "api_key": "", "model": "llama-3.3-70b-versatile", "priority": 4},
             "openrouter": {"available": False, "api_key": "", "model": "meta-llama/llama-4-maverick", "priority": 5},
             "huggingface": {"available": False, "api_key": "", "model": "google/gemma-2-9b-it", "priority": 6},
@@ -297,7 +297,7 @@ class AIProviderManager:
 
     def _chat_gemini(self, message: str, history: Optional[List[List[str]]], system_prompt: str) -> Dict[str, Any]:
         api_key = os.environ.get("GEMINI_API_KEY", "")
-        model = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+        model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         contents = []
         if system_prompt:

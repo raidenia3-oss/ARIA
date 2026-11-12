@@ -124,7 +124,7 @@ def _coherence_check_via_jan(text: str, work_id: str = "", character_id: str = "
             return {"provider": "jan", "pass": verdict == "coherent", "note": "validated via jan"}
     except Exception:
         pass
-    return {"provider": "none", "pass": True, "note": "jan not available; skipped validation"}
+    return {"provider": "none", "validated": False, "pass": None, "note": "jan not available; skipped validation"}
 
 
 class AMESyncEngine:
@@ -254,6 +254,7 @@ class AMESyncEngine:
             rejected: List[Dict[str, str]] = []
             log_entries: List[Dict[str, Any]] = []
             coherence_checked = 0
+            coherence_unvalidated = 0
 
             for ev in ordered:
                 valid, reason = _validate_event(ev)
@@ -272,7 +273,13 @@ class AMESyncEngine:
                     text = str(payload.get("content", payload.get("message", "")))
                     verdict = _coherence_check_via_jan(text, work_id, char_id)
                     coherence_checked += 1
-                    if not verdict["pass"]:
+                    # Nuevo contrato: `validated` distingue "jan caido" de "incoherente".
+                    if verdict.get("validated") is False:
+                        # Jan no disponible: no validado, no se rechaza, se cuenta aparte.
+                        coherence_unvalidated += 1
+                        continue
+                    if verdict.get("validated") is True and not verdict.get("pass"):
+                        # Jan validado y dijo incoherente: rechazar.
                         rejected.append({"eventId": event_id, "reason": "incoherent", "validator": verdict["provider"]})
                         log_entries.append({
                             "eventId": event_id,
@@ -309,6 +316,7 @@ class AMESyncEngine:
                 "skipped": len(skipped),
                 "rejected": len(rejected),
                 "coherence_checked": coherence_checked,
+                "coherence_unvalidated": coherence_unvalidated,
                 "skipped_details": skipped[:20],
                 "rejected_details": rejected[:20],
             }
