@@ -39,10 +39,10 @@ class AIProviderManager:
         self._circuit_breaker: Dict[str, Dict[str, Any]] = {}
         self._latency_history: Dict[str, List[float]] = {}
         self._migration_plan = {
-            "phase_1_external_apis": ["gemini", "groq", "openrouter"],
+            "phase_1_external_apis": ["gemini", "groq"],
             "phase_2_local_model": "Qwen/Qwen2.5-0.5B-Instruct",
             "phase_3_fine_tuned": "fine-tuned-ame",
-            "fallback_chain": ["ollama", "huggingface_free", "gemini", "groq", "openrouter", "huggingface", "local_openai", "local"],
+            "fallback_chain": ["ollama", "huggingface_free", "gemini", "groq", "huggingface", "local_openai", "local"],
             "description": "Ollama local primero (dolphin-2_6-phi-2 sin censura), luego HF Inference API (free tier), luego APIs externas.",
         }
 
