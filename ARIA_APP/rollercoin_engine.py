@@ -272,6 +272,7 @@ def _jugar_con_stealth(accion: str, url: str, headless: bool, duration: int,
             kwargs = _stealth_kwargs(stealth_level)
             res = _list_games(headless=kwargs["headless"])
             texto = json.dumps(res.get("games", []))[:500]
+            juegos = res.get("games", [])
             if res.get("status") != "ok":
                 error = res.get("error")
                 status = "error"
@@ -290,9 +291,13 @@ def _jugar_con_stealth(accion: str, url: str, headless: bool, duration: int,
 
     _registrar_sesion(accion, juego, duracion_s, clicks, recompensa,
                       stealth_level, headless, status, error)
-    return {"status": status, "juego": juego, "clicks": clicks,
-            "recompensa": recompensa, "duracion_s": round(duracion_s, 2),
-            "stealth_level": stealth_level, "error": error}
+    resultado = {"status": status, "juego": juego, "clicks": clicks,
+                 "recompensa": recompensa, "duracion_s": round(duracion_s, 2),
+                 "stealth_level": stealth_level, "error": error}
+    if accion == "list_games" and juegos:
+        resultado["juegos"] = juegos
+        resultado["count"] = len(juegos)
+    return resultado
 
 
 # ---------------------------------------------------------------------------
