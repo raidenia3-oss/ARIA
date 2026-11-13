@@ -677,8 +677,18 @@ class LocalAIBrain:
                 self._model_loaded = False
                 print("[VA] Cerebro local fallo al cargar: %s" % exc, flush=True)
 
-        # Run synchronously to avoid race with PyQt5 UI thread
-        _bg()
+        # En segundo plano: antes se cargaba aquí mismo y ARIA no aparecía (o aparecía congelada)
+        # hasta terminar de leer ~1 GB de modelo. llama_cpp ya viene pre-importado desde aria_main,
+        # así que cargarlo en un hilo no choca con las DLL de PyQt5. chat() espera la carga si hace falta.
+        import threading as _th
+        self._carga_lista = _th.Event()
+
+        def _bg_y_avisar():
+            try:
+                _bg()
+            finally:
+                self._carga_lista.set()
+        _th.Thread(target=_bg_y_avisar, name="aria-carga-modelo", daemon=True).start()
 
         # Vigia del enlace ASAGI (daemon, cada 5 min). Nunca bloquea el arranque.
         try:
@@ -728,6 +738,13 @@ class LocalAIBrain:
             _guia = ""
         if _guia.strip():
             sistema += "\n\nGuia social: " + _guia.strip()
+        try:
+            import personajes as _pj
+            _tp = _pj.contexto(msg)
+            if _tp:
+                sistema += "\n\n" + _tp
+        except Exception:
+            pass
         try:
             import recuerdos as _rec
             _ctx = _rec.Recuerdos().contexto(msg)
@@ -826,6 +843,31 @@ class LocalAIBrain:
                     return {"ok": True, "aria": {"nivel": e["idx"] + 1, "nombre": e["nombre"], "puntaje": e["puntaje"], "progreso": e["progreso"]}}
                 except Exception:
                     return {"ok": True}
+            if c.get("t") == "personaje":        # ASAGI aprendió un personaje nuevo: ARIA también lo aprende
+                try:
+                    import personajes as _pj
+                    d = c.get("p") or {}
+                    if isinstance(d, dict) and d.get("nombre") and isinstance(d.get("tacticas"), list) and d["tacticas"]:
+                        d = dict(d, id=_pj.slug(d.get("id") or d["nombre"]))
+                        if not _pj.buscar(_pj.cargar(), d["nombre"]):
+                            _pj.guardar(d)
+                        return {"ok": True}
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
+                return {"ok": False}
+            if c.get("t") == "correo":           # ASAGI pide el último resumen del correo (nunca correos completos)
+                try:
+                    import correo as _co
+                    u = _co.ultimo()
+                    return {"ok": True, "correo": u} if u else {"ok": True, "correo": None}
+                except Exception:
+                    return {"ok": False}
+            if c.get("t") == "personajes":       # ASAGI pide los personajes que ARIA aprendió
+                try:
+                    import personajes as _pj
+                    return {"ok": True, "lista": [x for x in _pj.cargar() if x.get("creado")][-4:]}   # solo los creados (cabe en 64 KB)
+                except Exception:
+                    return {"ok": False}
             if c.get("t") == "estado":           # ASAGI pregunta qué agentes tiene activos ARIA
                 try:
                     import bots_agenda as _ba
@@ -1158,6 +1200,9 @@ class LocalAIBrain:
                 return {"response": sk, "provider": "local", "source": "skill"}
 
         # 3. Cerebro local (llama.cpp) en formato chat (ChatML)
+        ev = getattr(self, "_carga_lista", None)
+        if not self._model_loaded and ev is not None and not ev.is_set():
+            ev.wait(120)            # el modelo aún carga: esperar (corre en el hilo del chat, no congela la ventana)
         if self._model_loaded:
             if self._es_pedido_codigo(msg):
                 cod = self._programar(msg)

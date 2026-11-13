@@ -6,6 +6,8 @@ ARIA_APP/data/rollercoin_login_recordings/ para revisoria posterior.
 
 Regla v2: 100% local, sin servidor, sin puerto, sin dependencias nuevas.
 Usa Playwright (ya instalado) y stdlib solo.
+
+Integracion con rollercoin_google.py: prioriza 'Log in With Google' (sin contraseñas).
 """
 
 import os
@@ -21,7 +23,7 @@ RECORDINGS_DIR = os.path.join(
 
 
 def _credenciales():
-    """Obtiene email/password de RollerCoin desde vault o entorno."""
+    """Obtiene email/password de RollerCoin desde vault o entorno (fallback)."""
     email = os.environ.get("ROLLERCOIN_EMAIL", "").strip()
     password = os.environ.get("ROLLERCOIN_PASSWORD", "").strip()
     try:
@@ -128,15 +130,93 @@ def _esperar_codigo_gmail(email, app_password, timeout_s=120) -> Optional[str]:
 def login(headless=True, grabar=True, usar_gmail=False) -> Dict[str, Any]:
     """Login en RollerCoin via Playwright con grabacion completa del proceso.
 
+    Prioridad:
+      1. Si hay sesion Google guardada (rollercoin_google.estado() == ok):
+         usa abrir_contexto() -> no necesita email/password ni 2FA.
+      2. Si no hay sesion Google: avisa para que el usuario haga 'conecta rollercoin'.
+      3. Fallback: login con email/password (credenciales en vault/env) + grabacion.
+
     Parametros:
       - headless: ejecutar sin ventana visible
       - grabar: guardar capturas y HTML de cada paso
-      - usar_gmail: si True, intenta leer el codigo 2FA de Gmail automaticamente
+      - usar_gmail: si True, intenta leer el codigo 2FA de Gmail automaticamente (solo en fallback)
     """
+    # 1. Verificar si hay sesion Google activa
+    try:
+        import rollercoin_google as _rg
+        estado_google = _rg.estado()
+        if estado_google.get("status") == "ok":
+            # Hay sesion Google: usar abrir_contexto y verificar
+            from playwright.sync_api import sync_playwright
+            dir_sesion = _crear_dir_sesion() if grabar else None
+            pasos = []
+
+            def registrar_paso(page, nombre):
+                if not grabar:
+                    return
+                p = _guardar_paso(page, dir_sesion, nombre)
+                h = _guardar_html(page, dir_sesion, nombre)
+                pasos.append({"paso": nombre, "screenshot": p, "html": h, "ts": time.time()})
+
+            try:
+                with sync_playwright() as p:
+                    ctx = _rg.abrir_contexto(p, headless=headless)
+                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+
+                    page.goto("https://rollercoin.com", timeout=30000)
+                    page.wait_for_load_state("domcontentloaded", timeout=15000)
+                    registrar_paso(page, "01_home_google")
+
+                    # Verificar que estamos logueados
+                    page.wait_for_timeout(3000)
+                    title = page.title()
+                    url = page.url
+                    registrar_paso(page, "02_estado_final_google")
+
+                    cookies = ctx.cookies()
+                    cookie_file = os.path.join(dir_sesion or os.path.dirname(os.path.abspath(__file__)), "rollercoin_cookies.json")
+                    with open(cookie_file, "w", encoding="utf-8") as f:
+                        json.dump(cookies, f)
+
+                    ctx.close()
+
+                    resumen = {
+                        "email": "google_oauth",
+                        "title": title,
+                        "url": url,
+                        "cookies": len(cookies),
+                        "dir_sesion": dir_sesion,
+                        "pasos": pasos,
+                        "captcha_detectado": False,
+                        "ts": datetime.now().isoformat(),
+                    }
+                    resumen_path = os.path.join(dir_sesion, "resumen.json")
+                    with open(resumen_path, "w", encoding="utf-8") as f:
+                        json.dump(resumen, f, indent=2, ensure_ascii=False)
+
+                    return {
+                        "status": "ok",
+                        "title": title,
+                        "url": url,
+                        "cookies": len(cookies),
+                        "dir_sesion": dir_sesion,
+                        "pasos": len(pasos),
+                        "captcha_detectado": False,
+                        "resumen": resumen_path,
+                        "mensaje": "Sesion Google grabada en %s" % dir_sesion,
+                    }
+            except Exception as exc:
+                return {"status": "error", "error": str(exc), "dir_sesion": dir_sesion}
+
+    except Exception:
+        pass
+
+    # 2. No hay sesion Google: avisar al usuario
     email, password = _credenciales()
     if not email or not password:
-        return {"status": "error", "error": "sin credenciales (vault o ROLLERCOIN_EMAIL/PASSWORD)"}
+        return {"status": "sin_sesion", "error": "RollerCoin no conectado. Di «conecta rollercoin» para entrar con Google."}
 
+    # 3. Fallback: login con email/password (grabacion completa)
     try:
         from playwright.sync_api import sync_playwright
     except Exception as exc:
@@ -204,7 +284,6 @@ def login(headless=True, grabar=True, usar_gmail=False) -> Dict[str, Any]:
             captcha_sel = _detectar_captcha(page)
             if captcha_sel:
                 registrar_paso(page, "06_captcha_detectado")
-                # Esperar a que el usuario resuelva el captcha manualmente (no se puede resolver automaticamente)
                 page.wait_for_timeout(10000)
                 registrar_paso(page, "07_despu_captcha")
 

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Automatizacion de RollerCoin con Playwright (anti-deteccion)."""
+"""Automatizacion de RollerCoin con Playwright (anti-deteccion).
+Integracion con rollercoin_google.py: usa 'Log in With Google' si hay sesion guardada.
+"""
 import os
 import random
 import time
@@ -10,7 +12,28 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 STEALTH_ARGS = ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
 
 
+def _get_google_context(headless=True):
+    """Intenta obtener contexto de Playwright con sesion Google (rollercoin_google).
+    Devuelve (playwright, context) o (None, None) si no hay sesion."""
+    try:
+        import rollercoin_google as _rg
+        estado = _rg.estado()
+        if estado.get("status") == "ok":
+            from playwright.sync_api import sync_playwright
+            p = sync_playwright().start()
+            ctx = _rg.abrir_contexto(p, headless=headless)
+            return p, ctx
+    except Exception:
+        pass
+    return None, None
+
+
 def _launch(headless=True):
+    # Primero intenta usar la sesion de Google si existe
+    p, ctx = _get_google_context(headless)
+    if p and ctx:
+        return p, ctx
+    # Fallback: perfil local de Playwright (sin login Google)
     from playwright.sync_api import sync_playwright
     p = sync_playwright().start()
     ctx = p.chromium.launch_persistent_context(
