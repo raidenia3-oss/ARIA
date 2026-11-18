@@ -37,56 +37,74 @@ except Exception:
         resolve_theme = None
 
 # ── Serpentium Color Palette ──────────────────────────────────────────────────
-C_BG_DEEP    = "#0f172a"   # primary deep blue
-C_BG_MID     = "#1e293b"   # mid tone
-C_BG_CARD    = "#1a2342"   # card background
-C_ACCENT     = "#38bdf8"   # cyan accent
-C_SECONDARY  = "#c084fc"   # purple hover
-C_SUCCESS    = "#10b981"   # green
+C_BG_DEEP    = "#131526"   # primary deep blue
+C_BG_MID     = "#1d213c"   # mid tone
+C_BG_CARD    = "#1e223e"   # card background
+C_ACCENT     = "#e5c064"   # cyan accent
+C_SECONDARY  = "#ccc4ff"   # purple hover
+C_SUCCESS    = "#e84f8c"   # green
 C_WARNING    = "#f59e0b"   # orange
-C_TEXT_DIM   = "#94a3b8"   # dim text
-C_TEXT_MAIN  = "#e2e8f0"   # main text
-C_GLOW_CYAN  = QColor(56, 189, 248, 60)
-C_GLOW_PURPLE= QColor(192, 132, 252, 50)
-C_BORDER     = "rgba(56,189,248,0.25)"
-C_BORDER_HOV = "rgba(192,132,252,0.5)"
+C_TEXT_DIM   = "#969ab6"   # dim text
+C_TEXT_MAIN  = "#f3e2b7"   # main text
+C_GLOW_CYAN  = QColor(229, 192, 100, 60)
+C_GLOW_PURPLE= QColor(204, 196, 255, 50)
+C_BORDER     = "rgba(229, 192, 100,0.25)"
+C_BORDER_HOV = "rgba(204, 196, 255,0.5)"
 C_TRANS      = "all 0.3s ease-out"
 
 # Glassmorphism tokens (Neo Glass / Blucap style)
-C_GLASS_BG      = "rgba(15, 23, 42, 0.55)"    # translucent backdrop
+C_GLASS_BG      = "rgba(19, 21, 38, 0.55)"    # translucent backdrop
 C_GLASS_BORDER  = "rgba(255, 255, 255, 0.08)"  # subtle white border
-C_GLASS_GLOW    = "rgba(56, 189, 248, 0.15)"   # accent glow
+C_GLASS_GLOW    = "rgba(229, 192, 100, 0.15)"   # accent glow
 C_BLUR_RADIUS   = 24                                  # backdrop blur px
 C_CORNER_RADIUS = 16                                  # rounded corners
-C_ELEVATION_1   = "0 4px 16px rgba(0,0,0,0.4)"    # shadow depth
-C_ELEVATION_2   = "0 8px 32px rgba(0,0,0,0.5)"
-C_ELEVATION_3   = "0 16px 48px rgba(0,0,0,0.6)"
+C_ELEVATION_1   = "0 4px 16px rgba(0, 0, 0,0.4)"    # shadow depth
+C_ELEVATION_2   = "0 8px 32px rgba(0, 0, 0,0.5)"
+C_ELEVATION_3   = "0 16px 48px rgba(0, 0, 0,0.6)"
 
 # ── Phase 5: Epic Orb + Serpantinum x Caelestia Palette ────────────────────────
 # Orb colors (Serpantinum vibrant)
-C_ORB_BRIGHT    = "#00d4ff"
-C_ORB_BASE      = "#38bdf8"
-C_ORB_DARK      = "#0ea5e9"
-C_ORB_GLOW_1    = "rgba(56, 189, 248, 0.9)"
-C_ORB_GLOW_2    = "rgba(56, 189, 248, 0.6)"
-C_ORB_GLOW_3    = "rgba(56, 189, 248, 0.3)"
-C_ORB_TALKING   = "#00d4ff"
-C_ORB_LEARNING  = "#c084fc"
-C_ORB_ERROR     = "#ef4444"
+C_ORB_BRIGHT    = "#e1b64b"
+C_ORB_BASE      = "#e5c064"
+C_ORB_DARK      = "#e0b546"
+C_ORB_GLOW_1    = "rgba(229, 192, 100, 0.9)"
+C_ORB_GLOW_2    = "rgba(229, 192, 100, 0.6)"
+C_ORB_GLOW_3    = "rgba(229, 192, 100, 0.3)"
+C_ORB_TALKING   = "#e1b64b"
+C_ORB_LEARNING  = "#ccc4ff"
+C_ORB_ERROR     = "#ef87b1"
 # Backgrounds (Serpantinum dark aesthetic)
-C_BG_DARK_0     = "#0a0e27"
-C_BG_DARK_1     = "#0f172a"
-C_BG_DARK_2     = "#141e3f"
-C_BG_GLASS      = "rgba(15, 23, 42, 0.7)"
-# Accents (Serpantinum vibrant)
-C_ACCENT_CYAN_BRIGHT = "#00d4ff"
-C_ACCENT_PURPLE  = "#b066ff"
-C_ACCENT_GREEN   = "#00ff88"
-C_ACCENT_ORANGE  = "#ff6b4a"
+C_BG_DARK_0     = "#101221"
+C_BG_DARK_1     = "#131526"
+C_BG_DARK_2     = "#1b1f38"
+C_BG_GLASS      = "rgba(19, 21, 38, 0.7)"
+# ── Paleta ARIA: Ciel / Gran Sabio / Rafael - Echidna - Iroha Kohinata ─────────
+# Ciel: cian #38bdf8 (informacion, energia fundamental, ojos/visor)
+# Gran Sabio: violeta #a78bfa (sabiduria, analisis, observacion)
+# Rafael: rosa-esmeralda #ec6c9f (transformacion, espada)
+# Echidna: plata #e8edf4 + negro/blanco gótico (pelo blanco largo, vestido gótico)
+# Iroha Kohinata: rosa/blanco #f193b8/#ffffff (audifonos, juguetona picara)
+C_ACCENT      = "#e5c064"   # dorado calido (Gran Sabio Supremo / orb base)
+C_ORB_BASE    = "#e5c064"
+C_ORB_BRIGHT  = "#e1b64b"
+C_ORB_DARK    = "#e0b546"
+C_ORB_GLOW_1  = "rgba(229,192,100,0.9)"
+C_ORB_GLOW_2  = "rgba(229,192,100,0.6)"
+C_ORB_GLOW_3  = "rgba(229,192,100,0.3)"
+C_ORB_TALKING = "#e1b64b"
+C_ORB_LEARNING= "#ccc4ff"
+C_ORB_ERROR   = "#ef87b1"
+C_ACCENT_CYAN_BRIGHT   = "#38bdf8"   # Ciel (cian ojos/visor)
+C_ACCENT_PURPLE        = "#beb3ff"   # Gran Sabio (lila)
+C_ACCENT_GREEN         = "#ec6c9f"   # Rafael (rosa-esmeralda)
+C_ACCENT_ORANGE        = "#f193b8"   # Iroha (rosa-naranja audifonos)
+CYAN                   = "#38bdf8"   # Ciel
+PLATA                  = "#e8edf4"   # Echidna (pelo plata)
+CORE_BG                = "#0a0b12"   # fondo nucleo (gris-negro gótico Echidna)
 # Text (Caelestia readability)
 C_TEXT_PRIMARY   = "#ffffff"
-C_TEXT_SECONDARY = "#cbd5e1"
-C_TEXT_TERTIARY  = "#94a3b8"
+C_TEXT_SECONDARY = "#f0daa3"
+C_TEXT_TERTIARY  = "#969ab6"
 # Global animation timing
 C_EASE_MATERIAL = "cubic-bezier(0.4, 0.0, 0.2, 1)"
 C_TRANS_FAST     = "all 150ms cubic-bezier(0.4, 0.0, 0.2, 1)"
@@ -95,20 +113,20 @@ C_TRANS_SLOW     = "all 300ms cubic-bezier(0.4, 0.0, 0.2, 1)"
 
 # ── Liquid Glass 3-Tier + Aspect Palette (viral, Raphael-Ciel style) ──────────
 # Tier 1: heavy blur (paneles principales, fondo)
-C_GLASS_T1_BG   = "rgba(15, 23, 42, 0.45)"
+C_GLASS_T1_BG   = "rgba(19, 21, 38, 0.45)"
 C_GLASS_T1_BORDER = "rgba(255, 255, 255, 0.06)"
 C_GLASS_T1_BLUR  = 60
 # Tier 2: medium blur (cards, controles)
-C_GLASS_T2_BG   = "rgba(15, 23, 42, 0.35)"
+C_GLASS_T2_BG   = "rgba(19, 21, 38, 0.35)"
 C_GLASS_T2_BORDER = "rgba(255, 255, 255, 0.10)"
 C_GLASS_T2_BLUR  = 30
 # Tier 3: light blur (acentos, botones activos)
-C_GLASS_T3_BG   = "rgba(15, 23, 42, 0.25)"
+C_GLASS_T3_BG   = "rgba(19, 21, 38, 0.25)"
 C_GLASS_T3_BORDER = "rgba(255, 255, 255, 0.14)"
 C_GLASS_T3_BLUR  = 16
 # XOR border trick (borde que se invierte sobre el fondo)
 C_XOR_BORDER    = "rgba(255, 255, 255, 0.16)"
-C_XOR_BORDER_GLOW = "rgba(0, 212, 255, 0.35)"
+C_XOR_BORDER_GLOW = "rgba(225, 182, 75, 0.35)"
 
 # Aspectos del núcleo (controlan colores del orbe y variables globales)
 ASPECT_RGB = {
@@ -118,28 +136,35 @@ ASPECT_RGB = {
     "fused":        (236, 72, 153),   # rose
 }
 ASPECT_GLOW = {
-    "gran_sabio":   "rgba(139, 92, 246, 0.5)",
-    "raphael":      "rgba(16, 185, 129, 0.5)",
-    "ciel":         "rgba(56, 189, 248, 0.5)",
-    "fused":        "rgba(236, 72, 153, 0.5)",
+    "gran_sabio":   "rgba(180, 168, 255, 0.5)",
+    "raphael":      "rgba(232, 79, 140, 0.5)",
+    "ciel":         "rgba(229, 192, 100, 0.5)",
+    "fused":        "rgba(239, 136, 177, 0.5)",
 }
 ASPECT_CORE = {
-    "gran_sabio":   "#8b5cf6",
-    "raphael":      "#10b981",
-    "ciel":         "#38bdf8",
-    "fused":        "#ec4899",
+    "gran_sabio":   "#b4a8ff",
+    "raphael":      "#e84f8c",
+    "ciel":         "#e5c064",
+    "fused":        "#ef88b1",
 }
 
 # Colores de fase (idle/thinking/responding/listening)
 PHASE_COLORS = {
-    "idle":        QColor(56, 189, 248),
+    "idle":        QColor(229, 192, 100),
     "thinking":    QColor(245, 158, 11),
-    "responding":  QColor(0, 212, 255),
-    "listening":   QColor(192, 132, 252),
+    "responding":  QColor(225, 182, 75),
+    "listening":   QColor(204, 196, 255),
 }
 
-# Aspecto activo del núcleo (se mezcla con la fase para el color del orbe)
-_ASPECT_ACTIVE = "ciel"
+# Colores ASAGI (Lieselotte Sherlock - Asagi Aiba - Levi Kazama)
+ASAGI_BG       = "#060a14"   # fondo oscuro hacker
+ASAGI_VIOLET   = "#6b21a8"   # Lieselotte Sherlock (detective, deductiva)
+ASAGI_AZUL     = "#2563eb"   # Asagi Aiba (lealtad, compañera cercana)
+ASAGI_AMBAR    = "#f59e0b"   # Levi Kazama (energía alegre, juguetona)
+ASAGI_PLATA    = "#cbd5e1"   # plata (compañera/devota)
+ASAGI_GLOW     = "rgba(56, 189, 248, 0.35)"
+ASAGI_PANEL    = "rgba(13, 20, 38, 0.72)"
+ASAGI_TEXT     = "#e6f1ff"
 
 
 def aspect_color(aspect: str = None, phase: str = None, t: float = 0.4) -> QColor:
@@ -425,7 +450,7 @@ class OrbWidget(QWidget):
         self._orbit_angle = 0.0
         self._evo_ring_phases = [0.0, 0.0, 0.0, 0.0, 0.0]
         self._color = aspect_color("ciel", "idle")
-        self._glow_color = QColor(56, 189, 248, 180)
+        self._glow_color = QColor(229, 192, 100, 180)
         self._aspect = "ciel"
         self._timer = QTimer(self)
         self._timer.timeout.connect(self._update_orb)
@@ -448,10 +473,10 @@ class OrbWidget(QWidget):
         self._state = state
         self._color = aspect_color(self._aspect, state)
         glows = {
-            "idle": QColor(56, 189, 248, 180),
+            "idle": QColor(229, 192, 100, 180),
             "thinking": QColor(245, 158, 11, 180),
-            "responding": QColor(0, 212, 255, 180),
-            "listening": QColor(192, 132, 252, 180),
+            "responding": QColor(225, 182, 75, 180),
+            "listening": QColor(204, 196, 255, 180),
         }
         base = ASPECT_RGB.get(self._aspect, ASPECT_RGB["ciel"])
         self._glow_color = QColor(base[0], base[1], base[2], 180)
@@ -591,7 +616,7 @@ class OrbWidget(QWidget):
             px = cx + 38 * _math.cos(p["angle"])
             py = cy + 38 * _math.sin(p["angle"])
             p_alpha = max(0, int(220 * p["life"]))
-            painter.setBrush(QBrush(QColor(0, 212, 255, p_alpha)))
+            painter.setBrush(QBrush(QColor(225, 182, 75, p_alpha)))
             painter.setPen(Qt.NoPen)
             painter.drawEllipse(int(px) - 2, int(py) - 2, 4, 4)
 
@@ -617,7 +642,7 @@ class OrbWidget(QWidget):
             ex = int(cx + _math.cos(b["angle"]) * (r + b["length"]))
             ey = int(cy + _math.sin(b["angle"]) * (r + b["length"]))
             b_alpha = max(0, int(200 * b["life"]))
-            painter.setPen(QPen(QColor(0, 212, 255, b_alpha), 2))
+            painter.setPen(QPen(QColor(225, 182, 75, b_alpha), 2))
             painter.setBrush(Qt.NoBrush)
             painter.drawLine(bx, by, ex, ey)
 
@@ -628,7 +653,7 @@ class OrbWidget(QWidget):
             blink = _math.sin(self._blink_phase)
             eye_h = max(1, int(r * 0.20 * (1 - abs(blink))))
             eye_y = cy - r//4
-            painter.setBrush(QBrush(QColor(5, 8, 22, 230)))
+            painter.setBrush(QBrush(QColor(9, 10, 18, 230)))
             painter.drawRoundedRect(cx - r//3, eye_y - eye_h//2, r//3*2, eye_h, r//6, r//6)
             painter.setBrush(QBrush(QColor(255, 255, 255, 210)))
             painter.drawEllipse(cx - r//6, eye_y - 2, 4, 4)
@@ -698,10 +723,10 @@ class AutonomyStrip(QWidget):
         self.wake_btn.setFixedSize(28, 22)
         self.wake_btn.setToolTip("Espabilarla (una vuelta del runtime)")
         self.wake_btn.setStyleSheet(
-            f"QPushButton {{ background: rgba(15, 23, 42, 0.6); color: {C_ACCENT_CYAN_BRIGHT};"
+            f"QPushButton {{ background: rgba(19, 21, 38, 0.6); color: {C_ACCENT_CYAN_BRIGHT};"
             f" border: 1px solid {C_GLASS_BORDER}; border-radius: 6px; font-size: 11px;"
             f"  }}"
-            f"QPushButton:hover {{ background: rgba(56, 189, 248, 0.25);"
+            f"QPushButton:hover {{ background: rgba(229, 192, 100, 0.25);"
             f" border-color: {C_ACCENT_CYAN_BRIGHT}; }}"
         )
         self.wake_btn.clicked.connect(self._wake)
@@ -813,7 +838,7 @@ class ChatWindow(QMainWindow):
         central = QWidget()
         central.setStyleSheet(f"""
             QWidget {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                stop:0 {C_BG_DARK_0}, stop:0.5 {C_BG_DARK_1}, stop:1 #050816); }}
+                stop:0 {C_BG_DARK_0}, stop:0.5 {C_BG_DARK_1}, stop:1 #090a12); }}
             QPushButton {{
                 background: {C_GLASS_T3_BG};
                 color: {C_TEXT_PRIMARY}; border: 1px solid {C_GLASS_T3_BORDER}; border-radius: 8px;
@@ -872,7 +897,7 @@ class ChatWindow(QMainWindow):
         header.setContentsMargins(0, 0, 0, 0)
         # Logo glyph
         logo = QLabel("◆")
-        logo.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 20px; font-weight: bold; text-shadow: 0 0 8px rgba(0,212,255,0.6);")
+        logo.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 20px; font-weight: bold; text-shadow: 0 0 8px rgba(225, 182, 75,0.6);")
         header.addSpacing(4)
         header.addWidget(logo)
         title = QLabel("ARIA OS v4.0")
@@ -893,22 +918,22 @@ class ChatWindow(QMainWindow):
         self.theme_btn.setToolTip("Cambiar tema (Ctrl+T)")
         self.theme_btn.setStyleSheet(f"""
             QPushButton {{
-                background: rgba(15, 23, 42, 0.6);
+                background: rgba(19, 21, 38, 0.6);
                 color: {C_ACCENT_PURPLE};
-                border: 1px solid rgba(176, 102, 255, 0.3);
+                border: 1px solid rgba(190, 179, 255, 0.3);
                 border-radius: 8px;
                 font-size: 14px;
                 
             }}
             QPushButton:hover {{
-                background: rgba(176, 102, 255, 0.2);
+                background: rgba(190, 179, 255, 0.2);
                 border-color: {C_ACCENT_PURPLE};
                 
                 
             }}
             QPushButton:active {{
                 
-                background: rgba(176, 102, 255, 0.3);
+                background: rgba(190, 179, 255, 0.3);
             }}
         """)
         self.theme_btn.clicked.connect(self._open_theme_picker)
@@ -919,22 +944,22 @@ class ChatWindow(QMainWindow):
         self.control_btn.setToolTip("Control Center (Ctrl+,)")
         self.control_btn.setStyleSheet(f"""
             QPushButton {{
-                background: rgba(15, 23, 42, 0.6);
+                background: rgba(19, 21, 38, 0.6);
                 color: {C_ACCENT_CYAN_BRIGHT};
-                border: 1px solid rgba(0, 212, 255, 0.3);
+                border: 1px solid rgba(225, 182, 75, 0.3);
                 border-radius: 8px;
                 font-size: 14px;
                 
             }}
             QPushButton:hover {{
-                background: rgba(0, 212, 255, 0.2);
+                background: rgba(225, 182, 75, 0.2);
                 border-color: {C_ACCENT_CYAN_BRIGHT};
                 
                 
             }}
             QPushButton:active {{
                 
-                background: rgba(0, 212, 255, 0.3);
+                background: rgba(225, 182, 75, 0.3);
             }}
         """)
         self.control_btn.clicked.connect(self._open_control_center)
@@ -986,18 +1011,18 @@ class ChatWindow(QMainWindow):
         header.addWidget(self.memory_btn)
         min_btn = QPushButton("_")
         min_btn.setFixedSize(26, 26)
-        min_btn.setStyleSheet(f"background: rgba(15, 23, 42, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; font-weight: bold; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
+        min_btn.setStyleSheet(f"background: rgba(19, 21, 38, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; font-weight: bold; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
         min_btn.clicked.connect(self.showMinimized)
         header.addWidget(min_btn)
         close_btn = QPushButton("✕")
         close_btn.setFixedSize(26, 26)
-        close_btn.setStyleSheet(f"background: rgba(15, 23, 42, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
+        close_btn.setStyleSheet(f"background: rgba(19, 21, 38, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
         close_btn.clicked.connect(self.close)
         header.addWidget(close_btn)
         help_btn = QPushButton("?")
         help_btn.setFixedSize(26, 26)
         help_btn.setToolTip("Atajos de teclado (F1)")
-        help_btn.setStyleSheet(f"background: rgba(15, 23, 42, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
+        help_btn.setStyleSheet(f"background: rgba(19, 21, 38, 0.6); color: {C_TEXT_TERTIARY}; font-size: 14px; border-radius: 6px; border: 1px solid {C_GLASS_BORDER}; ")
         help_btn.clicked.connect(self._show_shortcuts)
         header.addWidget(help_btn)
         layout.addLayout(header)
@@ -1064,14 +1089,14 @@ class ChatWindow(QMainWindow):
             QPushButton {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
                     stop:0 {C_ACCENT_CYAN_BRIGHT}, stop:1 {C_ACCENT_PURPLE});
-                color: #0f172a; border: none; border-radius: 8px;
+                color: #131526; border: none; border-radius: 8px;
                 font-weight: bold; font-size: 12px; font-family: 'Consolas', monospace;
                 
                 
             }}
             QPushButton:hover {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 #7dd3fc, stop:1 #a855f7);
+                    stop:0 #ebd089, stop:1 #b1a4ff);
                 
                 
             }}
@@ -1086,13 +1111,13 @@ class ChatWindow(QMainWindow):
         clear_btn = QPushButton("✕ Limpiar")
         clear_btn.setFixedWidth(70)
         clear_btn.setFixedHeight(36)
-        clear_btn.setStyleSheet(f"QPushButton {{ background: rgba(15, 23, 42, 0.6); color: {C_TEXT_TERTIARY}; border: 1px solid {C_GLASS_BORDER}; border-radius: 6px; font-size: 10px; font-family: Consolas, monospace;  }} QPushButton:hover {{ background: rgba(239, 68, 68, 0.3); color: #fca5a5; border-color: #ef4444; }}")
+        clear_btn.setStyleSheet(f"QPushButton {{ background: rgba(19, 21, 38, 0.6); color: {C_TEXT_TERTIARY}; border: 1px solid {C_GLASS_BORDER}; border-radius: 6px; font-size: 10px; font-family: Consolas, monospace;  }} QPushButton:hover {{ background: rgba(239, 135, 177, 0.3); color: #f7c2d7; border-color: #ef87b1; }}")
         clear_btn.clicked.connect(self._clear_chat)
         input_row.addWidget(clear_btn)
         export_btn = QPushButton("↓ Exportar")
         export_btn.setFixedWidth(70)
         export_btn.setFixedHeight(36)
-        export_btn.setStyleSheet(f"QPushButton {{ background: rgba(15, 23, 42, 0.6); color: {C_TEXT_TERTIARY}; border: 1px solid {C_GLASS_BORDER}; border-radius: 6px; font-size: 10px; font-family: Consolas, monospace;  }} QPushButton:hover {{ background: rgba(56, 189, 248, 0.3); color: {C_ACCENT_CYAN_BRIGHT}; border-color: {C_ACCENT_CYAN_BRIGHT}; }}")
+        export_btn.setStyleSheet(f"QPushButton {{ background: rgba(19, 21, 38, 0.6); color: {C_TEXT_TERTIARY}; border: 1px solid {C_GLASS_BORDER}; border-radius: 6px; font-size: 10px; font-family: Consolas, monospace;  }} QPushButton:hover {{ background: rgba(229, 192, 100, 0.3); color: {C_ACCENT_CYAN_BRIGHT}; border-color: {C_ACCENT_CYAN_BRIGHT}; }}")
         export_btn.clicked.connect(self._export_chat)
         input_row.addWidget(export_btn)
         layout.addLayout(input_row)
@@ -1113,7 +1138,7 @@ class ChatWindow(QMainWindow):
         v.setSpacing(6)
 
         lbl = QLabel("◇ Skills")
-        lbl.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 12px; font-weight: bold; font-family: 'Segoe UI'; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid rgba(56, 189, 248, 0.1);")
+        lbl.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 12px; font-weight: bold; font-family: 'Segoe UI'; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid rgba(229, 192, 100, 0.1);")
         v.addWidget(lbl)
 
         scroll = QScrollArea()
@@ -1157,7 +1182,7 @@ class ChatWindow(QMainWindow):
             }}
             QPushButton:checked {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 rgba(56, 189, 248, 0.45), stop:1 rgba(176, 102, 255, 0.35));
+                    stop:0 rgba(229, 192, 100, 0.45), stop:1 rgba(190, 179, 255, 0.35));
                 color: {C_TEXT_PRIMARY};
                 border-color: {C_ACCENT_CYAN_BRIGHT};
                 
@@ -1196,7 +1221,7 @@ class ChatWindow(QMainWindow):
                 font-family: 'Consolas', monospace;
             }}
             QPushButton:!checked {{
-                background: rgba(30, 41, 59, 0.8);
+                background: rgba(29, 33, 60, 0.8);
                 color: {C_TEXT_DIM};
                 border: 1px solid {C_BORDER};
             }}
@@ -1438,7 +1463,7 @@ class ChatWindow(QMainWindow):
         except Exception:
             self._lecciones_actuales = []
         self.msg_input.clear()
-        self._append_chat("Tú", text, "#38bdf8")
+        self._append_chat("Tú", text, "#e5c064")
         self.orb.set_state("thinking")
         self.status_label.setText("● Pensando...")
         self.status_label.setStyleSheet("color: #f59e0b; font-size: 11px;")
@@ -1492,9 +1517,9 @@ class ChatWindow(QMainWindow):
         # Escape HTML first
         t = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
         # Code blocks ```...```
-        t = re.sub(r'```(\w*)\n?(.*?)```', r'<pre style="background:rgba(30,41,59,0.9); padding:8px; border-radius:6px; overflow-x:auto; font-size:10px; color:#7dd3fc;"><code>\2</code></pre>', t, flags=re.DOTALL)
+        t = re.sub(r'```(\w*)\n?(.*?)```', r'<pre style="background:rgba(29, 33, 60,0.9); padding:8px; border-radius:6px; overflow-x:auto; font-size:10px; color:#ebd089;"><code>\2</code></pre>', t, flags=re.DOTALL)
         # Inline code `...`
-        t = re.sub(r'`([^`]+)`', r'<code style="background:rgba(30,41,59,0.7); padding:1px 4px; border-radius:3px; color:#7dd3fc;">\1</code>', t)
+        t = re.sub(r'`([^`]+)`', r'<code style="background:rgba(29, 33, 60,0.7); padding:1px 4px; border-radius:3px; color:#ebd089;">\1</code>', t)
         # Bold **...**
         t = re.sub(r'\*\*(.+?)\*\*', r'<b style="color:' + C_TEXT_MAIN + ';">\1</b>', t)
         # Italic *...*
@@ -1526,7 +1551,7 @@ class ChatWindow(QMainWindow):
             text = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
         border_glow = "0 0 8px " + color + "40" if sender != "Tú" else "none"
         align = "flex-end" if sender == "Tú" else "flex-start"
-        bg = "rgba(56, 189, 248, 0.15)" if sender == "Tú" else "rgba(15, 23, 42, 0.5)"
+        bg = "rgba(229, 192, 100, 0.15)" if sender == "Tú" else "rgba(19, 21, 38, 0.5)"
         self.chat_history.append(
             "<div style='margin:6px 0; display:flex; justify-content:" + align + ";'>"
             "<div style='max-width:75%; padding:10px 12px; border-radius:12px; "
@@ -1550,15 +1575,15 @@ class ChatWindow(QMainWindow):
         # Skeleton bars with animated pulse
         self.chat_history.append(
             "<div id='skeleton_" + str(int(time.time()*1000)) + "' style='margin:6px 0; padding:8px 10px; "
-            "background:rgba(15,23,42,0.5); border-left:3px solid " + C_ACCENT + "; border-radius:4px; "
+            "background:rgba(19, 21, 38,0.5); border-left:3px solid " + C_ACCENT + "; border-radius:4px; "
             "'>"
             "<span style='color:" + C_ACCENT + "; font-weight:bold; font-family:Consolas,monospace;'>ARIA</span> "
             "<span style='color:" + C_TEXT_DIM + "; font-size:9px; font-family:Consolas,monospace;'>[" + ts + "]</span>"
             + meta_html +
             "<br><div style='margin-top:6px;'>"
-            "<div class='skel-bar' style='height:8px; width:80%; background:linear-gradient(90deg, rgba(56,189,248,0.15), rgba(56,189,248,0.4), rgba(56,189,248,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
-            "<div class='skel-bar' style='height:8px; width:60%; background:linear-gradient(90deg, rgba(56,189,248,0.15), rgba(56,189,248,0.4), rgba(56,189,248,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
-            "<div class='skel-bar' style='height:8px; width:45%; background:linear-gradient(90deg, rgba(56,189,248,0.15), rgba(56,189,248,0.4), rgba(56,189,248,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
+            "<div class='skel-bar' style='height:8px; width:80%; background:linear-gradient(90deg, rgba(229, 192, 100,0.15), rgba(229, 192, 100,0.4), rgba(229, 192, 100,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
+            "<div class='skel-bar' style='height:8px; width:60%; background:linear-gradient(90deg, rgba(229, 192, 100,0.15), rgba(229, 192, 100,0.4), rgba(229, 192, 100,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
+            "<div class='skel-bar' style='height:8px; width:45%; background:linear-gradient(90deg, rgba(229, 192, 100,0.15), rgba(229, 192, 100,0.4), rgba(229, 192, 100,0.15)); border-radius:4px; margin:4px 0; animation:skelPulse 1.2s ease-in-out infinite;'></div>"
             "</div></div>"
             "<style>"
             "@keyframes skelPulse { 0% { opacity:0.4; } 50% { opacity:0.9; } 100% { opacity:0.4; } }"
@@ -1632,7 +1657,7 @@ class ChatWindow(QMainWindow):
         # Insert placeholder div with id for streaming
         self.chat_history.append(
             "<div style='margin:6px 0; padding:6px 10px; "
-            "background:rgba(15,23,42,0.5); border-left:3px solid " + color + "; border-radius:4px; "
+            "background:rgba(19, 21, 38,0.5); border-left:3px solid " + color + "; border-radius:4px; "
             "box-shadow:" + border_glow + ";'>"
             "<span style='color:" + color + "; font-weight:bold; font-family:Consolas,monospace;'>" + sender + "</span> "
             "<span style='color:" + C_TEXT_DIM + "; font-size:9px; font-family:Consolas,monospace;'>[" + ts + "]</span>"
@@ -1745,7 +1770,7 @@ class ChatWindow(QMainWindow):
         close_btn.setFixedHeight(38)
         close_btn.setStyleSheet(f"""
             QPushButton {{
-                background: rgba(15, 23, 42, 0.6);
+                background: rgba(19, 21, 38, 0.6);
                 color: {C_TEXT_SECONDARY};
                 border: 1px solid {C_GLASS_BORDER};
                 border-radius: 10px;
@@ -1755,7 +1780,7 @@ class ChatWindow(QMainWindow):
                 
             }}
             QPushButton:hover {{
-                background: rgba(56, 189, 248, 0.15);
+                background: rgba(229, 192, 100, 0.15);
                 border-color: {C_ACCENT_CYAN_BRIGHT};
                 color: {C_TEXT_PRIMARY};
                 
@@ -1772,7 +1797,7 @@ class ChatWindow(QMainWindow):
         card.setStyleSheet(f"""
             QWidget {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(15, 23, 42, 0.7), stop:1 rgba(15, 23, 42, 0.4));
+                    stop:0 rgba(19, 21, 38, 0.7), stop:1 rgba(19, 21, 38, 0.4));
                 border: 1px solid {C_GLASS_BORDER};
                 border-radius: 12px;
                 
@@ -1791,10 +1816,10 @@ class ChatWindow(QMainWindow):
         swatch_row = QHBoxLayout()
         swatch1 = QLabel()
         swatch1.setFixedSize(28, 28)
-        swatch1.setStyleSheet(f"background: {primary}; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);")
+        swatch1.setStyleSheet(f"background: {primary}; border-radius: 6px; border: 1px solid rgba(255, 255, 255,0.2);")
         swatch2 = QLabel()
         swatch2.setFixedSize(28, 28)
-        swatch2.setStyleSheet(f"background: {secondary}; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);")
+        swatch2.setStyleSheet(f"background: {secondary}; border-radius: 6px; border: 1px solid rgba(255, 255, 255,0.2);")
         swatch_row.addWidget(swatch1)
         swatch_row.addWidget(swatch2)
         swatch_row.addStretch()
@@ -1810,7 +1835,7 @@ class ChatWindow(QMainWindow):
             QPushButton {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
                     stop:0 {primary}, stop:1 {secondary});
-                color: #0f172a;
+                color: #131526;
                 border: none;
                 border-radius: 8px;
                 font-weight: bold;
@@ -1930,7 +1955,7 @@ class ChatWindow(QMainWindow):
         self._cc_opacity_slider.setTickPosition(QSlider.NoTicks)
         self._cc_opacity_slider.setStyleSheet(f"""
             QSlider::groove {{
-                background: rgba(15, 23, 42, 0.6);
+                background: rgba(19, 21, 38, 0.6);
                 height: 6px;
                 border-radius: 3px;
             }}
@@ -1961,7 +1986,7 @@ class ChatWindow(QMainWindow):
             QPushButton {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
                     stop:0 {C_ACCENT_CYAN_BRIGHT}, stop:1 {C_ACCENT_PURPLE});
-                color: #0f172a;
+                color: #131526;
                 border: none;
                 border-radius: 10px;
                 font-weight: bold;
@@ -2008,10 +2033,10 @@ class ChatWindow(QMainWindow):
         v = QVBoxLayout(dlg)
         search = QLineEdit()
         search.setPlaceholderText(' Buscar comando o skill...')
-        search.setStyleSheet('QLineEdit { background: rgba(15, 23, 42, 0.8); color: ' + C_TEXT_MAIN + '; border: 1px solid ' + C_GLASS_BORDER + '; border-radius: 8px; padding: 10px; font-family: Consolas, monospace; }')
+        search.setStyleSheet('QLineEdit { background: rgba(19, 21, 38, 0.8); color: ' + C_TEXT_MAIN + '; border: 1px solid ' + C_GLASS_BORDER + '; border-radius: 8px; padding: 10px; font-family: Consolas, monospace; }')
         v.addWidget(search)
         list_w = QListWidget()
-        list_w.setStyleSheet('QListWidget { background: transparent; border: none; } QListWidget::item::selected { background: rgba(56, 189, 248, 0.2); }')
+        list_w.setStyleSheet('QListWidget { background: transparent; border: none; } QListWidget::item::selected { background: rgba(229, 192, 100, 0.2); }')
         v.addWidget(list_w)
         commands = [
             ('Busqueda web', 'web.search'),
@@ -2118,7 +2143,7 @@ class ChatWindow(QMainWindow):
             v.addWidget(item)
         close_btn = QPushButton("Close")
         close_btn.setFixedHeight(32)
-        close_btn.setStyleSheet("QPushButton { background: " + C_ACCENT + "; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; font-family: Consolas, monospace; }")
+        close_btn.setStyleSheet("QPushButton { background: " + C_ACCENT + "; color: #131526; border: none; border-radius: 8px; font-weight: bold; font-family: Consolas, monospace; }")
         close_btn.clicked.connect(dlg.accept)
         v.addWidget(close_btn)
         dlg.exec_()
@@ -2335,27 +2360,27 @@ class OverlayOrb(QWidget):
 
         # State-specific color
         state_colors = {
-            "idle": QColor(56, 189, 248),
+            "idle": QColor(229, 192, 100),
             "thinking": QColor(245, 158, 11),
-            "responding": QColor(0, 212, 255),
-            "listening": QColor(192, 132, 252),
+            "responding": QColor(225, 182, 75),
+            "listening": QColor(204, 196, 255),
         }
-        orb_color = state_colors.get(self._state, QColor(56, 189, 248))
+        orb_color = state_colors.get(self._state, QColor(229, 192, 100))
 
         # ── Layer 7: Pulse Ring (expanding outward, 2.0s ease-out) ──
         pulse_r = int(r + 30 * pulse_phase)
         pulse_alpha = max(0, int(60 * (1.0 - pulse_phase)))
-        painter.setBrush(QBrush(QColor(56, 189, 248, pulse_alpha)))
+        painter.setBrush(QBrush(QColor(229, 192, 100, pulse_alpha)))
         painter.drawEllipse(cx - pulse_r, cy - pulse_r, pulse_r*2, pulse_r*2)
 
         # ── Layer 6: Outer Halo (breathing 3s) ──
         halo_r = r + 18
         halo_alpha = int(40 + 15 * ((1 + math.sin(phase * 2)) / 2))
-        painter.setBrush(QBrush(QColor(56, 189, 248, halo_alpha)))
+        painter.setBrush(QBrush(QColor(229, 192, 100, halo_alpha)))
         painter.drawEllipse(cx - halo_r, cy - halo_r, halo_r*2, halo_r*2)
 
         # ── Layer 5: Orbit Ring (rotating 4s linear) ──
-        painter.setPen(QPen(QColor(56, 189, 248, 120), 1))
+        painter.setPen(QPen(QColor(229, 192, 100, 120), 1))
         painter.setBrush(Qt.NoBrush)
         painter.save()
         painter.translate(cx, cy)
@@ -2370,21 +2395,21 @@ class OverlayOrb(QWidget):
             px = cx + 32 * math.cos(pa)
             py = cy + 32 * math.sin(pa)
             p_alpha = int(180 + 75 * ((1 + math.sin(phase * 3 + i)) / 2))
-            painter.setBrush(QBrush(QColor(0, 212, 255, p_alpha)))
+            painter.setBrush(QBrush(QColor(225, 182, 75, p_alpha)))
             painter.setPen(Qt.NoPen)
             painter.drawEllipse(int(px) - 1, int(py) - 1, 3, 3)
 
         # ── Layer 3: Core Glow (breathing 1.5s) ──
         glow_r = r + 8
         core_alpha = int(80 + 30 * ((1 + math.sin(phase * 4)) / 2))
-        painter.setBrush(QBrush(QColor(56, 189, 248, core_alpha)))
+        painter.setBrush(QBrush(QColor(229, 192, 100, core_alpha)))
         painter.drawEllipse(cx - glow_r, cy - glow_r, glow_r*2, glow_r*2)
 
         # ── Layer 2: Solid Sphere (radial gradient, state-colored) ──
         gradient = QRadialGradient(cx, cy, 0, cx, cy, r)
-        gradient.setColorAt(0, QColor(125, 211, 252))
+        gradient.setColorAt(0, QColor(235, 208, 137))
         gradient.setColorAt(0.5, orb_color)
-        gradient.setColorAt(1, QColor(0, 150, 200))
+        gradient.setColorAt(1, QColor(220, 171, 46))
         painter.setBrush(QBrush(gradient))
         painter.drawEllipse(cx - r, cy - r, r*2, r*2)
 
@@ -2398,7 +2423,7 @@ class OverlayOrb(QWidget):
                 ex = int(cx + math.cos(ba) * (r + 18))
                 ey = int(cy + math.sin(ba) * (r + 18))
                 b_alpha = int(150 * (1 - pulse_phase))
-                painter.setPen(QPen(QColor(0, 212, 255, max(0, b_alpha)), 1))
+                painter.setPen(QPen(QColor(225, 182, 75, max(0, b_alpha)), 1))
                 painter.setBrush(Qt.NoBrush)
                 painter.drawLine(bx, by, ex, ey)
 
@@ -2571,8 +2596,8 @@ class EvolutionPanel(QWidget):
         self.sac_btn.setStyleSheet(f"""
             QPushButton {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-                    stop:0 {C_ACCENT_ORANGE}, stop:1 #ef4444);
-                color: #0f172a;
+                    stop:0 {C_ACCENT_ORANGE}, stop:1 #ef87b1);
+                color: #131526;
                 border: none;
                 border-radius: 10px;
                 font-weight: bold;
@@ -2760,7 +2785,7 @@ class MemoryPanel(QWidget):
                 border-color: {C_ACCENT_CYAN_BRIGHT};
                 color: {C_TEXT_PRIMARY};
             }}
-            QPushButton:disabled {{ color: #475569; border-color: rgba(255,255,255,0.05); }}
+            QPushButton:disabled {{ color: #484c68; border-color: rgba(255, 255, 255,0.05); }}
             QLineEdit, QComboBox {{
                 background: {C_GLASS_T2_BG};
                 color: {C_TEXT_SECONDARY};
@@ -3279,21 +3304,21 @@ class LinuxDesktopWindow(QMainWindow):
         self.resize(1280, 800)
         self.setWindowFlags(Qt.FramelessWindowHint)
         self.setStyleSheet("""
-            QMainWindow { background: #0a0e14; }
-            QWidget { font-family: 'Segoe UI', sans-serif; color: #cfe8ff; }
-            QLabel { color: #cfe8ff; }
+            QMainWindow { background: #0a0b14; }
+            QWidget { font-family: 'Segoe UI', sans-serif; color: #f3e1b5; }
+            QLabel { color: #f3e1b5; }
             QPushButton {
-                background: rgba(0,217,255,0.08); color: #00d9ff;
-                border: 1px solid rgba(0,217,255,0.35); border-radius: 10px;
+                background: rgba(225, 182, 75,0.08); color: #e1b64b;
+                border: 1px solid rgba(225, 182, 75,0.35); border-radius: 10px;
                 padding: 6px 12px; font-weight: 600;
             }
-            QPushButton:hover { background: rgba(0,217,255,0.18); border-color: #00d9ff; }
+            QPushButton:hover { background: rgba(225, 182, 75,0.18); border-color: #e1b64b; }
             QLineEdit, QTextEdit {
-                background: rgba(10,14,20,0.7); color: #cfe8ff;
-                border: 1px solid rgba(0,217,255,0.25); border-radius: 10px;
+                background: rgba(10, 11, 20,0.7); color: #f3e1b5;
+                border: 1px solid rgba(225, 182, 75,0.25); border-radius: 10px;
                 padding: 8px; font-family: 'Consolas', monospace;
             }
-            QLineEdit:focus, QTextEdit:focus { border-color: #ff00ff; }
+            QLineEdit:focus, QTextEdit:focus { border-color: #ec6c9f; }
         """)
         central = QWidget()
         central.setObjectName("linuxCentral")
@@ -3304,20 +3329,20 @@ class LinuxDesktopWindow(QMainWindow):
         # Top panel
         top = QWidget()
         top.setFixedHeight(34)
-        top.setStyleSheet("background: rgba(10,14,20,0.85); border-bottom: 1px solid rgba(0,217,255,0.3);")
+        top.setStyleSheet("background: rgba(10, 11, 20,0.85); border-bottom: 1px solid rgba(225, 182, 75,0.3);")
         tl = QHBoxLayout(top)
         tl.setContentsMargins(12, 4, 12, 4)
         brand = QLabel("ARIA  \u2022  Linux Desktop")
-        brand.setStyleSheet("color:#00d9ff; font-weight:700; font-size:13px;")
+        brand.setStyleSheet("color:#e1b64b; font-weight:700; font-size:13px;")
         tl.addWidget(brand)
         tl.addStretch()
         self._clock = QLabel("")
-        self._clock.setStyleSheet("color:#ff00ff; font-weight:600; font-size:13px;")
+        self._clock.setStyleSheet("color:#ec6c9f; font-weight:600; font-size:13px;")
         tl.addWidget(self._clock)
         tl.addStretch()
         for ico in ("\u266A", "\u2630", "\u25CF"):
             l = QLabel(ico)
-            l.setStyleSheet("color:#7aa2ff; font-size:14px; padding:0 6px;")
+            l.setStyleSheet("color:#ebd089; font-size:14px; padding:0 6px;")
             tl.addWidget(l)
         root.addWidget(top)
 
@@ -3329,7 +3354,7 @@ class LinuxDesktopWindow(QMainWindow):
         # Left dock
         dock = QWidget()
         dock.setFixedWidth(68)
-        dock.setStyleSheet("background: rgba(10,14,20,0.7); border-right: 1px solid rgba(0,217,255,0.2);")
+        dock.setStyleSheet("background: rgba(10, 11, 20,0.7); border-right: 1px solid rgba(225, 182, 75,0.2);")
         dl = QVBoxLayout(dock)
         dl.setContentsMargins(8, 12, 8, 12)
         dl.setSpacing(10)
@@ -3366,22 +3391,22 @@ class LinuxDesktopWindow(QMainWindow):
         # Right panel: system monitor + launcher
         right = QWidget()
         right.setFixedWidth(200)
-        right.setStyleSheet("background: rgba(10,14,20,0.7); border-left: 1px solid rgba(0,217,255,0.2);")
+        right.setStyleSheet("background: rgba(10, 11, 20,0.7); border-left: 1px solid rgba(225, 182, 75,0.2);")
         rl = QVBoxLayout(right)
         rl.setContentsMargins(10, 12, 10, 12)
         rl.setSpacing(8)
         mon_title = QLabel("Sistema")
-        mon_title.setStyleSheet("color:#00d9ff; font-weight:700; font-size:12px;")
+        mon_title.setStyleSheet("color:#e1b64b; font-weight:700; font-size:12px;")
         rl.addWidget(mon_title)
         self._cpu_bar = QLabel("CPU: --%")
         self._ram_bar = QLabel("RAM: --%")
         self._disk_bar = QLabel("DISK: --%")
         for lbl in (self._cpu_bar, self._ram_bar, self._disk_bar):
-            lbl.setStyleSheet("color:#cfe8ff; font-size:11px; font-family:'Consolas';")
+            lbl.setStyleSheet("color:#f3e1b5; font-size:11px; font-family:'Consolas';")
             rl.addWidget(lbl)
         rl.addSpacing(8)
         launch_title = QLabel("Lanzador")
-        launch_title.setStyleSheet("color:#ff00ff; font-weight:700; font-size:12px;")
+        launch_title.setStyleSheet("color:#ec6c9f; font-weight:700; font-size:12px;")
         rl.addWidget(launch_title)
         for name, cmd in (("Terminal", "cmd"), ("Explorador", "explorer"), ("Navegador", "start msedge")):
             b = QPushButton(name)
@@ -3506,18 +3531,18 @@ def run_desktop():
     # Apply fusion dark palette
     from PyQt5.QtGui import QPalette, QColor
     palette = QPalette()
-    palette.setColor(QPalette.Window, QColor(15, 23, 42))
-    palette.setColor(QPalette.WindowText, QColor(226, 232, 240))
-    palette.setColor(QPalette.Base, QColor(15, 23, 42))
-    palette.setColor(QPalette.AlternateBase, QColor(30, 41, 59))
-    palette.setColor(QPalette.ToolTipBase, QColor(30, 41, 59))
-    palette.setColor(QPalette.ToolTipText, QColor(226, 232, 240))
-    palette.setColor(QPalette.Text, QColor(226, 232, 240))
-    palette.setColor(QPalette.Button, QColor(30, 41, 59))
-    palette.setColor(QPalette.ButtonText, QColor(226, 232, 240))
+    palette.setColor(QPalette.Window, QColor(19, 21, 38))
+    palette.setColor(QPalette.WindowText, QColor(243, 226, 183))
+    palette.setColor(QPalette.Base, QColor(19, 21, 38))
+    palette.setColor(QPalette.AlternateBase, QColor(29, 33, 60))
+    palette.setColor(QPalette.ToolTipBase, QColor(29, 33, 60))
+    palette.setColor(QPalette.ToolTipText, QColor(243, 226, 183))
+    palette.setColor(QPalette.Text, QColor(243, 226, 183))
+    palette.setColor(QPalette.Button, QColor(29, 33, 60))
+    palette.setColor(QPalette.ButtonText, QColor(243, 226, 183))
     palette.setColor(QPalette.BrightText, QColor(245, 158, 11))
-    palette.setColor(QPalette.Highlight, QColor(56, 189, 248))
-    palette.setColor(QPalette.HighlightedText, QColor(15, 23, 42))
+    palette.setColor(QPalette.Highlight, QColor(229, 192, 100))
+    palette.setColor(QPalette.HighlightedText, QColor(19, 21, 38))
     app.setPalette(palette)
     print("[UI] QApplication created", flush=True)
 
@@ -3567,6 +3592,22 @@ def run_desktop():
         window.load_skills()
         print("[UI] Skills loaded", flush=True)
 
+    # ---- Enlace ASAGI: mensajes que llegan del celular aparecen en el chat ----
+    if va.brain is not None:
+        def _enlace_cb_desktop(texto):
+            texto = str(texto or "").strip()
+            if not texto:
+                return
+            # Thread-safe: Shell usa cola + timer; ChatWindow usa senal pyqt
+            if hasattr(window, "_bots_cola") and window._bots_cola is not None:
+                window._bots_cola.put(lambda: window._linea("«ASAGI» %s" % texto, "aria"))
+            elif hasattr(window, "aria_says"):
+                window.aria_says.emit(texto)
+            elif hasattr(window, "_append_chat"):
+                window._append_chat("ARIA", "«ASAGI» %s" % texto, C_ACCENT_CYAN_BRIGHT)
+        va.brain._enlace_cb = _enlace_cb_desktop
+        print("[UI] Enlace ASAGI callback conectado", flush=True)
+
         # OSD notification overlay (sobre la ventana principal)
         osd = OSDNotification(window)
         window._osd = osd
@@ -3589,70 +3630,13 @@ def run_desktop():
     else:
         window.show()
         print("[UI] Window shown, visible=%s" % window.isVisible(), flush=True)
-    # actividad y modos son HUDs que se muestran a si mismos desde dentro
-    # (actividad.refrescar / modos.start llaman .show()): en modo silencioso no se crean.
-    if not silencioso:
-        try:
-            import actividad
-            act = actividad.crear_actividad()
-            act.start()
-            act.refrescar()
-            window._actividad = act
-            act.show()
-        except Exception as e:
-            print(f"[UI] actividad fallo: {e}", flush=True)
-    try:
-        import resurgir, bandeja
-        tar = resurgir.para_bandeja()
-        if tar and not silencioso:
-            b = bandeja.crear_bandeja()
-            b.mostrar({"noticias": [tar], "fecha": "HOY"})
-            window._bandeja = b
-    except Exception as e:
-        print(f"[UI] resurgir fallo: {e}", flush=True)
-    if not silencioso:
-        try:
-            import modos
-            def _al_cambiar_modo(m):
-                try:
-                    va._forma.mostrar(m.get("forma", "nucleo"))
-                except Exception:
-                    pass
-                va._skills_activas = set(m.get("skills", []))
-            _nuc = None
-            try:
-                _nuc = va._forma._cuerpo.get("nucleo") if va._forma is not None else None
-            except Exception:
-                _nuc = None
-            sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
-            sel.start()
-            va._modos = sel
-            sel.show()
-        except Exception as e:
-            print(f"[UI] modos fallo: {e}", flush=True)
-
-    # Presence (idle show/hide) + hand react
-    try:
-        from presence import PresenceWatcher
-        from hand_react import HandReactor
-        def _present():
-            # en modo silencioso el watcher NO levanta la ventana: para eso esta la bandeja
-            if silencioso:
-                return
-            try: window.show(); window.raise_()
-            except Exception: pass
-        def _away():
-            try: window.hide()
-            except Exception: pass
-        pw = PresenceWatcher(_present, _away, threshold=300.0)
-        pw.start()
-        hr = HandReactor(lambda ev: None)
-        hr.start()
-        window._presence = pw
-        window._hand = hr
-        print("[UI] Presence + HandReactor started", flush=True)
-    except Exception as e:
-        print(f"[UI] presence/hand init failed: {e}", flush=True)
+    # 17-nov-2026 (revisión como usuario): aquí se abrían HUDs de la ARIA vieja que estorbaban:
+    #   - «actividad» (el cuadro «0 COSAS HOY» en medio del escritorio) -> ahora: tarjetas de hoy del Shell
+    #   - selector de «modos» flotante -> ahora: botón «Cuerpo» del Shell y «nivel» en el chat
+    #   - ventana emergente de «resurgir» -> ahora: avisos del Shell
+    #   - presence: OCULTABA a ARIA tras 5 min sin mover el mouse (parecía que se cerraba sola)
+    #   - hand_react: encendía la cámara si había OpenCV (sin usarla para nada)
+    # Ya no se crean. Los módulos siguen ahí por si algo los consulta (p. ej. modos.evolucion_actual()).
 
     sys.exit(app.exec_())
 
@@ -3664,7 +3648,7 @@ def _make_tray_pixmap():
     pixmap.fill(Qt.transparent)
     p = QPainter(pixmap)
     p.setRenderHint(QPainter.Antialiasing)
-    p.setBrush(QBrush(QColor(56, 189, 248)))
+    p.setBrush(QBrush(QColor(229, 192, 100)))
     p.setPen(Qt.NoPen)
     p.drawEllipse(1, 1, 20, 20)
     p.end()
