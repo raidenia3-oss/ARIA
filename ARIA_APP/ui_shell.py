@@ -1866,6 +1866,28 @@ if _QT:
                 self._linea("No pude dejarlo para el celular: %s" % exc, "aria")
             return True
 
+        def _cmd_bitacora(self, t):
+            """«qué hizo el celular» / «qué hizo asagi»: muestra la bitácora diaria del celular."""
+            n = t.strip().lower()
+            if not _re.match(r"^(?:qué|que)\s+(?:hizo|hizo\s+el)\s+(?:el\s+)?(?:celular|asagi)|bit[aá]cora\s+(?:del\s+)?(?:celular|asagi)|resumen\s+(?:del\s+)?(?:celular|asagi)$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import bitacora as _bt
+            except Exception:
+                self._linea("No pude leer la bitácora del celular.", "aria"); return True
+            ent = _bt.leer()
+            if not ent:
+                self._linea("Aún no hay bitácora del celular. ASAGI la envía una vez al día con los pendientes nuevos.", "aria"); return True
+            import time as _t
+            hace = _t.time() - (ent.get("ts") or 0)
+            if hace < 86400:
+                cuando = "hace %d h" % int(hace // 3600) if hace >= 3600 else "hace poco"
+            else:
+                cuando = "hace %d días" % int(hace // 86400)
+            self._linea("📱 %s (%s)." % (str(ent.get("texto", ""))[:500], cuando), "aria")
+            return True
+
         def _avisos_asagi(self):
             """ARIA cuida lo del celular mientras estás en la PC (cada ~30 s, sin pedirlo):
             recuerda pendientes de ASAGI que vencen en 15 min y avisa si el celular se queda sin batería."""
@@ -1912,6 +1934,13 @@ if _QT:
             if a:
                 pend = a.get("pendientes") or []
                 filas.append(("TU CELULAR", self._txt_asagi().replace("ASAGI ", "") + (" (cargando)" if a.get("cargando") else "")))
+                try:
+                    import bitacora as _bt
+                    _ent = _bt.leer()
+                    if _ent:
+                        filas.append(("BITÁCORA CELULAR", __import__("html").escape(str(_ent.get("texto", ""))[:100])))
+                except Exception:
+                    pass
                 filas.append(("PENDIENTES", " · ".join(__import__("html").escape(str(p.get("texto", ""))) for p in pend[:3]) + (" y %d más" % (int(a.get("total") or len(pend)) - 3) if int(a.get("total") or len(pend)) > 3 else "") if pend else "nada pendiente en tu celular"))
             else:
                 filas.append(("TU CELULAR", "ASAGI aún no se enlaza: en el celular di «enlace pc»"))
@@ -2003,6 +2032,8 @@ if _QT:
             if self._cmd_orden(t):
                 return
             if self._cmd_traspaso(t):
+                return
+            if self._cmd_bitacora(t):
                 return
             if self._cmd_musa(t):
                 return
