@@ -1675,8 +1675,16 @@ if _QT:
                 self._vista_visible(self.toggles["vista"])
                 self._linea("vista -> %s" % ("ON: la mascota mira tu pantalla" if self.toggles["vista"] else "OFF: deja de mirar"), "sys")
             elif key == "autonomia":
-                self.toggles["autonomia"] = False
-                self._linea("autonomia desactivada (regla v2)", "sys")
+                from dark_factory import iniciar, detener, esta_activo
+                si = not esta_activo()
+                if si:
+                    iniciar()
+                    self.toggles["autonomia"] = True
+                    self._linea("autonomia amplia ON: la dark factory actua sola (regla v2, sin puertos)", "sys")
+                else:
+                    detener()
+                    self.toggles["autonomia"] = False
+                    self._linea("autonomia amplia OFF", "sys")
             elif key == "fondo":
                 ciclo = (["foto"] if self._fondo.tiene_foto() else []) + ["red", "matrix"]
                 act = self.toggles["fondo"] if self.toggles["fondo"] in ciclo else ciclo[-1]
@@ -1689,7 +1697,7 @@ if _QT:
             self._guardar_toggles()
 
         def _guardar_toggles(self):
-            _guardar_estado(dict({k: self.toggles[k] for k in ("cuerpo", "voz", "fondo", "crt", "mascota", "isla", "vista", "escritorio")}, rostro_v1=True))
+            _guardar_estado(dict({k: self.toggles[k] for k in ("autonomia", "cuerpo", "voz", "fondo", "crt", "mascota", "isla", "vista", "escritorio")}, rostro_v1=True))
 
         def _estado_orb(self, estado, durante=None):
             orb = getattr(self, "_orb_mini", None)
@@ -1955,6 +1963,53 @@ if _QT:
                 return True
             return False
 
+        def _cmd_darkfactory(self, t):
+            """«dark factory» / «df estado» / «df on» / «df off» / «df trabajos»."""
+            n = t.strip().lower()
+            if not _re.match(r"^(?:dark\s+factory|df)(\s+(?:estado|on|off|trabajos|trabajos\s+pendientes))?$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            from dark_factory import iniciar, detener, esta_activo, estado, get_capability
+            arg = n.split(" ", 1)[1] if " " in n else ""
+            if arg in ("", "estado"):
+                st = estado()
+                cap = get_capability()
+                aut = cap.estado().get("autonomia", False)
+                self._linea(
+                    "🏭 Dark factory: %s | autonomia: %s | trabajos: %s | ultimo: %s" % (
+                        "ON" if st.get("activo") else "OFF",
+                        "ON" if aut else "OFF",
+                        st.get("trabajos", 0),
+                        (st.get("ultimo") or {}).get("detalle", "-")[:120],
+                    ), "aria")
+                return True
+            if arg == "on":
+                if not esta_activo():
+                    iniciar()
+                    self.toggles["autonomia"] = True
+                    self._pintar_toggles(); self._guardar_toggles()
+                self._linea("🏭 Dark factory activada (ARIA actua sola, regla v2, sin puertos).", "aria")
+                return True
+            if arg == "off":
+                if esta_activo():
+                    detener()
+                    self.toggles["autonomia"] = False
+                    self._pintar_toggles(); self._guardar_toggles()
+                self._linea("🏭 Dark factory desactivada.", "aria")
+                return True
+            if arg in ("trabajos", "trabajos pendientes"):
+                cap = get_capability()
+                trab = cap.trabajos_pendientes()
+                if not trab:
+                    self._linea("🏭 No hay trabajos pendientes ahora.", "aria")
+                else:
+                    lineas = ["🏭 Trabajos pendientes:"]
+                    for tr in trab[:8]:
+                        lineas.append("  • %s [%s] %s" % (tr["id"], tr["tipo"], tr["descripcion"][:80]))
+                    self._linea("\n".join(lineas), "aria")
+                return True
+            return False
+
         def _avisos_asagi(self):
             """ARIA cuida lo del celular mientras estás en la PC (cada ~30 s, sin pedirlo):
             recuerda pendientes de ASAGI que vencen en 15 min y avisa si el celular se queda sin batería."""
@@ -2105,6 +2160,8 @@ if _QT:
             if self._cmd_musa(t):
                 return
             if self._cmd_vista(t):
+                return
+            if self._cmd_darkfactory(t):
                 return
             if self._cmd_navegador(t):
                 return
