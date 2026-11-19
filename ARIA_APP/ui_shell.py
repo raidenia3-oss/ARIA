@@ -642,7 +642,7 @@ if _QT:
             self.toggles = {"autonomia": False, "cuerpo": _estado.get("cuerpo") or "rostro",
                             "voz": bool(_estado.get("voz")), "fondo": _estado.get("fondo") if _estado.get("fondo") in ("matrix", "foto") else "red",
                             "crt": _estado.get("crt") is not False, "mascota": bool(_estado.get("mascota")), "isla": bool(_estado.get("isla")),
-                            "escritorio": bool(_estado.get("escritorio"))}
+                            "vista": bool(_estado.get("vista")), "escritorio": bool(_estado.get("escritorio"))}
             self._hist = []
             self._es_chat = False
             self._worker = None
@@ -1670,6 +1670,10 @@ if _QT:
                 self.toggles["mascota"] = not self.toggles["mascota"]
                 self._mascota_visible(self.toggles["mascota"])
                 self._linea("mascota -> %s" % ("ON: doble clic en ella abre ARIA" if self.toggles["mascota"] else "OFF"), "sys")
+            elif key == "vista":
+                self.toggles["vista"] = not self.toggles.get("vista")
+                self._vista_visible(self.toggles["vista"])
+                self._linea("vista -> %s" % ("ON: la mascota mira tu pantalla" if self.toggles["vista"] else "OFF: deja de mirar"), "sys")
             elif key == "autonomia":
                 self.toggles["autonomia"] = False
                 self._linea("autonomia desactivada (regla v2)", "sys")
@@ -1685,7 +1689,7 @@ if _QT:
             self._guardar_toggles()
 
         def _guardar_toggles(self):
-            _guardar_estado(dict({k: self.toggles[k] for k in ("cuerpo", "voz", "fondo", "crt", "mascota", "isla", "escritorio")}, rostro_v1=True))
+            _guardar_estado(dict({k: self.toggles[k] for k in ("cuerpo", "voz", "fondo", "crt", "mascota", "isla", "vista", "escritorio")}, rostro_v1=True))
 
         def _estado_orb(self, estado, durante=None):
             orb = getattr(self, "_orb_mini", None)
@@ -1723,6 +1727,27 @@ if _QT:
                 if si:
                     m.decir("Aquí estoy. Doble clic para abrir.", 4)
 
+        def _vista_visible(self, si):
+            """Activa/desactiva la mirada de la mascota sobre la pantalla."""
+            if si and getattr(self, "_mascota_vision", None) is None:
+                try:
+                    from ui.mascota_vision import MascotaVision
+                    m = getattr(self, "_mascota", None)
+                    self._mascota_vision = MascotaVision(
+                        decir_cb=(lambda texto, segundos: m.decir(texto, segundos)) if m else None,
+                        set_estado_cb=(lambda estado, durante: m.set_estado(estado, durante)) if m else None,
+                    )
+                except Exception as exc:
+                    self._mascota_vision = None
+                    self._linea("vista no disponible: %s" % exc, "sys")
+                    return
+            mv = getattr(self, "_mascota_vision", None)
+            if mv is not None:
+                if si:
+                    mv.iniciar()
+                else:
+                    mv.detener()
+
         def _mascota_abrir(self):
             if self.isVisible() and not self.isMinimized():
                 self.hide()
@@ -1752,9 +1777,9 @@ if _QT:
             for key, b in self._btn.items():
                 val = self.toggles[key]
                 # nombres claros (antes: AUTO:OFF, MASC:OFF, CRT:ON…)
-                nombre = {"autonomia": "Autónoma", "cuerpo": "Cuerpo", "voz": "Voz", "mascota": "Mascota", "isla": "Isla", "fondo": "Fondo", "crt": "Brillo retro"}.get(key, key.capitalize())
+                nombre = {"autonomia": "Autónoma", "cuerpo": "Cuerpo", "voz": "Voz", "mascota": "Mascota", "vista": "Vista", "isla": "Isla", "fondo": "Fondo", "crt": "Brillo retro"}.get(key, key.capitalize())
                 ayuda = {"autonomia": "Que ARIA actúe sola en tareas seguras", "cuerpo": "Cómo se ve ARIA: rostro, núcleo…", "voz": "Que ARIA hable sus respuestas",
-                         "mascota": "Su rostro flotando en el escritorio", "isla": "Pastilla arriba de la pantalla con lo que hace ARIA", "fondo": "Fondo animado de la ventana", "crt": "Líneas de pantalla antigua"}.get(key, "")
+                         "mascota": "Su rostro flotando en el escritorio", "vista": "Que la mascota mire tu pantalla y comente", "isla": "Pastilla arriba de la pantalla con lo que hace ARIA", "fondo": "Fondo animado de la ventana", "crt": "Líneas de pantalla antigua"}.get(key, "")
                 if key in ("cuerpo", "fondo"):
                     txt, on = "%s: %s" % (nombre, val), True
                 else:
@@ -1887,6 +1912,48 @@ if _QT:
                 cuando = "hace %d días" % int(hace // 86400)
             self._linea("📱 %s (%s)." % (str(ent.get("texto", ""))[:500], cuando), "aria")
             return True
+
+        def _cmd_vista(self, t):
+            """«mira mi pantalla» (una vez) / «acompáñame» (continuo) / «deja de mirar» / «no mires <app>»."""
+            n = t.strip().lower()
+            mNo = _re.match(r"^no\s+mires\s+(.+)$", n)
+            if _re.match(r"^(?:mira\s+mi\s+pantalla|acomp[aá]name|acompáñame)$", n):
+                self.entrada.clear(); self._linea(t, "user")
+                mv = getattr(self, "_mascota_vision", None)
+                if mv is None:
+                    self._vista_visible(True)
+                    mv = getattr(self, "_mascota_vision", None)
+                if mv is None:
+                    self._linea("No pude iniciar la vista de la mascota.", "aria"); return True
+                mv.iniciar()
+                if "acomp" in n:
+                    mv.activar_continuo(True)
+                    self._linea("👁 Modo continuo: la mascota te acompaña y comenta lo que ves.", "aria")
+                else:
+                    self._linea("👁 La mascota miró tu pantalla y comentará si ve algo relevante.", "aria")
+                return True
+            if _re.match(r"^(?:deja\s+de\s+mirar|para\s+de\s+mirar|vista\s+off|apaga\s+vista)$", n):
+                self.entrada.clear(); self._linea(t, "user")
+                mv = getattr(self, "_mascota_vision", None)
+                if mv:
+                    mv.detener()
+                self.toggles["vista"] = False
+                self._pintar_toggles(); self._guardar_toggles()
+                self._linea("👁 La mascota dejó de mirar tu pantalla.", "aria")
+                return True
+            if mNo:
+                self.entrada.clear(); self._linea(t, "user")
+                mv = getattr(self, "_mascota_vision", None)
+                if mv is None:
+                    self._vista_visible(True)
+                    mv = getattr(self, "_mascota_vision", None)
+                if mv:
+                    mv.bloquear_app(mNo.group(1))
+                    self._linea("👁 La mascota no mirará «%s»." % mNo.group(1), "aria")
+                else:
+                    self._linea("No pude bloquear esa app.", "aria")
+                return True
+            return False
 
         def _avisos_asagi(self):
             """ARIA cuida lo del celular mientras estás en la PC (cada ~30 s, sin pedirlo):
@@ -2036,6 +2103,8 @@ if _QT:
             if self._cmd_bitacora(t):
                 return
             if self._cmd_musa(t):
+                return
+            if self._cmd_vista(t):
                 return
             if self._cmd_navegador(t):
                 return
