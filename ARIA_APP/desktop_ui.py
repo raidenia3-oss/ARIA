@@ -3598,78 +3598,87 @@ def run_desktop():
         if tray_icon.isNull():
             tray_icon = _make_tray_pixmap() if False else tray_icon
 
+    # Mostrar la ventana ANTES de cualquier inicializacion pesada.
+    # Qt no renderiza hasta que arranca el evento loop; processEvents() fuerza
+    # el primer paint para que el usuario vea algo inmediato en vez de nada.
     if silencioso and bandeja_sys is not None:
         window.hide()
         print("[UI] MODO SILENCIOSO: ventana oculta (visible=%s), solo bandeja"
               % window.isVisible(), flush=True)
     else:
         window.show()
+        app.processEvents()
         print("[UI] Window shown, visible=%s" % window.isVisible(), flush=True)
-    # actividad y modos son HUDs que se muestran a si mismos desde dentro
-    # (actividad.refrescar / modos.start llaman .show()): en modo silencioso no se crean.
-    if not silencioso:
-        try:
-            import actividad
-            act = actividad.crear_actividad()
-            act.start()
-            act.refrescar()
-            window._actividad = act
-            act.show()
-        except Exception as e:
-            print(f"[UI] actividad fallo: {e}", flush=True)
-    try:
-        import resurgir, bandeja
-        tar = resurgir.para_bandeja()
-        if tar and not silencioso:
-            b = bandeja.crear_bandeja()
-            b.mostrar({"noticias": [tar], "fecha": "HOY"})
-            window._bandeja = b
-    except Exception as e:
-        print(f"[UI] resurgir fallo: {e}", flush=True)
-    if not silencioso:
-        try:
-            import modos
-            def _al_cambiar_modo(m):
-                try:
-                    va._forma.mostrar(m.get("forma", "nucleo"))
-                except Exception:
-                    pass
-                va._skills_activas = set(m.get("skills", []))
-            _nuc = None
+
+    # Toda la inicializacion pesada se difiere al arranque del evento loop
+    # para que la ventana nunca se quede blanca/congelada al iniciar.
+    def _deferred_init():
+        # actividad (HUD de tarjetas) y modos (selector Omnitrix)
+        if not silencioso:
             try:
-                _nuc = va._forma._cuerpo.get("nucleo") if va._forma is not None else None
-            except Exception:
-                _nuc = None
-            sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
-            sel.start()
-            va._modos = sel
-            sel.show()
+                import actividad
+                act = actividad.crear_actividad()
+                act.start()
+                act.refrescar()
+                window._actividad = act
+                act.show()
+            except Exception as e:
+                print(f"[UI] actividad fallo: {e}", flush=True)
+        try:
+            import resurgir, bandeja
+            tar = resurgir.para_bandeja()
+            if tar and not silencioso:
+                b = bandeja.crear_bandeja()
+                b.mostrar({"noticias": [tar], "fecha": "HOY"})
+                window._bandeja = b
         except Exception as e:
-            print(f"[UI] modos fallo: {e}", flush=True)
+            print(f"[UI] resurgir fallo: {e}", flush=True)
+        if not silencioso:
+            try:
+                import modos
+                def _al_cambiar_modo(m):
+                    try:
+                        va._forma.mostrar(m.get("forma", "nucleo"))
+                    except Exception:
+                        pass
+                    va._skills_activas = set(m.get("skills", []))
+                _nuc = None
+                try:
+                    _nuc = va._forma._cuerpo.get("nucleo") if va._forma is not None else None
+                except Exception:
+                    _nuc = None
+                sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
+                sel.start()
+                va._modos = sel
+                sel.show()
+            except Exception as e:
+                print(f"[UI] modos fallo: {e}", flush=True)
 
-    # Presence (idle show/hide) + hand react
-    try:
-        from presence import PresenceWatcher
-        from hand_react import HandReactor
-        def _present():
-            # en modo silencioso el watcher NO levanta la ventana: para eso esta la bandeja
-            if silencioso:
-                return
-            try: window.show(); window.raise_()
-            except Exception: pass
-        def _away():
-            try: window.hide()
-            except Exception: pass
-        pw = PresenceWatcher(_present, _away, threshold=300.0)
-        pw.start()
-        hr = HandReactor(lambda ev: None)
-        hr.start()
-        window._presence = pw
-        window._hand = hr
-        print("[UI] Presence + HandReactor started", flush=True)
-    except Exception as e:
-        print(f"[UI] presence/hand init failed: {e}", flush=True)
+        # Presence (idle show/hide) + hand react
+        try:
+            from presence import PresenceWatcher
+            from hand_react import HandReactor
+            def _present():
+                if silencioso:
+                    return
+                try: window.show(); window.raise_()
+                except Exception: pass
+            def _away():
+                try: window.hide()
+                except Exception: pass
+            pw = PresenceWatcher(_present, _away, threshold=300.0)
+            pw.start()
+            hr = HandReactor(lambda ev: None)
+            hr.start()
+            window._presence = pw
+            window._hand = hr
+            print("[UI] Presence + HandReactor started", flush=True)
+        except Exception as e:
+            print(f"[UI] presence/hand init failed: {e}", flush=True)
 
+        print("[UI] Inicializacion diferida completada", flush=True)
+
+    QTimer.singleShot(0, _deferred_init)
     sys.exit(app.exec_())
 
 
