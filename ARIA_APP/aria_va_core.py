@@ -1140,7 +1140,7 @@ class LocalAIBrain:
                     pass
             t = threading.Thread(target=_pensar, daemon=True)
             t.start()
-            t.join(6.0)                     # el celular espera ~8 s; si tarda mas, solo confirma
+            t.join(30.0)                    # el celular espera hasta 30 s; si tarda mas, solo confirma
             r = str(out.get("r") or "").strip()
             return {"ok": True, "respuesta": r[:900]} if r else {"ok": True, "recibido": True}
 
@@ -1841,6 +1841,11 @@ class LocalSkills:
             {"id": "dns_lookup", "name": "DNS de un dominio", "category": "red"},
             {"id": "whois_lookup", "name": "WHOIS de un dominio", "category": "red"},
             {"id": "web_info", "name": "Info de una web", "category": "red"},
+            {"id": "browser_navigate", "name": "Navegar web (Playwright)", "category": "navegador"},
+            {"id": "browser_click", "name": "Clic en web (Playwright)", "category": "navegador"},
+            {"id": "browser_screenshot", "name": "Captura web (Playwright)", "category": "navegador"},
+            {"id": "browser_get_text", "name": "Extraer texto web (Playwright)", "category": "navegador"},
+            {"id": "browser_fill", "name": "Rellenar formulario web (Playwright)", "category": "navegador"},
         ]
 
     def run(self, skill_id: str, params: Dict[str, Any]) -> Dict[str, Any]:
@@ -1948,6 +1953,16 @@ class LocalSkills:
             return self._whois_lookup(params)
         if skill_id == "web_info":
             return self._web_info(params)
+        if skill_id == "browser_navigate":
+            return self._browser_navigate(params)
+        if skill_id == "browser_click":
+            return self._browser_click(params)
+        if skill_id == "browser_screenshot":
+            return self._browser_screenshot(params)
+        if skill_id == "browser_get_text":
+            return self._browser_get_text(params)
+        if skill_id == "browser_fill":
+            return self._browser_fill(params)
         return {"status": "error", "error": f"skill desconocida: {skill_id}"}
 
     # -- implementaciones -----------------------------------------------------
@@ -2700,6 +2715,119 @@ class LocalSkills:
                     "titulo": titulo}
         except Exception as e:
             return {"ok": False, "texto": "No pude leer %s: %s"%(url,e)}
+
+    # -- Playwright browser automation --
+    def _browser_navigate(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            return {"status": "error", "error": "Playwright no instalado: pip install playwright && playwright install chromium"}
+        url = params.get("url", "").strip()
+        if not url:
+            return {"status": "error", "error": "Falta URL"}
+        if not url.startswith("http"):
+            url = "https://" + url
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                title = page.title()
+                text = page.inner_text("body")[:3000]
+                browser.close()
+                return {"status": "ok", "url": url, "title": title, "text": text}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    def _browser_click(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            return {"status": "error", "error": "Playwright no instalado"}
+        url = params.get("url", "").strip()
+        selector = params.get("selector", "").strip()
+        if not url or not selector:
+            return {"status": "error", "error": "Falta URL o selector"}
+        if not url.startswith("http"):
+            url = "https://" + url
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.click(selector, timeout=10000)
+                title = page.title()
+                browser.close()
+                return {"status": "ok", "title": title}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    def _browser_screenshot(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            return {"status": "error", "error": "Playwright no instalado"}
+        url = params.get("url", "").strip()
+        if not url:
+            return {"status": "error", "error": "Falta URL"}
+        if not url.startswith("http"):
+            url = "https://" + url
+        path = params.get("path", f"browser_{int(time.time())}.png")
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.screenshot(path=path, full_page=True)
+                browser.close()
+                return {"status": "ok", "path": path}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    def _browser_get_text(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            return {"status": "error", "error": "Playwright no instalado"}
+        url = params.get("url", "").strip()
+        selector = params.get("selector", "body")
+        if not url:
+            return {"status": "error", "error": "Falta URL"}
+        if not url.startswith("http"):
+            url = "https://" + url
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                text = page.inner_text(selector)[:5000]
+                browser.close()
+                return {"status": "ok", "text": text}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    def _browser_fill(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            return {"status": "error", "error": "Playwright no instalado"}
+        url = params.get("url", "").strip()
+        selector = params.get("selector", "").strip()
+        value = params.get("value", "")
+        if not url or not selector:
+            return {"status": "error", "error": "Falta URL o selector"}
+        if not url.startswith("http"):
+            url = "https://" + url
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                page = browser.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.fill(selector, value)
+                browser.close()
+                return {"status": "ok"}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
 
 
 # ─── Sistema de Entrenamiento de ARIA ───────────────────────────────────────

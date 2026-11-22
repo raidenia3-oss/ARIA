@@ -4,6 +4,17 @@ Sin servidores, sin puertos, sin red. Formato ChatML (Qwen) para fluidez real.
 import os
 
 
+def _hilos():
+    """Hilos para llama.cpp: solo núcleos físicos y dejando 2 libres para la ventana.
+    Antes usaba casi todos los hilos lógicos (14 de 16 en el Ryzen 7 5700G): el SMT no ayuda
+    a llama.cpp y la interfaz se quedaba sin CPU (ARIA 'trabada' mientras pensaba)."""
+    v = os.environ.get("ARIA_LLM_HILOS", "").strip()
+    if v.isdigit() and int(v) > 0:
+        return int(v)
+    fisicos = max(1, (os.cpu_count() or 4) // 2)
+    return max(2, min(6, fisicos - 2))
+
+
 class LlamaEngine:
     def __init__(self, model_path):
         self.model_path = str(model_path)
@@ -20,7 +31,7 @@ class LlamaEngine:
             self._llm = Llama(
                 model_path=self.model_path,
                 n_ctx=2048,
-                n_threads=max(2, (os.cpu_count() or 4) - 2),
+                n_threads=_hilos(),
                 n_batch=256,
                 verbose=False,
             )
