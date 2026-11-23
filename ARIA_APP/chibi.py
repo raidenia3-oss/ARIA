@@ -3,7 +3,8 @@
 
 Hibrido: capa base por SPRITE SHEET (arte) + capa de EXPRESIONES procedural (QPainter).
 Si no hay sheet, genera un placeholder dibujado por codigo (paleta plata/cian: fusion
-Ciel+Iroha+Echidna). Bajo consumo: timers ~12 fps, motor raster (sin GPU).
+Ciel/Gran Sabio/Rafael + Echidna + Iroha Kohinata). Bajo consumo: timers ~12 fps,
+motor raster (sin GPU).
 
 Integracion: conecta los slots on_pensando/on_escuchando/on_respondio/on_idle a las
 senales de estado de ARIA; escucha pedir_abrir para enfocar la ventana principal.
@@ -18,7 +19,7 @@ from dataclasses import dataclass
 
 from PyQt5.QtCore import Qt, QRect, QRectF, QPoint, QPointF, QTimer, QObject, pyqtSignal
 from PyQt5.QtGui import (QPixmap, QPainter, QColor, QPen, QBrush, QRadialGradient,
-                         QFont, QCursor, QPainterPath)
+                         QFont, QCursor, QPainterPath, QLinearGradient)
 from PyQt5.QtWidgets import QWidget, QApplication
 
 CYAN = "#38bdf8"
@@ -30,7 +31,7 @@ _ASSETS = os.path.join(_DIR, "assets", "chibi")
 
 class ChibiState(Enum):
     IDLE = "idle"; WALK = "walk"; TALK = "talk"; THINK = "think"
-    LISTEN = "listen"; SLEEP = "sleep"; REACT = "react"
+    LISTEN = "listen"; SLEEP = "sleep"; REACT = "react"; MIRANDO = "mirando"
 
 
 @dataclass
@@ -49,16 +50,17 @@ DEFAULT_STATES = {
     ChibiState.LISTEN: EstadoAnim(4, 4, 10),
     ChibiState.SLEEP:  EstadoAnim(5, 2, 4),
     ChibiState.REACT:  EstadoAnim(6, 4, 14, loop=False),
+    ChibiState.MIRANDO: EstadoAnim(7, 4, 8),
 }
 _MAX_FRAMES = max(a.frames for a in DEFAULT_STATES.values())
 
 
 # ============================================================ SPRITE SHEET
 class SpriteSheet:
-    def __init__(self, tema_dir, frame_w=160, frame_h=160, states=None):
+    def __init__(self, tema_dir, frame_w=160, frame_h=160, states=None, tema_nombre="cyberpunk"):
         self.fw, self.fh = frame_w, frame_h
+        self.tema_nombre = tema_nombre
         self.states = states or DEFAULT_STATES
-        # si el tema trae config.json (sheet generado), usarlo
         cfgp = os.path.join(tema_dir, "config.json") if tema_dir else ""
         if cfgp and os.path.isfile(cfgp):
             try:
@@ -99,27 +101,34 @@ class SpriteSheet:
         for est, a in self.states.items():
             for i in range(a.frames):
                 r = QRect(i * self.fw, a.fila * self.fh, self.fw, self.fh)
-                _dibujar_chibi_base(p, r, est, i)
+                _dibujar_chibi_tema(p, r, est, i, self.tema_nombre)
         p.end()
         return pm
 
 
-def _dibujar_chibi_base(p, r, estado, frame):
-    """Chibi placeholder ORIGINAL por codigo (reemplazable por el arte real del sheet).
+def _dibujar_chibi_tema(p, r, estado, frame, tema="cyberpunk"):
+    """Dispatcher a dibujante segun tema."""
+    if tema == "asagi":
+        _dibujar_asagi(p, r, estado, frame)
+    elif tema == "aria":
+        _dibujar_aria(p, r, estado, frame)
+    else:
+        _dibujar_cyberpunk(p, r, estado, frame)
 
-    Diseno propio inspirado en los rasgos (pelo plata largo, ojos cian grandes,
-    audifonos, visor cyber). No reproduce ningun personaje con copyright.
-    """
+
+def _dibujar_cyberpunk(p, r, estado, frame):
+    """Chibi placeholder ORIGINAL (cyberpunk/ARIA): plata/cian, visor, audifonos."""
     W = r.width()
     cx = r.x() + W / 2.0
     bob = math.sin(frame * 1.3) * (r.height() * 0.012)
     durmiendo = estado == ChibiState.SLEEP
+    mirando = estado == ChibiState.MIRANDO
     ch_r = W * 0.30
     ch_y = r.y() + r.height() * 0.40 + bob
     base_y = ch_y + ch_r * 1.15
 
     p.setPen(Qt.NoPen)
-    # --- coletas/mechones largos plata detras (Echidna) ---
+    # coletas/mechones largos plata detras
     p.setBrush(QColor("#dfe6f0"))
     for dx in (-1, 1):
         cola = QPainterPath()
@@ -130,7 +139,7 @@ def _dibujar_chibi_base(p, r, estado, frame):
         cola.cubicTo(cx + dx * ch_r * 1.0, base_y, cx + dx * ch_r * 0.9, ch_y + ch_r * 0.3,
                      cx + dx * ch_r * 0.8, ch_y - ch_r * 0.2)
         p.fillPath(cola, QBrush(QColor("#dfe6f0")))
-    # --- cuerpo (traje cian con degradado) ---
+    # cuerpo (traje cian con degradado)
     cuerpo = QPainterPath()
     cuerpo.addRoundedRect(QRectF(cx - W * 0.17, base_y, W * 0.34, r.height() * 0.24), 16, 16)
     g = QRadialGradient(cx, base_y + r.height() * 0.1, W * 0.32)
@@ -139,17 +148,17 @@ def _dibujar_chibi_base(p, r, estado, frame):
     # cuellito / bufanda cian
     p.setBrush(QColor(CYAN))
     p.drawRoundedRect(QRectF(cx - W * 0.12, base_y - ch_r * 0.08, W * 0.24, ch_r * 0.22), 8, 8)
-    # --- pelo plata (volumen detras) ---
+    # pelo plata (volumen detras)
     p.setBrush(QColor(PLATA))
     p.drawEllipse(QPointF(cx, ch_y + ch_r * 0.1), ch_r * 1.16, ch_r * 1.24)
-    # --- cara ---
+    # cara
     p.setBrush(QColor("#fff0e2"))
     p.drawEllipse(QPointF(cx, ch_y), ch_r, ch_r * 1.02)
     # rubor suave por defecto
     p.setBrush(QColor(255, 150, 165, 90))
     for dx in (-ch_r * 0.52, ch_r * 0.52):
         p.drawEllipse(QPointF(cx + dx, ch_y + ch_r * 0.32), ch_r * 0.16, ch_r * 0.1)
-    # --- flequillo plata al frente ---
+    # flequillo plata al frente
     p.setBrush(QColor(PLATA))
     fle = QPainterPath()
     fle.moveTo(cx - ch_r, ch_y - ch_r * 0.1)
@@ -160,12 +169,11 @@ def _dibujar_chibi_base(p, r, estado, frame):
     fle.cubicTo(cx - ch_r * 0.2, ch_y - ch_r * 0.35, cx - ch_r * 0.5, ch_y - ch_r * 0.5,
                 cx - ch_r, ch_y - ch_r * 0.1)
     p.fillPath(fle, QBrush(QColor(PLATA)))
-    # visor cyber cian (de Ciel) : banda translucida en la frente
+    # visor cyber cian (de Ciel): banda translucida en la frente
     p.setBrush(QColor(56, 189, 248, 70))
-    p.drawRoundedRect(QRectF(cx - ch_r * 0.75, ch_y - ch_r * 0.25, ch_r * 1.5, ch_r * 0.16), 6, 6)
-    # --- ojos cian grandes con brillo ---
     ojo_y = ch_y + ch_r * 0.12
     parpadea = (frame % 5 == 4) or durmiendo
+    mirada_dx = ch_r * 0.15 if mirando else 0
     for dx in (-ch_r * 0.42, ch_r * 0.42):
         if parpadea:
             p.setPen(QPen(QColor(60, 70, 95), max(2.2, ch_r * 0.07)))
@@ -180,11 +188,12 @@ def _dibujar_chibi_base(p, r, estado, frame):
             p.setBrush(QBrush(grad))
             p.drawEllipse(QPointF(cx + dx, ojo_y + ch_r * 0.02), ch_r * 0.16, ch_r * 0.2)
             p.setBrush(QColor(20, 30, 55))
-            p.drawEllipse(QPointF(cx + dx, ojo_y + ch_r * 0.04), ch_r * 0.08, ch_r * 0.1)
+            pupila_dx = mirada_dx if dx > 0 else -mirada_dx
+            p.drawEllipse(QPointF(cx + dx + pupila_dx, ojo_y + ch_r * 0.04), ch_r * 0.08, ch_r * 0.1)
             p.setBrush(QColor("#ffffff"))
-            p.drawEllipse(QPointF(cx + dx + ch_r * 0.06, ojo_y - ch_r * 0.06), ch_r * 0.055, ch_r * 0.065)
+            p.drawEllipse(QPointF(cx + dx + pupila_dx + ch_r * 0.06, ojo_y - ch_r * 0.06), ch_r * 0.055, ch_r * 0.065)
             p.setBrush(QColor(255, 255, 255, 160))
-            p.drawEllipse(QPointF(cx + dx - ch_r * 0.04, ojo_y + ch_r * 0.09), ch_r * 0.03, ch_r * 0.035)
+            p.drawEllipse(QPointF(cx + dx + pupila_dx - ch_r * 0.04, ojo_y + ch_r * 0.09), ch_r * 0.03, ch_r * 0.035)
     # boquita
     p.setPen(QPen(QColor(150, 90, 90), max(1.5, ch_r * 0.04)))
     if durmiendo:
@@ -192,13 +201,364 @@ def _dibujar_chibi_base(p, r, estado, frame):
     else:
         p.drawArc(QRectF(cx - ch_r * 0.13, ch_y + ch_r * 0.38, ch_r * 0.26, ch_r * 0.2), 200 * 16, 140 * 16)
     p.setPen(Qt.NoPen)
-    # --- audifonos cian (Iroha) ---
+    # audifonos cian
     p.setBrush(Qt.NoBrush)
     p.setPen(QPen(QColor(CYAN), max(3.5, ch_r * 0.13)))
     for dx in (-1, 1):
         p.drawEllipse(QPointF(cx + dx * ch_r * 1.0, ch_y + ch_r * 0.05), ch_r * 0.2, ch_r * 0.28)
     p.drawArc(QRectF(cx - ch_r * 1.0, ch_y - ch_r * 1.08, ch_r * 2.0, ch_r * 1.2), 25 * 16, 130 * 16)
     p.setPen(Qt.NoPen)
+    # indicador "mirando": ojito pequeño arriba a la derecha
+    if mirando:
+        p.setBrush(QColor(56, 189, 248, 200))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx + ch_r * 1.1, ch_y - ch_r * 0.6), ch_r * 0.12, ch_r * 0.12)
+        p.setBrush(QColor(20, 30, 55))
+        p.drawEllipse(QPointF(cx + ch_r * 1.1, ch_y - ch_r * 0.6), ch_r * 0.05, ch_r * 0.05)
+
+
+# ============================================================ ASAGI - Ninja hacker seductora
+# Paleta: noche #050b0d / asagi #3cc4c9 / oro #e2b04a / carmin #e8507a
+# Fisico: negro con mechas rosa/fresa, ojos rojos-dorados heterocromia, 155cm
+# Accesorios: choker negro, arete der, pulsera circuito
+ASAGI_NEGRO = "#0d0d0d"
+ASAGI_ROSA = "#ff3366"
+ASAGI_FRESA = "#ff6699"
+ASAGI_ORO = "#e2b04a"
+ASAGI_ASAGI = "#3cc4c9"
+ASAGI_CARM = "#e8507a"
+ASAGI_PIEL = "#ffe8e8"
+
+def _dibujar_asagi(p, r, estado, frame):
+    W = r.width()
+    cx = r.x() + W / 2.0
+    bob = math.sin(frame * 1.1) * (r.height() * 0.01)
+    durmiendo = estado == ChibiState.SLEEP
+    mirando = estado == ChibiState.MIRANDO
+    ch_r = W * 0.30
+    ch_y = r.y() + r.height() * 0.40 + bob
+    base_y = ch_y + ch_r * 1.15
+
+    p.setPen(Qt.NoPen)
+    # coletas asimetricas: negra con mechas rosa (bob/largo medio)
+    p.setBrush(QColor(ASAGI_NEGRO))
+    for dx in (-1, 1):
+        cola = QPainterPath()
+        cola.moveTo(cx + dx * ch_r * 0.85, ch_y - ch_r * 0.15)
+        cola.cubicTo(cx + dx * ch_r * 1.4, ch_y + ch_r * 0.5,
+                     cx + dx * ch_r * 1.2, base_y + ch_r * 0.4,
+                     cx + dx * ch_r * 0.65, base_y + ch_r * 0.15)
+        cola.cubicTo(cx + dx * ch_r * 0.9, base_y, cx + dx * ch_r * 0.8, ch_y + ch_r * 0.25,
+                     cx + dx * ch_r * 0.85, ch_y - ch_r * 0.15)
+        p.fillPath(cola, QBrush(QColor(ASAGI_NEGRO)))
+    # mechas rosa en puntas
+    p.setBrush(QColor(ASAGI_ROSA))
+    for dx in (-1, 1):
+        mecha = QPainterPath()
+        mecha.moveTo(cx + dx * ch_r * 0.6, base_y)
+        mecha.cubicTo(cx + dx * ch_r * 0.9, base_y + ch_r * 0.3,
+                      cx + dx * ch_r * 0.8, base_y + ch_r * 0.6,
+                      cx + dx * ch_r * 0.5, base_y + ch_r * 0.4)
+        mecha.cubicTo(cx + dx * ch_r * 0.7, base_y + ch_r * 0.2,
+                      cx + dx * ch_r * 0.65, base_y + ch_r * 0.1,
+                      cx + dx * ch_r * 0.6, base_y)
+        p.fillPath(mecha, QBrush(QColor(ASAGI_ROSA)))
+
+    # cuerpo: chaqueta tech-ninja oscura con acento asagi
+    cuerpo = QPainterPath()
+    cuerpo.addRoundedRect(QRectF(cx - W * 0.18, base_y, W * 0.36, r.height() * 0.25), 14, 14)
+    g = QRadialGradient(cx, base_y + r.height() * 0.12, W * 0.3)
+    g.setColorAt(0, QColor(20, 30, 40)); g.setColorAt(1, QColor(5, 11, 13))
+    p.fillPath(cuerpo, QBrush(g))
+    # pañuelo/capa cian asagi (identidad ninja)
+    p.setBrush(QColor(ASAGI_ASAGI))
+    pan = QPainterPath()
+    pan.moveTo(cx - W * 0.15, base_y - ch_r * 0.1)
+    pan.cubicTo(cx - W * 0.25, base_y + ch_r * 0.2, cx - W * 0.1, base_y + ch_r * 0.5,
+                cx, base_y + ch_r * 0.1)
+    pan.cubicTo(cx + W * 0.1, base_y + ch_r * 0.5, cx + W * 0.25, base_y + ch_r * 0.2,
+                cx + W * 0.15, base_y - ch_r * 0.1)
+    p.fillPath(pan, QBrush(QColor(ASAGI_ASAGI)))
+
+    # pelo negro base (volumen)
+    p.setBrush(QColor(ASAGI_NEGRO))
+    p.drawEllipse(QPointF(cx, ch_y + ch_r * 0.1), ch_r * 1.12, ch_r * 1.2)
+    # flequillo asimetrico con mecha rosa
+    p.setBrush(QColor(ASAGI_NEGRO))
+    fle = QPainterPath()
+    fle.moveTo(cx - ch_r * 1.05, ch_y - ch_r * 0.05)
+    fle.cubicTo(cx - ch_r * 0.8, ch_y - ch_r * 1.0, cx + ch_r * 0.6, ch_y - ch_r * 0.9,
+                cx + ch_r * 0.9, ch_y - ch_r * 0.15)
+    fle.cubicTo(cx + ch_r * 0.4, ch_y - ch_r * 0.4, cx - ch_r * 0.1, ch_y - ch_r * 0.3,
+                cx - ch_r * 0.5, ch_y - ch_r * 0.2)
+    fle.cubicTo(cx - ch_r * 0.8, ch_y - ch_r * 0.1, cx - ch_r * 1.0, ch_y - ch_r * 0.05,
+                cx - ch_r * 1.05, ch_y - ch_r * 0.05)
+    p.fillPath(fle, QBrush(QColor(ASAGI_NEGRO)))
+    # mecha rosa en flequillo
+    p.setBrush(QColor(ASAGI_FRESA))
+    mf = QPainterPath()
+    mf.moveTo(cx + ch_r * 0.2, ch_y - ch_r * 0.3)
+    mf.cubicTo(cx + ch_r * 0.4, ch_y - ch_r * 0.8, cx + ch_r * 0.7, ch_y - ch_r * 0.7,
+               cx + ch_r * 0.85, ch_y - ch_r * 0.1)
+    mf.cubicTo(cx + ch_r * 0.6, ch_y - ch_r * 0.3, cx + ch_r * 0.35, ch_y - ch_r * 0.25,
+               cx + ch_r * 0.2, ch_y - ch_r * 0.3)
+    p.fillPath(mf, QBrush(QColor(ASAGI_FRESA)))
+
+    # cara piel palida
+    p.setBrush(QColor(ASAGI_PIEL))
+    p.drawEllipse(QPointF(cx, ch_y), ch_r, ch_r * 1.02)
+    # rubor leve
+    p.setBrush(QColor(255, 120, 160, 70))
+    for dx in (-ch_r * 0.5, ch_r * 0.5):
+        p.drawEllipse(QPointF(cx + dx, ch_y + ch_r * 0.3), ch_r * 0.15, ch_r * 0.09)
+
+    # ojos heterocromia: izq rojo puro, der rojo-dorado
+    ojo_y = ch_y + ch_r * 0.1
+    parpadea = (frame % 6 == 5) or durmiendo
+    mirada_dx = ch_r * 0.18 if mirando else 0
+    for i, dx in enumerate((-ch_r * 0.4, ch_r * 0.4)):
+        if parpadea:
+            p.setPen(QPen(QColor(80, 40, 50), max(2, ch_r * 0.06)))
+            p.drawArc(QRectF(cx + dx - ch_r * 0.18, ojo_y - ch_r * 0.08, ch_r * 0.36, ch_r * 0.18),
+                      200 * 16, 140 * 16)
+            p.setPen(Qt.NoPen)
+        else:
+            p.setBrush(QColor("#ffffff"))
+            p.drawEllipse(QPointF(cx + dx, ojo_y), ch_r * 0.22, ch_r * 0.28)
+            # iris
+            if i == 0:  # ojo izq - rojo puro
+                grad = QRadialGradient(cx + dx, ojo_y + ch_r * 0.04, ch_r * 0.24)
+                grad.setColorAt(0, QColor("#ff4466")); grad.setColorAt(1, QColor("#8b0022"))
+            else:  # ojo der - rojo-dorado
+                grad = QRadialGradient(cx + dx, ojo_y + ch_r * 0.04, ch_r * 0.24)
+                grad.setColorAt(0, QColor("#ffd700")); grad.setColorAt(1, QColor("#cc3344"))
+            p.setBrush(QBrush(grad))
+            p.drawEllipse(QPointF(cx + dx, ojo_y + ch_r * 0.02), ch_r * 0.17, ch_r * 0.22)
+            p.setBrush(QColor(10, 5, 10))
+            pupila_dx = mirada_dx if dx > 0 else -mirada_dx
+            p.drawEllipse(QPointF(cx + dx + pupila_dx, ojo_y + ch_r * 0.04), ch_r * 0.09, ch_r * 0.11)
+            p.setBrush(QColor("#ffffff"))
+            p.drawEllipse(QPointF(cx + dx + pupila_dx + ch_r * 0.07, ojo_y - ch_r * 0.05), ch_r * 0.06, ch_r * 0.07)
+
+    # boquita: media sonrisa lateral caracteristica (Liese)
+    p.setPen(QPen(QColor(180, 60, 80), max(1.5, ch_r * 0.04)))
+    if durmiendo:
+        p.drawArc(QRectF(cx - ch_r * 0.1, ch_y + ch_r * 0.42, ch_r * 0.2, ch_r * 0.12), 0, 180 * 16)
+    else:
+        # sonrisa asimetrica
+        sm = QPainterPath()
+        sm.moveTo(cx - ch_r * 0.12, ch_y + ch_r * 0.38)
+        sm.cubicTo(cx, ch_y + ch_r * 0.45, cx + ch_r * 0.14, ch_y + ch_r * 0.35,
+                   cx + ch_r * 0.16, ch_y + ch_r * 0.38)
+        p.drawPath(sm)
+    p.setPen(Qt.NoPen)
+
+    # accesorios: choker negro, arete oro der, pulsera circuito izq
+    # choker
+    p.setBrush(QColor(ASAGI_NEGRO))
+    p.drawRoundedRect(QRectF(cx - W * 0.13, base_y - ch_r * 0.12, W * 0.26, ch_r * 0.1), 6, 6)
+    # arete oreja der
+    p.setBrush(QColor(ASAGI_ORO))
+    p.drawEllipse(QPointF(cx + ch_r * 0.95, ch_y + ch_r * 0.15), ch_r * 0.07, ch_r * 0.07)
+    # pulsera circuito muñeca izq
+    p.setPen(QPen(QColor(ASAGI_ASAGI), max(1.2, ch_r * 0.025)))
+    p.setBrush(Qt.NoBrush)
+    p.drawRoundedRect(QRectF(cx - ch_r * 1.1, base_y + ch_r * 0.5, ch_r * 0.5, ch_r * 0.12), 3, 3)
+    p.setPen(Qt.NoPen)
+
+    # indicador "mirando"
+    if mirando:
+        p.setBrush(QColor(ASAGI_ASAGI))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx + ch_r * 1.15, ch_y - ch_r * 0.65), ch_r * 0.13, ch_r * 0.13)
+        p.setBrush(QColor(10, 5, 10))
+        p.drawEllipse(QPointF(cx + ch_r * 1.15, ch_y - ch_r * 0.65), ch_r * 0.05, ch_r * 0.05)
+
+
+# ============================================================ ARIA - Gran Sabia / Bruja / Idol
+# Paleta: fondo #07080f / oro #e6c36a / lila #a99bff / rosa #f08cb4
+# Fisico: plata-azul-blanco degradado, ojos dorado/negro heterocromia, 158cm
+# Accesorios: gargantilla plata+gema, horquilla mariposa, anillo indice
+ARIA_FONDO = "#07080f"
+ARIA_ORO = "#e6c36a"
+ARIA_LILA = "#a99bff"
+ARIA_ROSA = "#f08cb4"
+ARIA_PLATA = "#c8d0e8"
+ARIA_AZUL = "#6ba3d6"
+ARIA_PIEL = "#f0f0f2"
+
+def _dibujar_aria(p, r, estado, frame):
+    W = r.width()
+    cx = r.x() + W / 2.0
+    bob = math.sin(frame * 1.4) * (r.height() * 0.014)
+    durmiendo = estado == ChibiState.SLEEP
+    mirando = estado == ChibiState.MIRANDO
+    ch_r = W * 0.30
+    ch_y = r.y() + r.height() * 0.40 + bob
+    base_y = ch_y + ch_r * 1.15
+
+    p.setPen(Qt.NoPen)
+    # pelo largo degradado plata->azul->blanco (mechones detras)
+    for dx in (-1, 1):
+        cola = QPainterPath()
+        cola.moveTo(cx + dx * ch_r * 0.85, ch_y - ch_r * 0.2)
+        cola.cubicTo(cx + dx * ch_r * 1.5, ch_y + ch_r * 0.7,
+                     cx + dx * ch_r * 1.3, base_y + ch_r * 0.6,
+                     cx + dx * ch_r * 0.7, base_y + ch_r * 0.2)
+        cola.cubicTo(cx + dx * ch_r * 1.0, base_y, cx + dx * ch_r * 0.9, ch_y + ch_r * 0.3,
+                     cx + dx * ch_r * 0.85, ch_y - ch_r * 0.2)
+        # degradado en la coleta
+        g = QLinearGradient(cx + dx * ch_r * 0.8, ch_y, cx + dx * ch_r * 0.7, base_y + ch_r * 0.6)
+        g.setColorAt(0, QColor(ARIA_PLATA))
+        g.setColorAt(0.5, QColor(ARIA_AZUL))
+        g.setColorAt(1, QColor("#ffffff"))
+        p.fillPath(cola, QBrush(g))
+
+    # cuerpo: vestido "Gran Sabia" negro con degradado lila/rosa
+    cuerpo = QPainterPath()
+    cuerpo.addRoundedRect(QRectF(cx - W * 0.18, base_y, W * 0.36, r.height() * 0.26), 16, 16)
+    g = QRadialGradient(cx, base_y + r.height() * 0.12, W * 0.3)
+    g.setColorAt(0, QColor(ARIA_LILA))
+    g.setColorAt(0.5, QColor(ARIA_ROSA))
+    g.setColorAt(1, QColor(ARIA_FONDO))
+    p.fillPath(cuerpo, QBrush(g))
+    # cuello/gargantilla plata con gema azul
+    p.setBrush(QColor(ARIA_PLATA))
+    p.drawRoundedRect(QRectF(cx - W * 0.14, base_y - ch_r * 0.1, W * 0.28, ch_r * 0.18), 10, 10)
+    p.setBrush(QColor(ARIA_AZUL))
+    p.drawEllipse(QPointF(cx, base_y - ch_r * 0.01), ch_r * 0.06, ch_r * 0.06)
+
+    # pelo volumen detras
+    p.setBrush(QColor(ARIA_PLATA))
+    p.drawEllipse(QPointF(cx, ch_y + ch_r * 0.1), ch_r * 1.18, ch_r * 1.26)
+    # flequillo recto estilo Iroha
+    fle = QPainterPath()
+    fle.moveTo(cx - ch_r * 1.0, ch_y - ch_r * 0.05)
+    fle.lineTo(cx - ch_r * 0.95, ch_y - ch_r * 1.0)
+    fle.lineTo(cx + ch_r * 0.95, ch_y - ch_r * 1.0)
+    fle.lineTo(cx + ch_r * 1.0, ch_y - ch_r * 0.05)
+    fle.cubicTo(cx + ch_r * 0.5, ch_y - ch_r * 0.4, cx, ch_y - ch_r * 0.55,
+                cx - ch_r * 0.5, ch_y - ch_r * 0.4)
+    fle.cubicTo(cx - ch_r * 0.95, ch_y - ch_r * 0.15, cx - ch_r * 1.0, ch_y - ch_r * 0.05,
+                cx - ch_r * 1.0, ch_y - ch_r * 0.05)
+    g2 = QLinearGradient(cx - ch_r, ch_y - ch_r, cx + ch_r, ch_y)
+    g2.setColorAt(0, QColor(ARIA_PLATA))
+    g2.setColorAt(0.5, QColor(ARIA_AZUL))
+    g2.setColorAt(1, QColor("#ffffff"))
+    p.fillPath(fle, QBrush(g2))
+
+    # cara piel porcelana
+    p.setBrush(QColor(ARIA_PIEL))
+    p.drawEllipse(QPointF(cx, ch_y), ch_r, ch_r * 1.02)
+    # rubor leve solo cuando "torpe/avergonzada" (Iroha)
+    if estado in (ChibiState.REACT, ChibiState.TALK):
+        p.setBrush(QColor(240, 140, 180, 80))
+        for dx in (-ch_r * 0.5, ch_r * 0.5):
+            p.drawEllipse(QPointF(cx + dx, ch_y + ch_r * 0.32), ch_r * 0.15, ch_r * 0.09)
+
+    # ojos heterocromia: izq dorado brillante, der negro con aro dorado
+    ojo_y = ch_y + ch_r * 0.12
+    parpadea = (frame % 7 == 6) or durmiendo
+    mirada_dx = ch_r * 0.14 if mirando else 0
+    for i, dx in enumerate((-ch_r * 0.42, ch_r * 0.42)):
+        if parpadea:
+            p.setPen(QPen(QColor(40, 30, 60), max(2.2, ch_r * 0.07)))
+            p.drawArc(QRectF(cx + dx - ch_r * 0.2, ojo_y - ch_r * 0.1, ch_r * 0.4, ch_r * 0.2),
+                      200 * 16, 140 * 16)
+            p.setPen(Qt.NoPen)
+        else:
+            p.setBrush(QColor("#ffffff"))
+            p.drawEllipse(QPointF(cx + dx, ojo_y), ch_r * 0.21, ch_r * 0.26)
+            if i == 0:  # ojo izq - dorado (Ciel/Gran Sabio)
+                grad = QRadialGradient(cx + dx, ojo_y + ch_r * 0.05, ch_r * 0.23)
+                grad.setColorAt(0, QColor(ARIA_ORO))
+                grad.setColorAt(0.6, QColor("#b8860b"))
+                grad.setColorAt(1, QColor("#6b5000"))
+            else:  # ojo der - negro con aro hexagonal dorado (Echidna)
+                grad = QRadialGradient(cx + dx, ojo_y + ch_r * 0.05, ch_r * 0.23)
+                grad.setColorAt(0, QColor("#1a1a1a"))
+                grad.setColorAt(1, QColor("#050505"))
+            p.setBrush(QBrush(grad))
+            p.drawEllipse(QPointF(cx + dx, ojo_y + ch_r * 0.02), ch_r * 0.17, ch_r * 0.21)
+            p.setBrush(QColor(10, 5, 15))
+            pupila_dx = mirada_dx if dx > 0 else -mirada_dx
+            p.drawEllipse(QPointF(cx + dx + pupila_dx, ojo_y + ch_r * 0.04), ch_r * 0.085, ch_r * 0.1)
+            # aro hexagonal dorado en ojo der (Echidna)
+            if i == 1:
+                p.setPen(QPen(QColor(ARIA_ORO), max(1.5, ch_r * 0.03)))
+                p.setBrush(Qt.NoBrush)
+                hex_r = ch_r * 0.26
+                for h in range(6):
+                    ang = math.radians(h * 60)
+                    x1 = cx + dx + math.cos(ang) * hex_r
+                    y1 = ojo_y + math.sin(ang) * hex_r * 0.7
+                    x2 = cx + dx + math.cos(math.radians((h + 1) * 60)) * hex_r
+                    y2 = ojo_y + math.sin(math.radians((h + 1) * 60)) * hex_r * 0.7
+                    p.drawLine(QPointF(x1, y1), QPointF(x2, y2))
+                p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#ffffff"))
+            p.drawEllipse(QPointF(cx + dx + pupila_dx + ch_r * 0.06, ojo_y - ch_r * 0.06), ch_r * 0.055, ch_r * 0.065)
+            p.setBrush(QColor(255, 255, 255, 160))
+            p.drawEllipse(QPointF(cx + dx + pupila_dx - ch_r * 0.04, ojo_y + ch_r * 0.09), ch_r * 0.03, ch_r * 0.035)
+
+    # boquita: rara pero genuina (Iroha) / seria analitica (Ciel)
+    p.setPen(QPen(QColor(100, 80, 120), max(1.5, ch_r * 0.04)))
+    if durmiendo:
+        p.drawArc(QRectF(cx - ch_r * 0.1, ch_y + ch_r * 0.4, ch_r * 0.2, ch_r * 0.15), 0, 180 * 16)
+    elif estado == ChibiState.THINK:
+        # boca linea recta analitica
+        p.drawLine(QPointF(cx - ch_r * 0.1, ch_y + ch_r * 0.4), QPointF(cx + ch_r * 0.1, ch_y + ch_r * 0.4))
+    elif estado == ChibiState.TALK:
+        # hablando: ovalo
+        p.drawEllipse(QPointF(cx, ch_y + ch_r * 0.4), ch_r * 0.12, ch_r * 0.08)
+    else:
+        # sonrisa leve cerrada (satisfecha)
+        sm = QPainterPath()
+        sm.moveTo(cx - ch_r * 0.1, ch_y + ch_r * 0.38)
+        sm.cubicTo(cx, ch_y + ch_r * 0.42, cx, ch_y + ch_r * 0.42,
+                   cx + ch_r * 0.1, ch_y + ch_r * 0.38)
+        p.drawPath(sm)
+    p.setPen(Qt.NoPen)
+
+    # accesorios: auriculares cian/rosa (Iroha), horquilla mariposa (Iroha), anillo indice (Echidna)
+    # auriculares
+    p.setBrush(Qt.NoBrush)
+    p.setPen(QPen(QColor(ARIA_LILA), max(3.5, ch_r * 0.13)))
+    for dx in (-1, 1):
+        p.drawEllipse(QPointF(cx + dx * ch_r * 1.02, ch_y + ch_r * 0.02), ch_r * 0.18, ch_r * 0.26)
+    p.drawArc(QRectF(cx - ch_r * 1.02, ch_y - ch_r * 1.1, ch_r * 2.04, ch_r * 1.25), 22 * 16, 136 * 16)
+    p.setPen(Qt.NoPen)
+    # horquilla mariposa lateral
+    p.setBrush(QColor(ARIA_ORO))
+    hx = cx + ch_r * 0.7
+    hy = ch_y - ch_r * 0.3
+    ala = QPainterPath()
+    ala.moveTo(hx, hy)
+    ala.cubicTo(hx - ch_r * 0.15, hy - ch_r * 0.1, hx - ch_r * 0.1, hy + ch_r * 0.1, hx, hy + ch_r * 0.05)
+    ala.cubicTo(hx + ch_r * 0.1, hy + ch_r * 0.1, hx + ch_r * 0.15, hy - ch_r * 0.1, hx, hy)
+    p.fillPath(ala, QBrush(QColor(ARIA_ORO)))
+    # anillo indice der (pequeño punto dorado)
+    p.setBrush(QColor(ARIA_ORO))
+    p.drawEllipse(QPointF(cx + ch_r * 0.85, base_y + ch_r * 0.7), ch_r * 0.04, ch_r * 0.04)
+
+    # runas/aros orbitantes al pensar (Gran Sabio)
+    if estado == ChibiState.THINK:
+        t = time.time() * 2
+        for i in range(5):
+            ang = t + i * 1.25
+            rx = cx + math.cos(ang) * ch_r * 1.3
+            ry = ch_y + math.sin(ang) * ch_r * 0.9
+            p.setBrush(QColor(ARIA_ORO))
+            p.setPen(Qt.NoPen)
+            p.drawEllipse(QPointF(rx, ry), ch_r * 0.04, ch_r * 0.04)
+
+    # indicador "mirando"
+    if mirando:
+        p.setBrush(QColor(ARIA_ORO))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx + ch_r * 1.1, ch_y - ch_r * 0.6), ch_r * 0.12, ch_r * 0.12)
+        p.setBrush(QColor(10, 5, 15))
+        p.drawEllipse(QPointF(cx + ch_r * 1.1, ch_y - ch_r * 0.6), ch_r * 0.05, ch_r * 0.05)
 
 
 # ============================================================ EXPRESIONES (FX)
@@ -341,6 +701,9 @@ class ChibiController(QObject):
     def on_idle(self):
         self.set_estado(ChibiState.IDLE)
 
+    def on_mirando(self):
+        self.interaccion(); self.set_estado(ChibiState.MIRANDO)
+
     def click(self):
         self.interaccion()
         self.set_estado(ChibiState.REACT, fx="exclaim")
@@ -360,7 +723,7 @@ class ChibiController(QObject):
 
     def tick_idle(self):
         dt = self.clock() - self.ultimo_evento
-        if self.estado in (ChibiState.THINK, ChibiState.LISTEN, ChibiState.TALK, ChibiState.REACT):
+        if self.estado in (ChibiState.THINK, ChibiState.LISTEN, ChibiState.TALK, ChibiState.REACT, ChibiState.MIRANDO):
             return
         if dt > self.T_SLEEP:
             if self.estado != ChibiState.SLEEP:
@@ -385,7 +748,7 @@ class ChibiWidget(QWidget):
         self._size = size
         self.tema = tema
         self.persist = ChibiPersistence()
-        self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), size, size)
+        self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), size, size, tema_nombre=tema)
         self.ctrl = ChibiController()
         self.ctrl.repintar.connect(self.update)
         self.ctrl.pedir_mover.connect(self._caminar_hacia)

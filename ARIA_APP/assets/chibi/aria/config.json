@@ -1,0 +1,18 @@
+{
+  "frame_w": 160,
+  "frame_h": 160,
+  "states": {
+    "idle": { "fila": 0, "frames": 4, "fps": 8, "loop": true },
+    "walk": { "fila": 1, "frames": 6, "fps": 12, "loop": true },
+    "talk": { "fila": 2, "frames": 4, "fps": 12, "loop": true },
+    "think": { "fila": 3, "frames": 4, "fps": 8, "loop": true },
+    "listen": { "fila": 4, "frames": 4, "fps": 10, "loop": true },
+    "sleep": { "fila": 5, "frames": 2, "fps": 4, "loop": true },
+    "react": { "fila": 6, "frames": 4, "fps": 14, "loop": false },
+    "mirando": { "fila": 7, "frames": 4, "fps": 8, "loop": true }
+  },
+  "eye_box": [0.18, 0.3, 0.82, 0.44],
+  "mouth_box": [0.34, 0.5, 0.66, 0.6],
+  "base_state": "idle",
+  "personality": "aria_hybrid"
+}
