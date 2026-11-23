@@ -89,19 +89,21 @@ class SpriteSheet:
 
     def frame(self, estado, i):
         a = self.states[estado]
-        i = i % a.frames
+        if getattr(self, "placeholder", False):
+            i = 0  # placeholder solo tiene frame 0
+        else:
+            i = i % a.frames
         return QRect(i * self.fw, a.fila * self.fh, self.fw, self.fh)
 
     def _placeholder(self):
-        cols, filas = _MAX_FRAMES, len(self.states)
+        cols, filas = 1, len(self.states)  # solo 1 frame por estado para placeholder rapido
         pm = QPixmap(cols * self.fw, filas * self.fh)
         pm.fill(Qt.transparent)
         p = QPainter(pm)
         p.setRenderHint(QPainter.Antialiasing)
         for est, a in self.states.items():
-            for i in range(a.frames):
-                r = QRect(i * self.fw, a.fila * self.fh, self.fw, self.fh)
-                _dibujar_chibi_tema(p, r, est, i, self.tema_nombre)
+            r = QRect(0, a.fila * self.fh, self.fw, self.fh)
+            _dibujar_chibi_tema(p, r, est, 0, self.tema_nombre)
         p.end()
         return pm
 
@@ -845,7 +847,7 @@ class ChibiWidget(QWidget):
 
     def set_tema(self, tema):
         self.tema = tema
-        self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), self._size, self._size)
+        self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), self._size, self._size, tema_nombre=tema)
         self.update()
 
     def closeEvent(self, e):
