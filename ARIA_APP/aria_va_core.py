@@ -1120,6 +1120,34 @@ class LocalAIBrain:
                 hb.join(45.0)                    # el celular espera 50 s para los bots
                 r = str(res.get("r") or "").strip()
                 return {"ok": bool(r), "respuesta": r[:4000]} if r else {"ok": False, "error": res.get("e", "tardó")}
+            if c.get("t") == "voz":              # ASAGI pide a ARIA que hable con voz natural (Piper)
+                texto = str(c.get("texto") or "").strip()
+                if not texto:
+                    return {"ok": False, "error": "Falta texto"}
+                personaje = c.get("personaje", "aria")
+                rol = c.get("rol", "default")
+                try:
+                    import voz_local
+                    ok = voz_local.hablar(texto, personaje=personaje, rol=rol)
+                    return {"ok": ok, "voz": "piper" if voz_local._piper_ok() else "pyttsx3"}
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
+            if c.get("t") == "creacion":           # ASAGI envía una creación del taller para guardar/publicar
+                obra = c.get("obra")
+                if not obra or not isinstance(obra, dict):
+                    return {"ok": False, "error": "Falta obra"}
+                try:
+                    # Guardar en data/creaciones/
+                    import json, os
+                    creaciones_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "creaciones")
+                    os.makedirs(creaciones_dir, exist_ok=True)
+                    fname = (obra.get("titulo", "creacion").replace(" ", "_")[:50] + "_" + str(int(time.time())) + ".json")
+                    fpath = os.path.join(creaciones_dir, fname)
+                    with open(fpath, "w", encoding="utf-8") as f:
+                        json.dump(obra, f, ensure_ascii=False, indent=2)
+                    return {"ok": True, "archivo": fname, "msg": "Creación guardada en la PC"}
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
             texto = str(c.get("texto", "")).strip()
             if not texto:
                 return {"ok": True}
@@ -1846,6 +1874,10 @@ class LocalSkills:
             {"id": "browser_screenshot", "name": "Captura web (Playwright)", "category": "navegador"},
             {"id": "browser_get_text", "name": "Extraer texto web (Playwright)", "category": "navegador"},
             {"id": "browser_fill", "name": "Rellenar formulario web (Playwright)", "category": "navegador"},
+            {"id": "voice_speak", "name": "Hablar con voz natural (Piper)", "category": "voz"},
+            {"id": "voice_wake", "name": "Activar escucha por voz (wake word)", "category": "voz"},
+            {"id": "bandeja", "name": "Bandeja (segundo cerebro)", "category": "memoria"},
+            {"id": "reglas", "name": "Gestionar reglas (rules/voice/attention)", "category": "sistema"},
         ]
 
     def run(self, skill_id: str, params: Dict[str, Any]) -> Dict[str, Any]:
@@ -1963,6 +1995,14 @@ class LocalSkills:
             return self._browser_get_text(params)
         if skill_id == "browser_fill":
             return self._browser_fill(params)
+        if skill_id == "voice_speak":
+            return self._voice_speak(params)
+        if skill_id == "voice_wake":
+            return self._voice_wake(params)
+        if skill_id == "bandeja":
+            return self._bandeja(params)
+        if skill_id == "reglas":
+            return self._reglas(params)
         return {"status": "error", "error": f"skill desconocida: {skill_id}"}
 
     # -- implementaciones -----------------------------------------------------
@@ -2828,6 +2868,144 @@ class LocalSkills:
                 return {"status": "ok"}
         except Exception as e:
             return {"status": "error", "error": str(e)}
+
+    # -- Voz natural (Piper) --
+    def _voice_speak(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Sintetiza y reproduce texto con voz natural Piper."""
+        texto = (params.get("texto") or params.get("text") or "").strip()
+        if not texto:
+            return {"status": "error", "error": "Falta texto"}
+        personaje = params.get("personaje", "aria")
+        rol = params.get("rol", "default")
+        try:
+            import voz_local
+            ok = voz_local.hablar(texto, personaje=personaje, rol=rol)
+            return {"status": "ok" if ok else "error", "error": None if ok else "voz no disponible"}
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    def _voice_wake(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Activa o desactiva la escucha por wake word (Vosk)."""
+        accion = (params.get("accion") or "toggle").lower()
+        try:
+            if not hasattr(self, "_wake_detector"):
+                self._wake_detector = None
+
+            if accion in ("on", "start", "activar"):
+                if self._wake_detector and self._wake_detector._running:
+                    return {"status": "ok", "wake": "ya activo"}
+                def on_wake(wake):
+                    print(f"[WakeWord] Activado por: {wake}")
+                    # Aquí se podría enviar un push a ASAGI vía LAN
+                    if hasattr(self, "_lan_srv") and self._lan_srv:
+                        self._lan_srv.empujar({"t": "wake", "palabra": wake, "ts": int(time.time())})
+
+                import wake_word
+                self._wake_detector = wake_word.crear_detector_desde_entorno(on_detected=on_wake)
+                if self._wake_detector and self._wake_detector.start():
+                    return {"status": "ok", "wake": "activado"}
+                return {"status": "error", "error": "No se pudo iniciar wake word (falta modelo Vosk o sounddevice)"}
+
+            elif accion in ("off", "stop", "desactivar"):
+                if self._wake_detector:
+                    self._wake_detector.stop()
+                    self._wake_detector = None
+                return {"status": "ok", "wake": "desactivado"}
+
+            else:  # toggle
+                if self._wake_detector and self._wake_detector._running:
+                    self._wake_detector.stop()
+                    self._wake_detector = None
+                    return {"status": "ok", "wake": "desactivado"}
+                else:
+                    def on_wake(wake):
+                        print(f"[WakeWord] Activado por: {wake}")
+                        if hasattr(self, "_lan_srv") and self._lan_srv:
+                            self._lan_srv.empujar({"t": "wake", "palabra": wake, "ts": int(time.time())})
+
+                    import wake_word
+                    self._wake_detector = wake_word.crear_detector_desde_entorno(on_detected=on_wake)
+                    if self._wake_detector and self._wake_detector.start():
+                        return {"status": "ok", "wake": "activado"}
+                    return {"status": "error", "error": "No se pudo iniciar wake word"}
+
+        except Exception as e:
+            return {"status": "error", "error": str(e)}
+
+    # -- Bandeja (segundo cerebro) --
+    def _bandeja(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Gestiona la bandeja: guardar, revisar, atención, mover."""
+        try:
+            import bandeja
+        except Exception as e:
+            return {"status": "error", "error": f"bandeja no disponible: {e}"}
+
+        # Cargar estado
+        if not hasattr(self, "_bandeja_estado"):
+            self._bandeja_estado = bandeja.cargar()
+
+        accion = params.get("accion", "resumen")
+        if accion == "guardar":
+            texto = params.get("texto", "").strip()
+            if not texto:
+                return {"status": "error", "error": "Falta texto"}
+            it = bandeja.ingestar(self._bandeja_estado, texto, "yo")
+            return {"status": "ok", "item": {"id": it.id, "texto": it.texto, "cubo": it.cubo} if it else None}
+        elif accion == "mover":
+            n = params.get("n")
+            cubo = params.get("cubo")
+            if not n or not cubo:
+                return {"status": "error", "error": "Falta n o cubo"}
+            dudas = bandeja.por_cubo(self._bandeja_estado)["no-encaja"]
+            idx = n - 1
+            if 0 <= idx < len(dudas):
+                ok = bandeja.resolver(self._bandeja_estado, dudas[idx].id, cubo)
+                return {"status": "ok" if ok else "error", "movido": ok}
+            return {"status": "error", "error": "Índice fuera de rango"}
+        elif accion == "atencion":
+            items = bandeja.atencion(self._bandeja_estado)
+            return {"status": "ok", "items": [{"id": it.id, "texto": it.texto, "cubo": it.cubo} for it in items]}
+        elif accion == "revisar":
+            g = bandeja.por_cubo(self._bandeja_estado)
+            dudas = g["no-encaja"]
+            sospechosos = g["sospechoso"]
+            return {
+                "status": "ok",
+                "dudas": [{"id": it.id, "texto": it.texto} for it in dudas],
+                "sospechosos": [{"id": it.id, "texto": it.texto, "origen": it.origen} for it in sospechosos],
+            }
+        else:  # resumen
+            txt = bandeja.formato(self._bandeja_estado, "resumen")
+            return {"status": "ok", "resumen": txt}
+
+    # -- Reglas (rules/voice/attention) --
+    def _reglas(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Gestiona archivos de reglas: leer, actualizar, regenerar, prompt."""
+        try:
+            import reglas
+        except Exception as e:
+            return {"status": "error", "error": f"reglas no disponible: {e}"}
+
+        accion = params.get("accion", "leer")
+        if accion == "leer":
+            clave = params.get("clave")
+            if clave:
+                return {"status": "ok", "clave": clave, "contenido": reglas.obtener_regla(clave)}
+            return {"status": "ok", "reglas": reglas.cargar_reglas()}
+        elif accion == "actualizar":
+            clave = params.get("clave")
+            contenido = params.get("contenido", "")
+            if not clave:
+                return {"status": "error", "error": "Falta clave"}
+            ok = reglas.actualizar_regla(clave, contenido)
+            return {"status": "ok" if ok else "error", "actualizado": ok}
+        elif accion == "regenerar":
+            resultados = reglas.regenerar_por_defecto()
+            return {"status": "ok", "regenerado": resultados}
+        elif accion == "prompt":
+            base = params.get("base", "")
+            return {"status": "ok", "prompt": reglas.construir_prompt_sistema(base)}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
 
 
 # ─── Sistema de Entrenamiento de ARIA ───────────────────────────────────────

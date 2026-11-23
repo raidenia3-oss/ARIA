@@ -1,148 +1,292 @@
-# -*- coding: utf-8 -*-
-"""ARIA - Bandeja emergente (ventana de noticias que se desliza, estilo Linux).
+"""ARIA - Bandeja (segundo cerebro local). Port de bandeja.js de ASAGI.
 
-Muestra lo que recolecto noticias.py en una ventana lateral que SE DESLIZA al entrar
-(animacion) y que NO se sobrepone a ninguna app: va pegada al escritorio, DETRAS de
-las demas ventanas (WindowStaysOnBottomHint) y sin robar el foco. Cada titular es una
-tarjeta; al hacer click se abre la pagina en el navegador.
-
-PyQt5, sin deps nuevas. Regla v2 (solo UI local). La animacion de deslizamiento usa
-QPropertyAnimation (de QtCore).
+Cubos: urgente, proyectos, gente, lectura, no-encaja, sospechoso.
+Nunca adivina: si duda, va a 'no-encaja'. Textos con ordenes ajenas -> 'sospechoso' (NUNCA se ejecutan).
+Persistencia en SQLite (data/bandeja.db) o JSON.
 """
+import json
 import os
-import webbrowser
+import re
+import time
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, List, Optional
 
-try:
-    from PyQt5.QtCore import Qt, QPropertyAnimation, QPoint, QEasingCurve, QTimer
-    from PyQt5.QtGui import QColor
-    from PyQt5.QtWidgets import (QWidget, QApplication, QVBoxLayout, QHBoxLayout,
-                                 QLabel, QScrollArea, QFrame, QPushButton)
-    _QT = True
-except Exception:
-    _QT = False
+# Carpeta de datos
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+os.makedirs(DATA_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "bandeja.db")
 
-CYAN = "#38bdf8"
-VIOLETA = "#a78bfa"
-TXT = "#cfe8ff"
-TEAL = "#2dd4bf"
-MONO = "Consolas"
+# Cubos y palabras clave (igual que ASAGI)
+CUBOS = {
+    "urgente": ["hoy", "manana", "mañana", "vence", "vencimiento", "urgente", "factura", "pago", "pagar", "deadline", "plazo", "cita", "reunion", "reunión", "llamada", "examen", "entrega"],
+    "proyectos": ["proyecto", "asagi", "aria", "bug", "error", "codigo", "código", "app", "apk", "repo", "github", "commit", "modelo", "kilo", "discord", "termux", "nix"],
+    "gente": ["llamar", "contacto", "telefono", "teléfono", "cumpleanos", "cumpleaños", "amigo", "amiga", "mama", "mamá", "papa", "papá", "hermano", "hermana", "primo", "profesor", "jefe", "whatsapp"],
+    "lectura": ["leer", "articulo", "artículo", "video", "tutorial", "instagram", "youtube", "newsletter", "paper", "blog", "ver luego", "guardar para"],
+}
+
+# Patrones de órdenes peligrosas (nunca ejecutar)
+ORDENES_PELIGROSAS = re.compile(
+    r"\b(borra|elimina|ejecuta|formatea|envia|envía|manda|transfiere|instala|desinstala|sudo|rm\s+-rf|contrasena|contraseña|clave|token)\b"
+)
 
 
-if _QT:
-    class _Tarjeta(QFrame):
-        def __init__(self, noticia):
-            super().__init__()
-            self.url = noticia.get("url", "")
-            self.setStyleSheet(
-                "QFrame{background:rgba(10,16,34,0.7);border:1px solid rgba(56,189,248,0.3);"
-                "border-radius:12px;} QFrame:hover{border:1px solid %s;}" % CYAN)
-            lay = QVBoxLayout(self); lay.setContentsMargins(12, 10, 12, 10); lay.setSpacing(4)
-            tit = QLabel(noticia.get("titulo", "")); tit.setWordWrap(True)
-            tit.setStyleSheet("color:%s;font:600 12px '%s';" % (TXT, MONO))
-            fu = QLabel("· " + noticia.get("fuente", "")); fu.setStyleSheet("color:%s;font:9px '%s';" % (TEAL, MONO))
-            lay.addWidget(tit); lay.addWidget(fu)
-            self.setCursor(Qt.PointingHandCursor)
+def _norm(s: str) -> str:
+    """Normaliza texto para comparaciones."""
+    import unicodedata
+    return unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode("ascii").lower()
 
-        def mousePressEvent(self, e):
-            if self.url:
-                try:
-                    webbrowser.open(self.url)
-                except Exception:
-                    pass
 
-    class Bandeja(QWidget):
-        def __init__(self, ancho=360):
-            super().__init__(None)
-            self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnBottomHint | Qt.Tool)
-            self.setAttribute(Qt.WA_TranslucentBackground)
-            self.setAttribute(Qt.WA_ShowWithoutActivating, True)   # no roba foco, no overlay
-            self._ancho = ancho
-            self._visible = False
-            self._build()
+def clasificar(texto: str) -> Dict[str, Any]:
+    """Clasifica texto en un cubo. Devuelve {cubo, confianza} o 'no-encaja' si duda."""
+    n = _norm(texto)
+    pts = {k: 0 for k in CUBOS}
+    for cubo, palabras in CUBOS.items():
+        for p in palabras:
+            if re.search(r"\b" + re.escape(p) + r"\b", n):
+                pts[cubo] += 1
+    if re.search(r"https?://", n):
+        pts["lectura"] += 1
 
-        def _build(self):
-            self.setStyleSheet("")
-            root = QVBoxLayout(self); root.setContentsMargins(0, 0, 0, 0)
-            panel = QFrame(); panel.setStyleSheet(
-                "QFrame{background:rgba(6,10,22,0.92);border-left:1px solid rgba(56,189,248,0.4);}")
-            pl = QVBoxLayout(panel); pl.setContentsMargins(14, 14, 14, 14); pl.setSpacing(10)
-            cab = QHBoxLayout()
-            t = QLabel("NOTICIAS · HOY"); t.setStyleSheet("color:%s;font:700 14px '%s';letter-spacing:2px;" % (CYAN, MONO))
-            self._sub = QLabel(""); self._sub.setStyleSheet("color:%s;font:9px '%s';" % (TEAL, MONO))
-            cerrar = QPushButton("×"); cerrar.setFixedSize(24, 24)
-            cerrar.setStyleSheet("QPushButton{color:%s;background:transparent;border:none;font:700 16px '%s';}"
-                                 "QPushButton:hover{color:%s;}" % (TXT, MONO, CYAN))
-            cerrar.clicked.connect(self.ocultar)
-            cab.addWidget(t); cab.addStretch(1); cab.addWidget(cerrar)
-            pl.addLayout(cab); pl.addWidget(self._sub)
-            self._scroll = QScrollArea(); self._scroll.setWidgetResizable(True)
-            self._scroll.setStyleSheet("QScrollArea{border:none;background:transparent;}")
-            self._cont = QWidget(); self._cont.setStyleSheet("background:transparent;")
-            self._lista = QVBoxLayout(self._cont); self._lista.setSpacing(8); self._lista.addStretch(1)
-            self._scroll.setWidget(self._cont)
-            pl.addWidget(self._scroll, 1)
-            root.addWidget(panel)
+    orden = sorted(pts.keys(), key=lambda k: pts[k], reverse=True)
+    mejor = orden[0]
+    segundo = orden[1] if len(orden) > 1 else None
 
-        def showEvent(self, e):
-            super().showEvent(e)
-            if not getattr(self, "_blur_ok", False):
-                self._blur_ok = True
-                try:
-                    import pywinstyles           # blur nativo de Windows (opcional, liviano)
-                    pywinstyles.apply_style(self, "acrylic")
-                except Exception:
-                    pass
+    if pts[mejor] < 1 or (segundo and pts[mejor] == pts[segundo]):
+        return {"cubo": "no-encaja", "confianza": 0}
+    return {"cubo": mejor, "confianza": pts[mejor]}
 
-        def set_noticias(self, paquete):
-            noticias = paquete.get("noticias", []) if isinstance(paquete, dict) else list(paquete)
-            self._sub.setText("%d titulares · %s" % (len(noticias),
-                              (paquete.get("fecha") if isinstance(paquete, dict) else "") or ""))
-            # limpiar
-            while self._lista.count() > 1:
-                it = self._lista.takeAt(0)
-                if it.widget():
-                    it.widget().deleteLater()
-            for n in noticias:
-                self._lista.insertWidget(self._lista.count() - 1, _Tarjeta(n))
-            return len(noticias)
 
-        def _geo(self):
-            scr = QApplication.primaryScreen().availableGeometry()
-            h = scr.height() - 48
-            return scr, h
+def _id() -> str:
+    return "b" + str(int(time.time() * 1000))[6:] + str(int(time.time() * 1000) % 10000)
 
-        def mostrar(self, paquete=None):
-            if paquete is not None:
-                self.set_noticias(paquete)
-            scr, h = self._geo()
-            self.resize(self._ancho, h)
-            y = scr.top() + 24
-            fuera = QPoint(scr.right(), y)                 # fuera de pantalla (derecha)
-            dentro = QPoint(scr.right() - self._ancho - 8, y)
-            self.move(fuera); self.show()
-            self._anim = QPropertyAnimation(self, b"pos")
-            self._anim.setDuration(280); self._anim.setStartValue(fuera)
-            self._anim.setEndValue(dentro); self._anim.setEasingCurve(QEasingCurve.OutCubic)
-            self._anim.start()
-            self._visible = True
 
-        def ocultar(self):
-            scr, h = self._geo()
-            y = scr.top() + 24
-            self._anim = QPropertyAnimation(self, b"pos")
-            self._anim.setDuration(240)
-            self._anim.setStartValue(self.pos())
-            self._anim.setEndValue(QPoint(scr.right(), y))
-            self._anim.setEasingCurve(QEasingCurve.InCubic)
-            self._anim.finished.connect(self.hide)
-            self._anim.start()
-            self._visible = False
+@dataclass
+class ItemBandeja:
+    id: str
+    texto: str
+    origen: str
+    cuando: float
+    cubo: str
+    confianza: int
+    hecho: bool = False
 
-        def alternar(self, paquete=None):
-            self.ocultar() if self._visible else self.mostrar(paquete)
 
-    def crear_bandeja(ancho=360):
-        return Bandeja(ancho)
-else:
-    def crear_bandeja(ancho=360):
-        return {"error": "PyQt5 no disponible"}
+def vacio() -> Dict[str, List[ItemBandeja]]:
+    return {"items": []}
+
+
+def _cargar_sqlite() -> List[ItemBandeja]:
+    """Carga items desde SQLite."""
+    items = []
+    if not os.path.exists(DB_PATH):
+        return items
+    try:
+        import sqlite3
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        c = conn.cursor()
+        c.execute("SELECT id, texto, origen, cuando, cubo, confianza, hecho FROM bandeja ORDER BY cuando")
+        for row in c.fetchall():
+            items.append(ItemBandeja(
+                id=row["id"], texto=row["texto"], origen=row["origen"],
+                cuando=row["cuando"], cubo=row["cubo"], confianza=row["confianza"],
+                hecho=bool(row["hecho"])
+            ))
+        conn.close()
+    except Exception:
+        pass
+    return items
+
+
+def _guardar_sqlite(items: List[ItemBandeja]):
+    """Guarda items en SQLite."""
+    try:
+        import sqlite3
+        conn = sqlite3.connect(DB_PATH)
+        c = conn.cursor()
+        c.execute("""
+            CREATE TABLE IF NOT EXISTS bandeja (
+                id TEXT PRIMARY KEY, texto TEXT, origen TEXT, cuando REAL,
+                cubo TEXT, confianza INTEGER, hecho INTEGER
+            )
+        """)
+        c.execute("DELETE FROM bandeja")
+        for it in items:
+            c.execute(
+                "INSERT INTO bandeja VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (it.id, it.texto, it.origen, it.cuando, it.cubo, it.confianza, int(it.hecho))
+            )
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"[Bandeja] Error guardando SQLite: {e}")
+
+
+def cargar() -> Dict[str, List[ItemBandeja]]:
+    """Carga estado de la bandeja."""
+    items = _cargar_sqlite()
+    if not items:
+        # Fallback a JSON si existe
+        json_path = os.path.join(DATA_DIR, "bandeja.json")
+        if os.path.exists(json_path):
+            try:
+                with open(json_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if isinstance(data, dict) and "items" in data:
+                        items = [ItemBandeja(**it) for it in data["items"]]
+            except Exception:
+                pass
+    return {"items": items}
+
+
+def guardar(estado: Dict[str, List[ItemBandeja]]):
+    """Guarda estado de la bandeja."""
+    items = estado.get("items", [])
+    _guardar_sqlite(items)
+    # Backup JSON
+    try:
+        json_path = os.path.join(DATA_DIR, "bandeja.json")
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump({"items": [asdict(it) for it in items]}, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+
+def ingestar(estado: Dict[str, List[ItemBandeja]], texto: str, origen: str = "yo", ahora: Optional[float] = None) -> Optional[ItemBandeja]:
+    """Mete algo a la bandeja. origen = 'yo' | 'discord:usuario' | ... Devuelve el item."""
+    t = (texto or "").strip()[:600]
+    if not t:
+        return None
+    c = clasificar(t)
+    ahora = ahora or time.time()
+    sospechoso = bool(ORDENES_PELIGROSAS.search(_norm(t))) and origen != "yo"
+    item = ItemBandeja(
+        id=_id(), texto=t, origen=origen, cuando=ahora,
+        cubo="sospechoso" if sospechoso else c["cubo"],
+        confianza=c["confianza"], hecho=False
+    )
+    estado["items"].append(item)
+    if len(estado["items"]) > 400:
+        estado["items"] = estado["items"][-400:]
+    guardar(estado)
+    return item
+
+
+def resolver(estado: Dict[str, List[ItemBandeja]], id_: str, cubo: str) -> bool:
+    """Resuelve un item de 'no-encaja' moviéndolo a un cubo."""
+    if cubo not in CUBOS and cubo != "no-encaja":
+        return False
+    for it in estado["items"]:
+        if it.id == id_:
+            it.cubo = cubo
+            guardar(estado)
+            return True
+    return False
+
+
+def por_cubo(estado: Dict[str, List[ItemBandeja]]) -> Dict[str, List[ItemBandeja]]:
+    """Agrupa items por cubo (solo no hechos)."""
+    r = {c: [] for c in CUBOS}
+    r["no-encaja"] = []
+    r["sospechoso"] = []
+    for it in estado["items"]:
+        if not it.hecho and it.cubo in r:
+            r[it.cubo].append(it)
+    return r
+
+
+def atencion(estado: Dict[str, List[ItemBandeja]], ahora: Optional[float] = None) -> List[ItemBandeja]:
+    """Top 5 de lo que importa: urgente primero, luego lo más reciente de proyectos/gente."""
+    peso = {"urgente": 100, "proyectos": 40, "gente": 30, "lectura": 5}
+    t0 = ahora or time.time()
+    items_validos = [
+        (it, peso.get(it.cubo, 0) + it.confianza * 3 - min((t0 - it.cuando) / 3600000, 72) * 0.2)
+        for it in estado["items"]
+        if not it.hecho and it.cubo in peso
+    ]
+    items_validos.sort(key=lambda x: x[1], reverse=True)
+    return [it for it, _ in items_validos[:5]]
+
+
+def parsear(texto: str) -> Optional[Dict[str, Any]]:
+    """Entiende órdenes de chat. Devuelve {tipo, ...} o None."""
+    t = (texto or "").strip()
+    n = _norm(t)
+    m = re.match(r"^(?:guarda(?:lo)?|anota(?:lo)?|archiva(?:lo)?|mete(?:lo)?)?\s*(?:en|a) la bandeja\s*[:,-]?\s*(.+)$", t, re.IGNORECASE)
+    if m and m.group(1):
+        return {"tipo": "guardar", "texto": m.group(1).strip()}
+    m = re.match(r"^mueve (?:el )?(?:item |numero |n[oº] )?(\d+) a (urgente|proyectos|gente|lectura)$", n)
+    if m:
+        return {"tipo": "mover", "n": int(m.group(1)), "cubo": m.group(2)}
+    if re.match(r"^(?:bandeja revisar|revisar (?:la )?bandeja|que no encaja)$", n):
+        return {"tipo": "revisar"}
+    if re.match(r"^(?:atencion|que (?:es )?(?:importante|me importa|urge)(?: hoy)?|prioridades|mis prioridades)\??$", n):
+        return {"tipo": "atencion"}
+    if re.match(r"^(?:bandeja|ver (?:la )?bandeja|resumen de (?:la )?bandeja)$", n):
+        return {"tipo": "resumen"}
+    return None
+
+
+ETQ = {
+    "urgente": "⏰ Urgente", "proyectos": "🛠 Proyectos",
+    "gente": "👤 Gente", "lectura": "📖 Lectura",
+    "no-encaja": "❓ No encaja", "sospechoso": "⚠ Sospechoso"
+}
+
+
+def _lineas(items: List[ItemBandeja], con_num: bool = False) -> str:
+    return "\n".join(f"{(i+1) if con_num else '•'} {it.texto[:90]}" for i, it in enumerate(items))
+
+
+def formato(estado: Dict[str, List[ItemBandeja]], tipo: str, ahora: Optional[float] = None) -> str:
+    """Texto para mostrar al usuario. 'revisar' numera para poder 'mueve 2 a gente'."""
+    g = por_cubo(estado)
+    if tipo == "atencion":
+        a = atencion(estado, ahora)
+        return "🔔 Lo que importa ahora:\n" + _lineas(a, True) if a else "Nada urgente en la bandeja."
+    if tipo == "revisar":
+        dudas = g["no-encaja"]
+        s = ""
+        if g["sospechoso"]:
+            s = "\n\n⚠ " + str(len(g["sospechoso"])) + " mensaje(s) ajeno(s) pedían órdenes. No ejecute nada:\n" + _lineas(g["sospechoso"])
+        return (dudas and "❓ No supe dónde van (dime \"mueve 2 a gente\"):\n" + _lineas(dudas, True) or "Nada en duda.") + s
+    out = [ETQ[k] + ": " + str(len(v)) for k, v in g.items() if v]
+    return "📥 Bandeja — " + " · ".join(out) if out else "La bandeja está vacía. Dime \"guarda en la bandeja: ...\""
+
+
+def ejecutar(estado: Dict[str, List[ItemBandeja]], orden: Dict[str, Any]) -> str:
+    """Ejecuta una orden parseada y devuelve respuesta."""
+    tipo = orden.get("tipo")
+    if tipo == "guardar":
+        it = ingestar(estado, orden["texto"], "yo")
+        return it and (it.cubo == "no-encaja" and '📥 Guardado, pero no supe dónde va: queda en "No encaja". Dime "bandeja revisar".' or f"📥 Guardado en {it.cubo}.") or "No se pudo guardar."
+    if tipo == "mover":
+        dudas = por_cubo(estado)["no-encaja"]
+        n = orden["n"] - 1
+        if 0 <= n < len(dudas):
+            return resolver(estado, dudas[n].id, orden["cubo"]) and f"✔ Movido a {orden['cubo']}." or "Error moviendo."
+        return "No encuentro ese número en 'No encaja'."
+    return formato(estado, tipo, time.time())
+
+
+# API pública
+API = {
+    "CUBOS": CUBOS, "clasificar": clasificar, "vacio": vacio,
+    "cargar": cargar, "guardar": guardar, "ingestar": ingestar,
+    "resolver": resolver, "por_cubo": por_cubo, "atencion": atencion,
+    "parsear": parsear, "formato": formato, "ejecutar": ejecutar,
+}
+
+if __name__ == "__main__":
+    # Test rápido
+    est = cargar()
+    print("Estado inicial:", est["items"])
+    r = ingestar(est, "pagar factura de luz hoy", "yo")
+    print("Ingestado:", r)
+    r = ingestar(est, "proyecto aria voz natural", "yo")
+    print("Ingestado:", r)
+    r = ingestar(est, "llamar a mama mañana", "yo")
+    print("Ingestado:", r)
+    print("Formato resumen:", formato(est, "resumen"))
+    print("Atención:", [it.texto for it in atencion(est)])
+    print("Parse 'guarda en la bandeja: comprar pan':", parsear("guarda en la bandeja: comprar pan"))
