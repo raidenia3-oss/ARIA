@@ -10,13 +10,14 @@
 - Temas: "cyberpunk" (ARIA original), "aria" (Gran Sabia), "asagi" (Ninja hacker).
 Todo en el mismo proceso Qt: sin servidores, sin dependencias nuevas.
 """
+
 import json
 import os
 import time
 
-from PyQt5.QtCore import Qt, QTimer, QPoint, QRectF
-from PyQt5.QtGui import QPainter, QColor, QFont, QPainterPath, QPen, QFontMetrics
-from PyQt5.QtWidgets import QWidget, QMenu, QApplication
+from PyQt5.QtCore import QPoint, QPointF, QRect, QRectF, Qt, QTimer
+from PyQt5.QtGui import QColor, QFont, QFontMetrics, QPainter, QPainterPath, QPen
+from PyQt5.QtWidgets import QApplication, QMenu, QWidget
 
 _DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _POS = os.path.join(_DIR, "data", "mascota.json")
@@ -63,10 +64,16 @@ def recortar(texto, n=180):
 
 class Mascota(QWidget):
     def __init__(self, al_doble_clic=None, al_callar=None, al_cerrar=None, tema="aria"):
-        super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
+        super().__init__(
+            None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+        )
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setAttribute(Qt.WA_ShowWithoutActivating)
-        self.al_doble_clic, self.al_callar, self.al_cerrar = al_doble_clic, al_callar, al_cerrar
+        self.al_doble_clic, self.al_callar, self.al_cerrar = (
+            al_doble_clic,
+            al_callar,
+            al_cerrar,
+        )
         self._tema = tema
         self._globo = ""
         self._globo_hasta = 0.0
@@ -81,9 +88,21 @@ class Mascota(QWidget):
         self._sheet = None
         self._fx = None
         try:
-            from chibi import ChibiController, ChibiState, SpriteSheet, EmocionFX, DEFAULT_STATES
+            from chibi import (
+                DEFAULT_STATES,
+                ChibiController,
+                ChibiState,
+                EmocionFX,
+                SpriteSheet,
+            )
+
             self._ctrl = ChibiController()
-            self._sheet = SpriteSheet(os.path.join(_DIR, "assets", "chibi", tema), LADO, LADO, tema_nombre=tema)
+            self._sheet = SpriteSheet(
+                os.path.join(_DIR, "assets", "chibi", tema),
+                LADO,
+                LADO,
+                tema_nombre=tema,
+            )
             self._fx = EmocionFX()
             self._ChibiState = ChibiState
         except Exception:
@@ -106,7 +125,9 @@ class Mascota(QWidget):
     # --- API
     def decir(self, texto, segundos=None):
         self._globo = recortar(texto)
-        self._globo_hasta = time.time() + (segundos or max(4.0, min(12.0, len(self._globo) / 14.0)))
+        self._globo_hasta = time.time() + (
+            segundos or max(4.0, min(12.0, len(self._globo) / 14.0))
+        )
         self._ajustar()
         self.update()
 
@@ -165,15 +186,15 @@ class Mascota(QWidget):
 
         # colores por tema
         if self._tema == "asagi":
-            TEMA_ORO = QColor(0xe2, 0xb0, 0x4a)  # oro asagi
+            TEMA_ORO = QColor(0xE2, 0xB0, 0x4A)  # oro asagi
             TEMA_TINTA = QColor(5, 11, 13, 240)  # noche
-            TEMA_PAPEL = QColor(0xff, 0xe8, 0xe8)  # piel clara
-            TEMA_BORDE = QColor(0x3c, 0xc4, 0xc9, 180)  # asagi cian
+            TEMA_PAPEL = QColor(0xFF, 0xE8, 0xE8)  # piel clara
+            TEMA_BORDE = QColor(0x3C, 0xC4, 0xC9, 180)  # asagi cian
         elif self._tema == "aria":
-            TEMA_ORO = QColor(0xe6, 0xc3, 0x6a)  # oro aria
+            TEMA_ORO = QColor(0xE6, 0xC3, 0x6A)  # oro aria
             TEMA_TINTA = QColor(7, 8, 15, 240)  # fondo aria
-            TEMA_PAPEL = QColor(0xf0, 0xf0, 0xf2)  # porcelana
-            TEMA_BORDE = QColor(0xa9, 0x9b, 0xff, 180)  # lila
+            TEMA_PAPEL = QColor(0xF0, 0xF0, 0xF2)  # porcelana
+            TEMA_BORDE = QColor(0xA9, 0x9B, 0xFF, 180)  # lila
         else:  # cyberpunk
             TEMA_ORO = ORO
             TEMA_TINTA = TINTA
@@ -185,7 +206,7 @@ class Mascota(QWidget):
 
         if self._ctrl is not None and self._sheet is not None:
             bob = (time.time() * 2) % 6.28
-            bob = __import__('math').sin(bob) * (LADO * 0.01)
+            bob = __import__("math").sin(bob) * (LADO * 0.01)
             dest = QRectF(chibi_rect.x(), chibi_rect.y() + bob, LADO, LADO)
             src = self._sheet.frame(self._ctrl.estado, self._ctrl.frame)
             p.drawPixmap(dest, self._sheet.pixmap, QRectF(src))
@@ -231,7 +252,11 @@ class Mascota(QWidget):
         p.setBrush(QColor(20, 30, 50))
         p.setPen(Qt.NoPen)
         for ox in (-s * 0.11, s * 0.11):
-            p.drawEllipse(QPointF(ex + ox + dx * s * 0.015, ey + dy * s * 0.015), s * 0.02, s * 0.025)
+            p.drawEllipse(
+                QPointF(ex + ox + dx * s * 0.015, ey + dy * s * 0.015),
+                s * 0.02,
+                s * 0.025,
+            )
 
     # --- ratón
     def mousePressEvent(self, e):
@@ -258,8 +283,10 @@ class Mascota(QWidget):
 
     def contextMenuEvent(self, e):
         m = QMenu(self)
-        m.setStyleSheet("QMenu{background:#15070e;color:#f0f0f8;border:1px solid #ffda13;font:10pt 'JetBrains Mono';}"
-                        "QMenu::item:selected{background:rgba(255, 218, 19, 60);}")
+        m.setStyleSheet(
+            "QMenu{background:#15070e;color:#f0f0f8;border:1px solid #ffda13;font:10pt 'JetBrains Mono';}"
+            "QMenu::item:selected{background:rgba(255, 218, 19, 60);}"
+        )
         a1 = m.addAction("Abrir ARIA")
         a2 = m.addAction("Callar")
         a3 = m.addAction("Ocultar mascota")

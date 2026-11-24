@@ -3521,164 +3521,186 @@ def run_desktop():
     app.setPalette(palette)
     print("[UI] QApplication created", flush=True)
 
-    va = VAAdapter()
-    print("[UI] VA local iniciado", flush=True)
+    # ---- Splash window: show IMMEDIATELY so Windows doesn't mark "not responding" ----
+    from PyQt5.QtWidgets import QLabel, QVBoxLayout, QWidget
+    from PyQt5.QtCore import Qt, QTimer
+    splash = QWidget(None, Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
+    splash.setAttribute(Qt.WA_TranslucentBackground)
+    splash.setFixedSize(400, 180)
+    splash.move((app.primaryScreen().geometry().width() - 400) // 2,
+                (app.primaryScreen().geometry().height() - 180) // 2)
+    sl = QVBoxLayout(splash)
+    sl.setContentsMargins(0, 0, 0, 0)
+    label = QLabel("ARIA OS — Iniciando…")
+    label.setAlignment(Qt.AlignCenter)
+    label.setStyleSheet("""
+        QLabel {
+            background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #0f172a, stop:1 #141e3f);
+            color: #38bdf8;
+            font: 600 18px 'Segoe UI';
+            border: 1px solid rgba(56,189,248,0.3);
+            border-radius: 16px;
+        }
+    """)
+    sl.addWidget(label)
+    splash.show()
+    app.processEvents()
+    print("[UI] Splash shown", flush=True)
 
-    try:
-        from ui_shell import crear_shell
-        window = crear_shell(responder=lambda t, on_token=None: va.send(
-            {"type": "chat", "data": {"message": t}}, on_token=on_token).get("response", ""),
-            skills=va.send({"type": "list_skills"}).get("skills", []),
-            runner_skill=lambda sid, params: va.send(
-                {"type": "skill", "skill": sid, "data": {"params": params}}).get("result", {}))
-        print("[UI] ui_shell creado", flush=True)
-    except Exception as e:
-        print(f"[UI] ui_shell fallo, fallback: {e}", flush=True)
-        if _os.environ.get("ARIA_LINUX_DESKTOP") == "1":
-            window = LinuxDesktopWindow(va)
-        else:
-            window = ChatWindow(va)
-    print("[UI] Window created", flush=True)
+    # ---- Heavy init deferred ----
+    va_holder = {"va": None, "window": None, "splash": splash}
 
-    # ---- modo silencioso + bandeja del sistema ----
-    silencioso = _os.environ.get("ARIA_SILENCIOSO", "").strip().lower() in (
-        "1", "on", "true", "si", "sí", "yes")
-    bandeja_sys = None
-    try:
-        from bandeja_sistema import BandejaARIA
-        bandeja_sys = BandejaARIA(window, app)
-        if bandeja_sys.arrancar():
-            window._bandeja_sistema = bandeja_sys
-            print("[UI] Bandeja activa (tray_visible=%s)" % bandeja_sys.activa(), flush=True)
-        else:
-            print("[UI] Bandeja NO disponible en este sistema", flush=True)
-            bandeja_sys = None
-    except Exception as e:
-        print("[UI] Bandeja fallo: %s" % e, flush=True)
+    def _heavy_init():
+        va = VAAdapter()
+        print("[UI] VA local iniciado", flush=True)
+        va_holder["va"] = va
+
+        try:
+            from ui_shell import crear_shell
+            window = crear_shell(responder=lambda t, on_token=None: va.send(
+                {"type": "chat", "data": {"message": t}}, on_token=on_token).get("response", ""),
+                skills=va.send({"type": "list_skills"}).get("skills", []),
+                runner_skill=lambda sid, params: va.send(
+                    {"type": "skill", "skill": sid, "data": {"params": params}}).get("result", {}))
+            print("[UI] ui_shell creado", flush=True)
+        except Exception as e:
+            print(f"[UI] ui_shell fallo, fallback: {e}", flush=True)
+            if _os.environ.get("ARIA_LINUX_DESKTOP") == "1":
+                window = LinuxDesktopWindow(va)
+            else:
+                window = ChatWindow(va)
+        print("[UI] Window created", flush=True)
+        va_holder["window"] = window
+
+        # ---- modo silencioso + bandeja del sistema ----
+        silencioso = _os.environ.get("ARIA_SILENCIOSO", "").strip().lower() in (
+            "1", "on", "true", "si", "sí", "yes")
         bandeja_sys = None
-    if silencioso and bandeja_sys is not None:
-        print("[UI] Modo silencioso armado (la ventana no se mostrara al arrancar)", flush=True)
-    try:
-        import conversation_starters as cs
-        window._append_chat("ARIA", cs.elegir_starter("Daniel"), C_ACCENT_CYAN_BRIGHT)
-    except Exception:
-        pass
-    if not isinstance(window, LinuxDesktopWindow) and hasattr(window, "load_skills"):
-        window.load_skills()
-        print("[UI] Skills loaded", flush=True)
-
-    # ---- Enlace ASAGI: mensajes que llegan del celular aparecen en el chat ----
-    if va.brain is not None:
-        def _enlace_cb_desktop(texto):
-            texto = str(texto or "").strip()
-            if not texto:
-                return
-            # Thread-safe: Shell usa cola + timer; ChatWindow usa senal pyqt
-            if hasattr(window, "_bots_cola") and window._bots_cola is not None:
-                window._bots_cola.put(lambda: window._linea("«ASAGI» %s" % texto, "aria"))
-            elif hasattr(window, "aria_says"):
-                window.aria_says.emit(texto)
-            elif hasattr(window, "_append_chat"):
-                window._append_chat("ARIA", "«ASAGI» %s" % texto, C_ACCENT_CYAN_BRIGHT)
-        va.brain._enlace_cb = _enlace_cb_desktop
-        print("[UI] Enlace ASAGI callback conectado", flush=True)
-
-        # OSD notification overlay (sobre la ventana principal)
-        osd = OSDNotification(window)
-        window._osd = osd
-        print("[UI] OSD notification created", flush=True)
-
-        # Floating overlay orb (always-on-top mini widget)
-        overlay = OverlayOrb(window)
-        overlay.show()
-        print("[UI] OverlayOrb created (80x80, always-on-top)", flush=True)
-
-        # System tray
-        tray_icon = QIcon.fromTheme("preferences-desktop-personal")
-        if tray_icon.isNull():
-            tray_icon = _make_tray_pixmap() if False else tray_icon
-
-    # Mostrar la ventana ANTES de cualquier inicializacion pesada.
-    # Qt no renderiza hasta que arranca el evento loop; processEvents() fuerza
-    # el primer paint para que el usuario vea algo inmediato en vez de nada.
-    if silencioso and bandeja_sys is not None:
-        window.hide()
-        print("[UI] MODO SILENCIOSO: ventana oculta (visible=%s), solo bandeja"
-              % window.isVisible(), flush=True)
-    else:
-        window.show()
-        app.processEvents()
-        print("[UI] Window shown, visible=%s" % window.isVisible(), flush=True)
-
-    # Toda la inicializacion pesada se difiere al arranque del evento loop
-    # para que la ventana nunca se quede blanca/congelada al iniciar.
-    def _deferred_init():
-        # actividad (HUD de tarjetas) y modos (selector Omnitrix)
-        if not silencioso:
-            try:
-                import actividad
-                act = actividad.crear_actividad()
-                act.start()
-                act.refrescar()
-                window._actividad = act
-                act.show()
-            except Exception as e:
-                print(f"[UI] actividad fallo: {e}", flush=True)
         try:
-            import resurgir, bandeja
-            tar = resurgir.para_bandeja()
-            if tar and not silencioso:
-                b = bandeja.crear_bandeja()
-                b.mostrar({"noticias": [tar], "fecha": "HOY"})
-                window._bandeja = b
+            from bandeja_sistema import BandejaARIA
+            bandeja_sys = BandejaARIA(window, app)
+            if bandeja_sys.arrancar():
+                window._bandeja_sistema = bandeja_sys
+                print("[UI] Bandeja activa (tray_visible=%s)" % bandeja_sys.activa(), flush=True)
+            else:
+                print("[UI] Bandeja NO disponible en este sistema", flush=True)
+                bandeja_sys = None
         except Exception as e:
-            print(f"[UI] resurgir fallo: {e}", flush=True)
-        if not silencioso:
-            try:
-                import modos
-                def _al_cambiar_modo(m):
-                    try:
-                        va._forma.mostrar(m.get("forma", "nucleo"))
-                    except Exception:
-                        pass
-                    va._skills_activas = set(m.get("skills", []))
-                _nuc = None
-                try:
-                    _nuc = va._forma._cuerpo.get("nucleo") if va._forma is not None else None
-                except Exception:
-                    _nuc = None
-                sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
-                sel.start()
-                va._modos = sel
-                sel.show()
-            except Exception as e:
-                print(f"[UI] modos fallo: {e}", flush=True)
-
-        # Presence (idle show/hide) + hand react
+            print("[UI] Bandeja fallo: %s" % e, flush=True)
+            bandeja_sys = None
+        if silencioso and bandeja_sys is not None:
+            print("[UI] Modo silencioso armado (la ventana no se mostrara al arrancar)", flush=True)
         try:
-            from presence import PresenceWatcher
-            from hand_react import HandReactor
-            def _present():
-                if silencioso:
+            import conversation_starters as cs
+            window._append_chat("ARIA", cs.elegir_starter("Daniel"), C_ACCENT_CYAN_BRIGHT)
+        except Exception:
+            pass
+        if not isinstance(window, LinuxDesktopWindow) and hasattr(window, "load_skills"):
+            window.load_skills()
+            print("[UI] Skills loaded", flush=True)
+
+        # ---- Enlace ASAGI ----
+        if va.brain is not None:
+            def _enlace_cb_desktop(texto):
+                texto = str(texto or "").strip()
+                if not texto:
                     return
-                try: window.show(); window.raise_()
-                except Exception: pass
-            def _away():
-                try: window.hide()
-                except Exception: pass
-            pw = PresenceWatcher(_present, _away, threshold=300.0)
-            pw.start()
-            hr = HandReactor(lambda ev: None)
-            hr.start()
-            window._presence = pw
-            window._hand = hr
-            print("[UI] Presence + HandReactor started", flush=True)
-        except Exception as e:
-            print(f"[UI] presence/hand init failed: {e}", flush=True)
+                if hasattr(window, "_bots_cola") and window._bots_cola is not None:
+                    window._bots_cola.put(lambda: window._linea("«ASAGI» %s" % texto, "aria"))
+                elif hasattr(window, "aria_says"):
+                    window.aria_says.emit(texto)
+                elif hasattr(window, "_append_chat"):
+                    window._append_chat("ARIA", "«ASAGI» %s" % texto, C_ACCENT_CYAN_BRIGHT)
+            va.brain._enlace_cb = _enlace_cb_desktop
+            print("[UI] Enlace ASAGI callback conectado", flush=True)
 
-        print("[UI] Inicializacion diferida completada", flush=True)
+            osd = OSDNotification(window)
+            window._osd = osd
+            print("[UI] OSD notification created", flush=True)
 
-    QTimer.singleShot(0, _deferred_init)
+            overlay = OverlayOrb(window)
+            overlay.show()
+            print("[UI] OverlayOrb created (80x80, always-on-top)", flush=True)
+
+        # Swap splash -> main window
+        if silencioso and bandeja_sys is not None:
+            window.hide()
+            print("[UI] MODO SILENCIOSO: ventana oculta (visible=%s), solo bandeja"
+                  % window.isVisible(), flush=True)
+        else:
+            window.show()
+            app.processEvents()
+            print("[UI] Window shown, visible=%s" % window.isVisible(), flush=True)
+        va_holder["splash"].close()
+
+        # Deferred heavy init (actividad, modos, presence, etc.)
+        def _deferred_init():
+            if not silencioso:
+                try:
+                    import actividad
+                    act = actividad.crear_actividad()
+                    act.start()
+                    act.refrescar()
+                    window._actividad = act
+                    act.show()
+                except Exception as e:
+                    print(f"[UI] actividad fallo: {e}", flush=True)
+            try:
+                import resurgir, bandeja
+                tar = resurgir.para_bandeja()
+                if tar and not silencioso:
+                    b = bandeja.crear_bandeja()
+                    b.mostrar({"noticias": [tar], "fecha": "HOY"})
+                    window._bandeja = b
+            except Exception as e:
+                print(f"[UI] resurgir fallo: {e}", flush=True)
+            if not silencioso:
+                try:
+                    import modos
+                    def _al_cambiar_modo(m):
+                        try:
+                            va._forma.mostrar(m.get("forma", "nucleo"))
+                        except Exception:
+                            pass
+                        va._skills_activas = set(m.get("skills", []))
+                    _nuc = None
+                    try:
+                        _nuc = va._forma._cuerpo.get("nucleo") if va._forma is not None else None
+                    except Exception:
+                        _nuc = None
+                    sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
+                    sel.start()
+                    va._modos = sel
+                    sel.show()
+                except Exception as e:
+                    print(f"[UI] modos fallo: {e}", flush=True)
+
+            try:
+                from presence import PresenceWatcher
+                from hand_react import HandReactor
+                def _present():
+                    if silencioso:
+                        return
+                    try: window.show(); window.raise_()
+                    except Exception: pass
+                def _away():
+                    try: window.hide()
+                    except Exception: pass
+                pw = PresenceWatcher(_present, _away, threshold=300.0)
+                pw.start()
+                hr = HandReactor(lambda ev: None)
+                hr.start()
+                window._presence = pw
+                window._hand = hr
+                print("[UI] Presence + HandReactor started", flush=True)
+            except Exception as e:
+                print(f"[UI] presence/hand init failed: {e}", flush=True)
+
+            print("[UI] Inicializacion diferida completada", flush=True)
+
+        QTimer.singleShot(0, _deferred_init)
+
+    QTimer.singleShot(0, _heavy_init)
     sys.exit(app.exec_())
 
 

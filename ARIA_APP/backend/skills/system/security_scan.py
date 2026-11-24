@@ -29,7 +29,9 @@ def suspicious_files(root: str = ".") -> List[str]:
 
 
 def run(params: Dict[str, Any]) -> Dict[str, Any]:
-    host = str(params.get("host", "127.0.0.1"))
+    host = str(params.get("host", ""))
+    if not host or host in ("127.0.0.1", "localhost", "::1"):
+        return {"status": "error", "error": "host loopback no permitido"}
     root = str(params.get("root", "."))
     return {
         "status": "ok",
