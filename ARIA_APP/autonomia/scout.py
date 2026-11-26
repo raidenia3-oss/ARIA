@@ -7,7 +7,6 @@ Nunca abre puertos ni consulta localhost.
 
 import os
 import json
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ARIA_APP/
 DATA_DIR = os.path.join(ROOT, "data")
@@ -25,42 +24,54 @@ class DarkScout:
     def escanear(self):
         """Retorna lista de trabajos {id, tipo, descripcion, prioridad, origen}."""
         trabajos = []
-        ahora = time.time()
+        trabajos.extend(self._escaneo_pendientes())
+        trabajos.extend(self._escaneo_cuarentena())
+        trabajos.extend(self._escaneo_extra())
+        trabajos.sort(key=lambda t: t["prioridad"], reverse=True)
+        return trabajos
 
-        # 1. Pendientes explicitos en data/pendientes/*.json
-        if os.path.isdir(PENDIENTES):
-            for nombre in sorted(os.listdir(PENDIENTES)):
-                ruta = os.path.join(PENDIENTES, nombre)
-                if not nombre.endswith(".json") or not os.path.isfile(ruta):
-                    continue
-                try:
-                    with open(ruta, encoding="utf-8") as f:
-                        datos = json.load(f)
-                    trabajos.append({
-                        "id": "pend:%s" % nombre,
-                        "tipo": datos.get("tipo", "pendiente"),
-                        "descripcion": str(datos.get("texto") or datos.get("descripcion") or nombre)[:200],
-                        "prioridad": int(datos.get("prioridad", 1)),
-                        "origen": "data/pendientes",
-                        "ruta": ruta,
-                    })
-                except Exception:
-                    continue
+    def _escaneo_pendientes(self):
+        trabajos = []
+        if not os.path.isdir(PENDIENTES):
+            return trabajos
+        for nombre in sorted(os.listdir(PENDIENTES)):
+            ruta = os.path.join(PENDIENTES, nombre)
+            if not nombre.endswith(".json") or not os.path.isfile(ruta):
+                continue
+            try:
+                with open(ruta, encoding="utf-8") as f:
+                    datos = json.load(f)
+                trabajos.append({
+                    "id": "pend:%s" % nombre,
+                    "tipo": datos.get("tipo", "pendiente"),
+                    "descripcion": str(datos.get("texto") or datos.get("descripcion") or nombre)[:200],
+                    "prioridad": int(datos.get("prioridad", 1)),
+                    "origen": "data/pendientes",
+                    "ruta": ruta,
+                })
+            except Exception:
+                continue
+        return trabajos
 
-        # 2. Scripts muertos en cuarentena/ (revisar si alguno es rescatable)
-        if os.path.isdir(CUARENTENA):
-            for nombre in sorted(os.listdir(CUARENTENA)):
-                if nombre.endswith(".py"):
-                    trabajos.append({
-                        "id": "cuar:%s" % nombre,
-                        "tipo": "revision_cuarentena",
-                        "descripcion": "Script en cuarentena pendiente de revision: %s" % nombre,
-                        "prioridad": 0,
-                        "origen": "cuarentena",
-                        "ruta": os.path.join(CUARENTENA, nombre),
-                    })
+    def _escaneo_cuarentena(self):
+        trabajos = []
+        if not os.path.isdir(CUARENTENA):
+            return trabajos
+        for nombre in sorted(os.listdir(CUARENTENA)):
+            if not nombre.endswith(".py"):
+                continue
+            trabajos.append({
+                "id": "cuar:%s" % nombre,
+                "tipo": "revision_cuarentena",
+                "descripcion": "Script en cuarentena pendiente de revision: %s" % nombre,
+                "prioridad": 0,
+                "origen": "cuarentena",
+                "ruta": os.path.join(CUARENTENA, nombre),
+            })
+        return trabajos
 
-        # 3. Directorios extra pasados por el usuario
+    def _escaneo_extra(self):
+        trabajos = []
         for d in self.extra_dirs:
             if not os.path.isdir(d):
                 continue
@@ -75,9 +86,6 @@ class DarkScout:
                         "origen": d,
                         "ruta": ruta,
                     })
-
-        # Ordenar por prioridad descendente
-        trabajos.sort(key=lambda t: t["prioridad"], reverse=True)
         return trabajos
 
     def guardar_estado(self, estado):
