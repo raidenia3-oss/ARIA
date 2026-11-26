@@ -3619,8 +3619,9 @@ def run_desktop():
             print("[UI] OSD notification created", flush=True)
 
             overlay = OverlayOrb(window)
-            overlay.show()
-            print("[UI] OverlayOrb created (80x80, always-on-top)", flush=True)
+            window._overlay = overlay
+            # overlay.show() removido: solo una ventana de ARIA
+            print("[UI] OverlayOrb created (80x80, hidden)", flush=True)
 
         # Swap splash -> main window
         if silencioso and bandeja_sys is not None:
@@ -3642,7 +3643,7 @@ def run_desktop():
                     act.start()
                     act.refrescar()
                     window._actividad = act
-                    act.show()
+                    # act.show() removido: solo una ventana de ARIA
                 except Exception as e:
                     print(f"[UI] actividad fallo: {e}", flush=True)
             try:
@@ -3671,7 +3672,7 @@ def run_desktop():
                     sel = modos.crear_selector(on_modo=_al_cambiar_modo, nucleo=_nuc, modo_inicial="analista")
                     sel.start()
                     va._modos = sel
-                    sel.show()
+                    # sel.show() removido: solo una ventana de ARIA
                 except Exception as e:
                     print(f"[UI] modos fallo: {e}", flush=True)
 
