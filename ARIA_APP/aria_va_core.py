@@ -41,6 +41,75 @@ except Exception:  # noqa: BLE001
     _enlace_adb = None
     _ENLACE_ADB_OK = False
 
+# --- Nuevos módulos integrados ---
+try:
+    from reasoning_engine import planificar as _planificar, autoevaluar as _autoevaluar, razonar_cot as _razonar_cot
+    from reasoning_engine import ejecutar_plan as _ejecutar_plan_reasoning
+    _REASONING_OK = True
+except Exception:
+    _REASONING_OK = False
+
+try:
+    from skill_registry_enhanced import get_registry as _get_skill_registry
+    _SKILL_REGISTRY_OK = True
+except Exception:
+    _SKILL_REGISTRY_OK = False
+
+try:
+    from memory_enhanced import get_memory as _get_memory_enhanced
+    _MEMORY_ENHANCED_OK = True
+except Exception:
+    _MEMORY_ENHANCED_OK = False
+
+try:
+    from skill_crystallizer import cristalizar as _cristalizar, listar as _listar_skills_cristalizadas, usar as _usar_skill_cristalizada
+    _CRYSTALLIZER_OK = True
+except Exception:
+    _CRYSTALLIZER_OK = False
+
+try:
+    from planner import get_planner as _get_planner
+    _PLANNER_OK = True
+except Exception:
+    _PLANNER_OK = False
+
+try:
+    from computer_use import _web_snapshot as _cu_web_snapshot, _web_click as _cu_web_click, _web_type as _cu_web_type
+    from computer_use import _desktop_list_windows as _cu_desktop_windows, _desktop_elements as _cu_desktop_elements
+    _COMPUTER_USE_OK = True
+except Exception:
+    _COMPUTER_USE_OK = False
+
+try:
+    from app_generator import generar_app as _generar_app, listar_apps as _listar_apps, ejecutar_app as _ejecutar_app
+    _APP_GENERATOR_OK = True
+except Exception:
+    _APP_GENERATOR_OK = False
+
+try:
+    from defensive_security import auditar_sistema as _auditar_sistema, auditar_red as _auditar_red
+    from defensive_security import hash_archivos as _hash_archivos, verificar_integridad as _verificar_integridad
+    _DEFENSIVE_SEC_OK = True
+except Exception:
+    _DEFENSIVE_SEC_OK = False
+
+try:
+    from youtube_enhanced_v2 import extraer_video as _yt_extraer_video, listar_feed as _yt_listar_feed
+    from youtube_enhanced_v2 import buscar_youtube as _yt_buscar, info_canal as _yt_info_canal
+    from youtube_enhanced_v2 import estudiar_tema as _yt_estudiar_tema, live_activos as _yt_live, shorts_recientes as _yt_shorts
+    from youtube_enhanced_v2 import playlist_videos as _yt_playlist, resumir_video as _yt_resumir
+    from youtube_enhanced_v2 import consolidar_videos as _yt_consolidar, buscar_kb as _yt_buscar_kb, agregar_a_kb as _yt_agregar_kb
+    from youtube_enhanced_v2 import extraer_keyframes as _yt_keyframes, obtener_cache as _yt_cache_get, guardar_cache as _yt_cache_set
+    _YOUTUBE_ENHANCED_OK = True
+except Exception:
+    _YOUTUBE_ENHANCED_OK = False
+
+try:
+    from voice_enhanced import get_voice_engine as _get_voice_engine, decir as _voz_decir, callar as _voz_callar, estado_voz as _voz_estado
+    _VOICE_ENHANCED_OK = True
+except Exception:
+    _VOICE_ENHANCED_OK = False
+
 ARIA_APP = Path(__file__).resolve().parent
 PROJECT_ROOT = ARIA_APP.parent
 
@@ -659,7 +728,30 @@ class LocalAIBrain:
         """Carga el LLM local (llama.cpp via brain_engine) en segundo plano. Sin servidores."""
         here = os.path.dirname(os.path.abspath(__file__))
         default_model = os.path.join(here, "models", "qwen2.5-1.5b-instruct-q4.gguf")
-        model_path = os.environ.get("ARIA_LLM_MODEL", default_model)
+        model_path = os.environ.get("ARIA_LLM_MODEL", "")
+        if not model_path or not os.path.isfile(model_path):
+            # buscar en ubicaciones compartidas (ASAGI descargo una sola vez)
+            candidatos = [
+                default_model,
+                os.path.join(here, "..", "asagi", "aria", "models", "qwen2.5-1.5b-instruct-q4.gguf"),
+                os.path.join(os.path.expanduser("~"), ".aria", "models", "qwen2.5-1.5b-instruct-q4.gguf"),
+                os.path.join(here, "models", "qwen2.5-1.5b-instruct-q4.gguf"),
+            ]
+            # USB ARIA-USB
+            try:
+                import usb_brain as _ub
+                _root = _ub.find_usb()
+                if _root:
+                    for m in _ub.list_models(_root):
+                        candidatos.append(m)
+            except Exception:
+                pass
+            for c in candidatos:
+                if c and os.path.isfile(c):
+                    model_path = c
+                    break
+            if not model_path:
+                model_path = default_model
 
         def _bg():
             try:
@@ -3058,7 +3150,230 @@ class LocalSkills:
         return {"status": "error", "error": f"Acción desconocida: {accion}"}
 
 
-# ─── Sistema de Entrenamiento de ARIA ───────────────────────────────────────
+    # --- Nuevos módulos integrados ---
+    def _reasoning_planificar(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _REASONING_OK:
+            return {"status": "error", "error": "reasoning_engine no disponible"}
+        objetivo = params.get("objetivo", "").strip()
+        if not objetivo:
+            return {"status": "error", "error": "Falta objetivo"}
+        return _planificar(objetivo, params.get("contexto"))
+
+    def _reasoning_autoevaluar(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _REASONING_OK:
+            return {"status": "error", "error": "reasoning_engine no disponible"}
+        respuesta = params.get("respuesta", "").strip()
+        objetivo = params.get("objetivo", "").strip()
+        if not respuesta or not objetivo:
+            return {"status": "error", "error": "Faltan respuesta u objetivo"}
+        return _autoevaluar(respuesta, objetivo, params.get("criterios"))
+
+    def _reasoning_cot(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _REASONING_OK:
+            return {"status": "error", "error": "reasoning_engine no disponible"}
+        pregunta = params.get("pregunta", "").strip()
+        if not pregunta:
+            return {"status": "error", "error": "Falta pregunta"}
+        return _razonar_cot(pregunta, getattr(self.brain, "_engine", None))
+
+    def _skill_registry(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _SKILL_REGISTRY_OK:
+            return {"status": "error", "error": "skill_registry_enhanced no disponible"}
+        reg = _get_skill_registry()
+        accion = params.get("accion", "listar")
+        if accion == "listar":
+            return {"status": "ok", "skills": reg.listar(params.get("categoria"), params.get("solo_habilitadas", True))}
+        if accion == "buscar":
+            return {"status": "ok", "skills": reg.buscar(params.get("query", ""), params.get("top_k", 10))}
+        if accion == "ejecutar":
+            return reg.ejecutar(params.get("skill", ""), params.get("params", {}), params.get("contexto"))
+        if accion == "recargar":
+            reg.recargar(params.get("skill"))
+            return {"status": "ok", "recargado": params.get("skill") or "all"}
+        if accion == "habilitar":
+            reg.habilitar(params.get("skill", ""), params.get("enabled", True))
+            return {"status": "ok", "habilitado": params.get("skill")}
+        if accion == "stats":
+            return {"status": "ok", "stats": reg.stats()}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _memory_enhanced(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _MEMORY_ENHANCED_OK:
+            return {"status": "error", "error": "memory_enhanced no disponible"}
+        mem = _get_memory_enhanced()
+        accion = params.get("accion", "buscar")
+        if accion == "agregar":
+            return mem.agregar(params.get("capa", "working"), params.get("contenido", ""), params.get("metadata"))
+        if accion == "buscar":
+            return {"status": "ok", "resultados": mem.buscar(params.get("query", ""), params.get("capas"), params.get("top_k", 10), params.get("umbral_semantico", 0.7))}
+        if accion == "consolidar":
+            return {"status": "ok", "stats": mem.consolidar(params.get("max_edad_working", 3600), params.get("max_edad_episodic", 86400 * 7))}
+        if accion == "stats":
+            return {"status": "ok", "stats": mem.stats()}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _crystallizer(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _CRYSTALLIZER_OK:
+            return {"status": "error", "error": "skill_crystallizer no disponible"}
+        accion = params.get("accion", "listar")
+        if accion == "cristalizar":
+            return _cristalizar(params.get("nombre", ""), params.get("descripcion", ""), params.get("pasos", []), params.get("ejemplo_uso"))
+        if accion == "listar":
+            return {"status": "ok", "skills": _listar_skills_cristalizadas()}
+        if accion == "usar":
+            return _usar_skill_cristalizada(params.get("skill_id", ""), params.get("params"))
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _planner(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _PLANNER_OK:
+            return {"status": "error", "error": "planner no disponible"}
+        pl = _get_planner()
+        accion = params.get("accion", "planificar")
+        if accion == "planificar":
+            return pl.planificar_y_ejecutar(params.get("objetivo", ""), params.get("auto_ejecutar", True), params.get("max_pasos", 20))
+        if accion == "ejecutar_plan":
+            return pl.ejecutar_plan(params.get("plan_id", ""), params.get("max_pasos", 20))
+        if accion == "razonar":
+            return pl.razonar(params.get("pregunta", ""))
+        if accion == "listar":
+            return {"status": "ok", "planes": pl.listar_plans()}
+        if accion == "cancelar":
+            pl.cancelar()
+            return {"status": "ok", "cancelado": True}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _computer_use(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _COMPUTER_USE_OK:
+            return {"status": "error", "error": "computer_use no disponible"}
+        accion = params.get("accion", "ventanas")
+        if accion == "ventanas":
+            return _cu_desktop_windows()
+        if accion == "elementos":
+            return _cu_desktop_elements(params.get("ventana", ""), params.get("max_depth", 3))
+        if accion == "snapshot":
+            try:
+                from navegador_aria import Navegador
+                nv = Navegador(headless=True)
+                nv._abrir(params.get("url", "about:blank"))
+                snap = _cu_web_snapshot(nv._page)
+                nv.cerrar()
+                return snap
+            except Exception as e:
+                return {"status": "error", "error": str(e)}
+        if accion == "click":
+            try:
+                from navegador_aria import Navegador
+                nv = Navegador(headless=True)
+                nv._abrir(params.get("url", "about:blank"))
+                res = _cu_web_click(nv._page, params.get("target", ""))
+                nv.cerrar()
+                return res
+            except Exception as e:
+                return {"status": "error", "error": str(e)}
+        if accion == "escribe":
+            try:
+                from navegador_aria import Navegador
+                nv = Navegador(headless=True)
+                nv._abrir(params.get("url", "about:blank"))
+                res = _cu_web_type(nv._page, params.get("texto", ""), params.get("target"))
+                nv.cerrar()
+                return res
+            except Exception as e:
+                return {"status": "error", "error": str(e)}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _app_generator(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _APP_GENERATOR_OK:
+            return {"status": "error", "error": "app_generator no disponible"}
+        accion = params.get("accion", "listar")
+        if accion == "generar":
+            return _generar_app(params.get("descripcion", ""), params.get("nombre"))
+        if accion == "listar":
+            return {"status": "ok", "apps": _listar_apps()}
+        if accion == "ejecutar":
+            return _ejecutar_app(params.get("app_id", ""), params.get("args"))
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _defensive_security(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _DEFENSIVE_SEC_OK:
+            return {"status": "error", "error": "defensive_security no disponible"}
+        accion = params.get("accion", "auditar_sistema")
+        if accion == "auditar_sistema":
+            return _auditar_sistema()
+        if accion == "auditar_red":
+            return _auditar_red(params.get("host"))
+        if accion == "hash_archivos":
+            return _hash_archivos(params.get("ruta", ""), params.get("algoritmo", "sha256"))
+        if accion == "verificar_integridad":
+            return _verificar_integridad(params.get("baseline_path", ""), params.get("ruta", ""))
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    def _youtube_enhanced(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _YOUTUBE_ENHANCED_OK:
+            return {"status": "error", "error": "youtube_enhanced no disponible"}
+        try:
+            from navegador_aria import Navegador
+        except Exception as e:
+            return {"status": "error", "error": f"navegador_aria no disponible: {e}"}
+        nv = Navegador(headless=True)
+        try:
+            accion = params.get("accion", "extraer_video")
+            if accion == "extraer_video":
+                return _yt_extraer_video(nv, params.get("url", ""))
+            if accion == "listar_feed":
+                return {"status": "ok", "videos": _yt_listar_feed(nv, params.get("url"), params.get("limite", 20))}
+            if accion == "buscar":
+                return {"status": "ok", "videos": _yt_buscar(nv, params.get("query", ""), params.get("limite", 15))}
+            if accion == "canal":
+                return _yt_info_canal(nv, params.get("url", ""))
+            if accion == "estudiar_tema":
+                return _yt_estudiar_tema(nv, params.get("tema", ""), params.get("max_videos", 5))
+            if accion == "live":
+                return {"status": "ok", "videos": _yt_live(nv, params.get("query", ""))}
+            if accion == "shorts":
+                return {"status": "ok", "videos": _yt_shorts(nv, params.get("query", ""), params.get("limite", 10))}
+            if accion == "playlist":
+                return {"status": "ok", "videos": _yt_playlist(nv, params.get("playlist_url", ""), params.get("limite", 50))}
+            if accion == "resumir":
+                return {"status": "ok", "resumen": _yt_resumir(params.get("info", {}), lambda p: self.brain.chat(p).get("response", ""))}
+            if accion == "consolidar":
+                infos = params.get("infos", [])
+                return {"status": "ok", "consolidado": _yt_consolidar(infos, lambda p: self.brain.chat(p).get("response", ""))}
+            if accion == "buscar_kb":
+                return {"status": "ok", "resultados": _yt_buscar_kb(params.get("query", ""), params.get("max_results", 5))}
+            if accion == "agregar_kb":
+                _yt_agregar_kb(params.get("video_id", ""), params.get("titulo", ""), params.get("resumen", ""), params.get("tags", []))
+                return {"status": "ok", "agregado": True}
+            if accion == "keyframes":
+                return {"status": "ok", "frames": _yt_keyframes(nv, params.get("url", ""), params.get("intervalos"))}
+            if accion == "cache_get":
+                return {"status": "ok", "info": _yt_cache_get(params.get("video_id", ""))}
+            if accion == "estudio":
+                return {"status": "ok", "estudio": _yt_estudiar_tema(nv, params.get("tema", ""), params.get("max_videos", 5))}
+            return {"status": "error", "error": f"Acción desconocida: {accion}"}
+        finally:
+            nv.cerrar()
+
+    def _voice_enhanced(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        if not _VOICE_ENHANCED_OK:
+            return {"status": "error", "error": "voice_enhanced no disponible"}
+        accion = params.get("accion", "estado")
+        if accion == "decir":
+            return {"status": "ok", "id": _voz_decir(params.get("texto", ""), params.get("prioridad", "normal"), params.get("velocidad", 1.0), params.get("emocion", "neutral"), params.get("personalidad", "aria"), params.get("callback"))}
+        if accion == "callar":
+            _voz_callar(params.get("solo_actual", False))
+            return {"status": "ok", "callado": True}
+        if accion == "pausar":
+            _get_voice_engine().pausar()
+            return {"status": "ok", "pausado": True}
+        if accion == "reanudar":
+            _get_voice_engine().reanudar()
+            return {"status": "ok", "reanudado": True}
+        if accion == "estado":
+            return {"status": "ok", "estado": _voz_estado()}
+        return {"status": "error", "error": f"Acción desconocida: {accion}"}
+
+    # -- OSINT pasivo (solo informacion publica) ------------------------------
 
 class TaskDifficulty(Enum):
     EASY = "easy"

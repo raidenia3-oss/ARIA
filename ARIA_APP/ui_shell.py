@@ -3349,6 +3349,30 @@ if _QT:
             ):
                 m.decir(texto)
 
+        def _cmd_dispatch(self, t):
+            """Intenta cada _cmd_XXX en orden; devuelve True si alguno consumió el comando."""
+            for nombre in (
+                "ayuda", "escritorio", "habilidades", "voz_extra", "wiki", "taller",
+                "claude", "fondo", "rollercoin", "sesiones", "video", "correo", "orden",
+                "traspaso", "musa", "vista", "darkfactory", "navegador",
+            ):
+                fn = getattr(self, "_cmd_" + nombre, None)
+                if fn is not None and fn(t):
+                    return True
+            return False
+
+        def _manejar_complejos(self, t):
+            """Dispatch de comandos complejos extraídos de _enviar para bajar complejidad ciclómica."""
+            for nombre in (
+                "ensenar", "nivel", "manos", "informe", "mapas", "recuerdos",
+                "personajes", "actualizar", "componentes", "variantes", "agentes",
+                "skills_cmds", "chat_por_defecto",
+            ):
+                fn = getattr(self, "_manejar_" + nombre, None)
+                if fn is not None and fn(t):
+                    return True
+            return False
+
         def _enviar(self):
             t = self.entrada.text().strip()
             if not t:
@@ -3372,7 +3396,7 @@ if _QT:
                     return
             except Exception as exc:
                 print("[UI] dispatcher de comandos: %s" % exc, flush=True)
-            if self._cmd_ayuda(t):
+            if self._cmd_dispatch(t):
                 return
             if _re.match(
                 r"^(?:modo escritorio|modo sistema|pantalla completa|se mi escritorio|sé mi escritorio)$",
@@ -3390,43 +3414,17 @@ if _QT:
                 self.entrada.clear()
                 self._modo_escritorio(False)
                 return
-            if self._cmd_escritorio(t):
-                return
-            if self._cmd_habilidades(t):
-                return
-            if self._cmd_voz_extra(t):
-                return
-            if self._cmd_wiki(t):
-                return
-            if self._cmd_taller(t):
-                return
-            if self._cmd_claude(t):
-                return
-            if self._cmd_fondo(t):
-                return
-            if self._cmd_rollercoin(t):
-                return
-            if self._cmd_sesiones(t):
-                return
-            if self._cmd_video(t):
-                return
-            if self._cmd_correo(t):
-                return
-            if self._cmd_orden(t):
-                return
-            if self._cmd_traspaso(t):
-                return
-            if self._cmd_musa(t):
-                return
-            if self._cmd_vista(t):
-                return
-            if self._cmd_darkfactory(t):
-                return
-            if self._cmd_navegador(t):
-                return
             if self._worker is not None and self._worker.isRunning():
                 return
-            # modo enseñar: rutinas que le muestras una vez
+            if self._manejar_complejos(t):
+                return
+
+        # ================================================================
+        # Comandos complejos extraídos de _enviar (cada uno devuelve True si consumió el comando)
+        # ================================================================
+
+        def _manejar_ensenar(self, t):
+            """Modo enseñar: rutinas que le muestras una vez."""
             try:
                 if not hasattr(self, "_ens"):
                     import ensenar
@@ -3447,7 +3445,7 @@ if _QT:
                     )
                     self.entrada.clear()
                     self._lanzar_retro(t, lambda: self._ens.ejecutar(nombre))
-                    return
+                    return True
                 rta = self._ens.manejar(t)
                 if rta is not None:
                     self.entrada.clear()
@@ -3455,9 +3453,13 @@ if _QT:
                     self._linea(rta, "aria")
                     if rta.startswith("Aprendido"):
                         self._estado_orb("picara", 2200)
-                    return
+                    return True
             except Exception:
                 pass
+            return False
+
+        def _manejar_nivel(self, t):
+            """Consulta de nivel de evolución."""
             if t.lower().strip(" ?¿") in (
                 "nivel",
                 "/nivel",
@@ -3494,8 +3496,11 @@ if _QT:
                     )
                 except Exception as exc:
                     self._linea("no pude leer mi evolución: %s" % exc, "sys")
-                return
-            # manos en la PC: árbol de accesibilidad de Windows (refs + verificar)
+                return True
+            return False
+
+        def _manejar_manos(self, t):
+            """Manos en la PC: árbol de accesibilidad de Windows."""
             mm = _re.match(
                 r"^(?:manos\s*pc|manos|usa la pc|hazlo en la pc)\s*[:,]\s*(.+)$",
                 t.strip(),
@@ -3517,7 +3522,7 @@ if _QT:
                     try:
                         import comtypes
 
-                        comtypes.CoInitialize()  # COM por hilo (el worker no es el hilo principal)
+                        comtypes.CoInitialize()
                     except Exception:
                         pass
                     import manos_pc as _mp
@@ -3534,7 +3539,7 @@ if _QT:
                                     0, txt, "ARIA", 0x00040024
                                 )
                                 == 6
-                            )  # Sí/No, encima de todo
+                            )
                         except Exception:
                             return False
 
@@ -3549,8 +3554,11 @@ if _QT:
                     return _mp.formato(h.agente(orden, pensar))
 
                 self._lanzar_retro(t, _manos)
-                return
-            # informes con fuentes (tarea larga en segundo plano) y recuerdos
+                return True
+            return False
+
+        def _manejar_informe(self, t):
+            """Informes con fuentes, mapas mundo/tema y recuerdos."""
             try:
                 mi = _re.match(
                     r"^(?:informe|reporte)\s*[:,]\s*(.+)$|^investiga a fondo\s+(.+)$",
@@ -3575,8 +3583,10 @@ if _QT:
                         )
 
                     self._lanzar_retro(t, _hacer)
-                    return
-                mw = _re.match(r"^(?:mapa|mapea)\s+mundo\s+(\S+)", t.strip(), _re.I)
+                    return True
+                mw = _re.match(
+                    r"^(?:mapa|mapea)\s+mundo\s+(\S+)", t.strip(), _re.I
+                )
                 if mw:
                     semilla = mw.group(1).strip()
                     self.entrada.clear()
@@ -3591,7 +3601,7 @@ if _QT:
                         lambda: "Mapa mundo '%s' generado en %s\nExportado: %s"
                         % (semilla, wdir, zip_path),
                     )
-                    return
+                    return True
                 mmap = _re.match(
                     r"^(?:mapa|mapea|linea de tiempo|línea de tiempo)\s*(?:de|del|sobre)?\s*[:,]?\s*(.{3,})$",
                     t.strip(),
@@ -3612,7 +3622,7 @@ if _QT:
                     self._lanzar_retro(
                         t[:80], lambda: _mapa.mapa(tema_m, pensar_m)["texto"]
                     )
-                    return
+                    return True
                 import recuerdos as _rec
 
                 rr = _rec.Recuerdos().manejar(t)
@@ -3620,10 +3630,13 @@ if _QT:
                     self.entrada.clear()
                     self._linea(t, "user")
                     self._linea(rr, "aria")
-                    return
+                    return True
             except Exception as exc:
                 self._linea("informe/recuerdos: %s" % exc, "sys")
-            # personajes (carpeta personajes/): tácticas de Patrick Jane, Barney Stinson y los que agregues
+            return False
+
+        def _manejar_personajes(self, t):
+            """Personajes (carpeta personajes/)."""
             try:
                 import personajes as _pj
 
@@ -3636,16 +3649,19 @@ if _QT:
                     if _pj.parsear(t)["tipo"] in ("haria", "crear"):
                         self.entrada.clear()
                         self._lanzar_retro(t, lambda: _pj.manejar(t, pensar_p))
-                        return
+                        return True
                     rp = _pj.manejar(t, None)
                     if rp is not None:
                         self.entrada.clear()
                         self._linea(t, "user")
                         self._linea(rp, "aria")
-                        return
+                        return True
             except Exception as exc:
                 self._linea("personajes: %s" % exc, "sys")
+            return False
 
+        def _manejar_actualizar(self, t):
+            """Buscar actualizaciones de ARIA."""
             if _re.match(
                 r"^(?:actualizate|actualízate|busca actualizaciones|actualiza aria)[.!]*$",
                 t.strip(),
@@ -3655,8 +3671,11 @@ if _QT:
                 self._linea(t, "user")
                 self._linea("Buscando actualizaciones…", "aria")
                 self._auto_actualizar(avisar_si_nada=True)
-                return
-            # componentes: todo lo que ARIA tiene cargado
+                return True
+            return False
+
+        def _manejar_componentes(self, t):
+            """Componentes cargados de ARIA."""
             try:
                 import componentes as _comp
 
@@ -3665,11 +3684,13 @@ if _QT:
                     self.entrada.clear()
                     self._linea(t, "user")
                     self._linea(rc, "aria")
-                    return
+                    return True
             except Exception as exc:
                 self._linea("componentes: %s" % exc, "sys")
+            return False
 
-            # variantes en paralelo + juez, y estado de agentes
+        def _manejar_variantes(self, t):
+            """Variantes en paralelo + juez y estado de agentes."""
             try:
                 mvar = _re.match(
                     r"^(?:variantes|opciones|candidatos)\s*[:,]\s*(.+)$",
@@ -3689,7 +3710,7 @@ if _QT:
                             )
                         ),
                     )
-                    return
+                    return True
                 if _re.match(
                     r"^[¿]?\s*(qu[eé] (?:agentes|bots) (?:tengo |hay )?(?:activos|trabajando)|estado de (?:los )?(?:agentes|bots)|mis agentes)\s*\??$",
                     t.strip(),
@@ -3721,10 +3742,13 @@ if _QT:
                             voz_local.hablar(txt)
                         except Exception:
                             pass
-                    return
+                    return True
             except Exception as exc:
                 self._linea("variantes/estado: %s" % exc, "sys")
-            # bots programados y equipo
+            return False
+
+        def _manejar_agentes(self, t):
+            """Bots programados y equipo/enjambre."""
             try:
                 ag = getattr(self, "_agenda", None)
                 me = _re.match(r"^(?:equipo|enjambre)\s*[:,]\s*(.+)$", t, _re.I)
@@ -3743,7 +3767,7 @@ if _QT:
                             )
                         ),
                     )
-                    return
+                    return True
                 if ag is not None:
                     rb = ag.manejar(t)
                     if rb is not None:
@@ -3752,21 +3776,25 @@ if _QT:
                         self._linea(rb, "aria")
                         if rb.startswith("Bot "):
                             self._estado_orb("picara", 2200)
-                        return
+                        return True
             except Exception:
                 pass
+            return False
+
+        def _manejar_skills_cmds(self, t):
+            """Comandos /skills, /skill, /ascii, /dither."""
             if t == "/skills" or t == "/skills ":
                 self.entrada.clear()
                 self._linea(t, "user")
                 self._listar_skills()
-                return
+                return True
             m = _re.match(r"^/skill\s+(\S+)\s*(.*)$", t)
             if m:
                 self.entrada.clear()
                 self._ejecutar_skill(
                     m.group(1), self._params_de(m.group(1), m.group(2)), t
                 )
-                return
+                return True
             m = _re.match(r"^/ascii\s+(.+)$", t)
             if m:
                 partes = m.group(1).strip().split()
@@ -3780,7 +3808,7 @@ if _QT:
                     lambda: self._ascii_txt(ruta, ancho),
                     pre=True,
                 )
-                return
+                return True
             m = _re.match(r"^/dither\s+(\S+)(?:\s+(\S+))?$", t)
             if m:
                 ruta = m.group(1).strip("\"'")
@@ -3790,12 +3818,16 @@ if _QT:
                     "/dither %s %s" % (ruta, paleta),
                     lambda: self._dither_txt(ruta, paleta),
                 )
-                return
+                return True
+            return False
+
+        def _manejar_chat_por_defecto(self, t):
+            """Chat normal con el cerebro conectado (último recurso)."""
             self.entrada.clear()
             self._linea(t, "user")
             if not callable(self.responder):
                 self._linea("(sin cerebro conectado)", "aria")
-                return
+                return True
             self._es_chat = True
             self._acc = ""
             self._pend_idx = len(self._hist)
@@ -3819,6 +3851,7 @@ if _QT:
             self._worker.listo.connect(self._on_listo)
             self._worker.fallo.connect(self._on_fallo)
             self._worker.start()
+            return True
 
         def _listar_skills(self):
             if not self.skills:

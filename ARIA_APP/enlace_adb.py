@@ -23,7 +23,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 ADB = "adb"
-PKG = "com.asagi.brain"
+PKG = "com.asagi.app"
 ENLACE_DIR = "/sdcard/Android/data/%s/files/enlace" % PKG
 INBOX_REMOTO = "inbox.json"   # ARIA escribe, ASAGI lee
 OUTBOX_REMOTO = "outbox.json" # ASAGI escribe, ARIA lee
