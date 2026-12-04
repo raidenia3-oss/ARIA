@@ -22,7 +22,20 @@ import threading
 import time
 from typing import Any, Dict, List, Optional
 
-ADB = "adb"
+def _resolver_adb() -> str:
+    """Busca adb: primero ~/platform-tools/adb.exe, luego PATH."""
+    candidatos = [
+        os.path.join(os.path.expanduser("~"), "platform-tools", "adb.exe"),
+        os.path.join(os.path.expanduser("~"), "platform-tools", "adb"),
+    ]
+    for c in candidatos:
+        if os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    # fallback: adb en PATH
+    return "adb"
+
+
+ADB = _resolver_adb()
 PKG = "com.asagi.app"
 ENLACE_DIR = "/sdcard/Android/data/%s/files/enlace" % PKG
 INBOX_REMOTO = "inbox.json"   # ARIA escribe, ASAGI lee

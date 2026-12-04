@@ -107,6 +107,37 @@ def _shear_horizontal_top(img, y_hasta, px):
     return out
 
 
+# ------------------------------------------------------------------ expresiones
+EXPRESIONES_BASE = {
+    'idle':     {'boca': 0.0,  'ojos': 1.0, 'cejas': 0.0, 'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.0},
+    'talk':     {'boca': 0.5,  'ojos': 0.9, 'cejas': 0.1, 'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.1},
+    'think':    {'boca': 0.0,  'ojos': 0.7, 'cejas': 0.4, 'cabeza': 0.15,'pelo': 0.0, 'mejillas': 0.0},
+    'happy':    {'boca': 0.3,  'ojos': 0.8, 'cejas': -0.2,'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.5},
+    'surprise': {'boca': 0.4,  'ojos': 1.3, 'cejas': 0.6, 'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.0},
+    'angry':    {'boca': -0.2, 'ojos': 0.6, 'cejas': -0.5,'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.0},
+    'sleep':    {'boca': 0.0,  'ojos': 0.05,'cejas': 0.0, 'cabeza': 0.05,'pelo': 0.0, 'mejillas': 0.0},
+    'wink':     {'boca': 0.2,  'ojos': 0.5, 'cejas': 0.2, 'cabeza': 0.0, 'pelo': 0.0, 'mejillas': 0.3},
+}
+
+EXPRESIONES = dict(EXPRESIONES_BASE)
+
+
+def registrar_expresion(nombre, params):
+    base = EXPRESIONES_BASE['idle'].copy()
+    base.update(params)
+    EXPRESIONES[nombre] = base
+    return True
+
+
+def _interpolar(a, b, t):
+    out = {}
+    for k in a:
+        va = a.get(k, 0.0)
+        vb = b.get(k, 0.0)
+        out[k] = va + (vb - va) * t
+    return out
+
+
 # ------------------------------------------------------------------ motor
 class ChibiCapas:
     """Avatar hibrido: deforma 1 imagen base para dar vida continua.
