@@ -105,6 +105,13 @@ except Exception:
     _YOUTUBE_ENHANCED_OK = False
 
 try:
+    from google_account_v2 import manejar as _g_manejar, conectar as _g_conectar, estado as _g_estado
+    from google_account_v2 import verificar_servicios as _g_verificar, limpiar_perfil as _g_limpiar
+    _GOOGLE_ACCOUNT_OK = True
+except Exception:
+    _GOOGLE_ACCOUNT_OK = False
+
+try:
     from voice_enhanced import get_voice_engine as _get_voice_engine, decir as _voz_decir, callar as _voz_callar, estado_voz as _voz_estado
     _VOICE_ENHANCED_OK = True
 except Exception:
@@ -1556,6 +1563,35 @@ class LocalAIBrain:
                     "Dime 'ejecuta desafío' o usa el panel de entrenamiento.")
         return None
 
+    def _google_reply(self, message: str) -> Optional[str]:
+        """Maneja comandos de cuenta Google (sin contraseñas, solo OAuth manual)."""
+        if not _GOOGLE_ACCOUNT_OK:
+            return None
+        accion = _g_manejar(message)
+        if not accion:
+            return None
+        try:
+            if accion == "conectar":
+                r = _g_conectar(esperar=False)
+                return r.get("texto", "Abriendo Chrome para tu cuenta Google.")
+            if accion == "estado":
+                r = _g_estado()
+                return r.get("texto", "Estado de Google no disponible.")
+            if accion == "verificar_servicios":
+                rs = _g_verificar()
+                lineas = []
+                for svc, r in rs.items():
+                    st = r.get("status", "?")
+                    txt = r.get("texto", "")
+                    lineas.append(f"• {svc}: {st}" + (f" — {txt}" if txt else ""))
+                return "\n".join(lineas) or "Sin datos de servicios Google."
+            if accion == "limpiar":
+                r = _g_limpiar()
+                return r.get("texto", "Perfil Google limpiado.")
+        except Exception as exc:
+            return "Google: %s" % exc
+        return None
+
     def _status_reply(self) -> str:
         parts = ["ARIA OS — Estado del sistema:"]
         parts.append(f"  IA local: {'llama.cpp (Qwen2.5-1.5B)' if self._model_loaded else 'reglas'}")
@@ -1614,6 +1650,12 @@ class LocalAIBrain:
             if sk:
                 self._record(msg, sk, "skill")
                 return {"response": sk, "provider": "local", "source": "skill"}
+
+        # 2b. Cuenta Google (conectar, estado, verificar, limpiar)
+        g = self._google_reply(msg)
+        if g:
+            self._record(msg, g, "google")
+            return {"response": g, "provider": "local", "source": "google"}
 
         # 3. Cerebro local (llama.cpp) en formato chat (ChatML)
         ev = getattr(self, "_carga_lista", None)

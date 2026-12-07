@@ -9,8 +9,16 @@ El motor chibi.py consume ese sheet+config; chibi_capas.py usa la pose 'idle' co
 imagen base para la animacion hibrida (parpadeo/respiracion/lip-sync).
 
 Diseno ORIGINAL (fusion de rasgos, no copia de personajes con copyright).
+Fusion ARIA: Ciel / Gran Sabio / Rafael - Echidna - Iroha Kohinata.
+  - Ciel/Gran Sabio/Rafael: ojos cian grandes brillantes, mirada calmada y leal;
+    visor cyber cian en la frente (informacion, energia fundamental, sabiduria).
+  - Echidna: pelo blanco puro muy largo hasta la cintura, mechones/coletas detras;
+    vestido gótico de bruja negro/blanco con encajes blancos y falda escalonada.
+  - Iroha Kohinata: cuerpo chibi petite (2-head-tall); audífonos rosa/blanco
+    over-ear alrededor del cuello; juguetona y picara en confianza.
 Fusion: pelo blanco (Echidna) + vestido gotico de bruja negro/blanco (Echidna) +
-cuerpo/proporcion chibi petite (Iroha) + audifonos rosa/blanco (Iroha) + ojos cyan leales.
+cuerpo/proporcion chibi petite (Iroha) + audifonos rosa/blanco (Iroha) + ojos cian
+leales (Ciel) + visor cyber cian en la frente (Ciel).
 """
 import os
 import json
@@ -26,7 +34,7 @@ PROMPT_BASE = ("chibi anime mascot, original character, small compact petite chi
                "eyes (saturated cyan, (cyan eyes:1.3)) with a calm devoted loyal gaze, pale skin, "
                "human girl with no animal ears, small green butterfly hair clip, soft blush, clean "
                "cel-shaded anime style, centered, full body, plain solid white background, "
-               "no watermark, no text, no logo")
+               "cyber cian visor band across forehead, no watermark, no text, no logo")
 
 # expresiones: rango picaro/travieso + calma leal (diseno original)
 POSES = [
@@ -48,7 +56,7 @@ def disponible():
     try:
         import cv2  # noqa
         import numpy  # noqa
-        import gen_imagen  # noqa
+        import gen_local  # noqa
         return True
     except Exception:
         return False
@@ -90,14 +98,17 @@ def quitar_fondo(ruta_in, ruta_out):
 
 
 def generar_sheet(tema="cyberpunk", size=256, estilo_extra="", pausa=16):
-    """Genera las poses, quita fondo y arma sheet.png + config.json. Requiere internet.
+    """Genera las poses, quita fondo y arma sheet.png + config.json.
 
-    'pausa' = segundos entre poses (el tier gratis limita ~1 imagen/15s)."""
+    Usa gen_local (diffusers, CPU, local, sin watermark, sin rate-limit) como
+    proveedor preferido. Requiere diffusers/torch instalados y rembg para
+    recorte de fondo.
+    """
     if not disponible():
-        return {"error": "faltan cv2/numpy/gen_imagen"}
+        return {"error": "faltan cv2/numpy/gen_local (diffusers/torch)"}
     import cv2
     import numpy as np
-    import gen_imagen
+    import gen_local
 
     destino = _TEMA_DIR(tema)
     tmp = os.path.join(destino, "_tmp")
@@ -109,14 +120,14 @@ def generar_sheet(tema="cyberpunk", size=256, estilo_extra="", pausa=16):
         jpg = os.path.join(tmp, "%s.jpg" % estado)
         r = None
         for intento in range(6):
-            r = gen_imagen.generar(prompt, w=size, h=size, archivo=jpg, seed=1000 + i + intento*17)
+            r = gen_local.generar(prompt, w=size, h=size, archivo=jpg,
+                                  seed=1000 + i + intento * 17)
             if r.get("ok"):
                 break
             err = str(r.get("error", ""))
-            if "503" in err or "429" in err or "402" in err:
-                time.sleep(pausa + 30*intento)
-                continue
-            break
+            if "RAM insuficiente" in err:
+                return {"error": "pose '%s': %s" % (estado, err)}
+            time.sleep(8 + 4 * intento)
         if not r or not r.get("ok"):
             return {"error": "pose '%s': %s" % (estado, r.get("error") if r else "?")}
         png = os.path.join(tmp, "%s.png" % estado)
@@ -130,22 +141,46 @@ def generar_sheet(tema="cyberpunk", size=256, estilo_extra="", pausa=16):
             cell = cv2.resize(cell, (size, size))
         filas.append((estado, cell))
         if i < len(POSES) - 1 and pausa:
-            time.sleep(pausa + 20)   # respetar el limite del tier gratis
+            time.sleep(pausa + 20)
 
-    # armar sheet vertical: 1 columna x N filas
-    canvas = np.zeros((size * len(filas), size, 4), dtype=np.uint8)
+    # --- Bounding box compartido entre todas las poses (estilo Ario Sprite Tool) ---
+    # Union de regiones con alpha>0 en todas las filas, con padding de 10%.
+    # Evita que el personaje "salte" entre poses al animar.
+    mask_union = np.zeros((size, size), dtype=bool)
+    for _estado, cell in filas:
+        alpha = cell[:, :, 3]
+        mask_union |= alpha > 0
+    ys, xs = np.where(mask_union)
+    if len(xs) == 0:
+        bw, bh = size, size
+        ox, oy = 0, 0
+    else:
+        pad = int(size * 0.10)
+        x0 = max(0, xs.min() - pad)
+        y0 = max(0, ys.min() - pad)
+        x1 = min(size, xs.max() + 1 + pad)
+        y1 = min(size, ys.max() + 1 + pad)
+        bw = x1 - x0
+        bh = y1 - y0
+        ox, oy = x0, y0
+
+    # armar sheet con cajas del tamano del bbox compartido
+    canvas = np.zeros((bh * len(filas), bw, 4), dtype=np.uint8)
     states_cfg = {}
     for i, (estado, cell) in enumerate(filas):
-        canvas[i * size:(i + 1) * size, 0:size] = cell
-        states_cfg[estado] = {"fila": i, "frames": 1, "fps": 6}
+        recorte = cell[oy:oy + bh, ox:ox + bw]
+        canvas[i * bh:(i + 1) * bh, 0:bw] = recorte
+        states_cfg[estado] = {"fila": i, "frames": 1, "fps": 6,
+                              "box_w": bw, "box_h": bh, "box_x": ox, "box_y": oy}
 
     os.makedirs(destino, exist_ok=True)
     sheet = os.path.join(destino, "sheet.png")
     cv2.imwrite(sheet, canvas)
-    cfg = {"frame_w": size, "frame_h": size, "states": states_cfg,
+    cfg = {"frame_w": bw, "frame_h": bh, "states": states_cfg,
            "eye_box": EYE_BOX, "mouth_box": MOUTH_BOX,
-           "base_state": "idle"}   # pose base para chibi_capas (animacion hibrida)
+           "base_state": "idle",
+           "bbox_shared": {"w": bw, "h": bh, "x": ox, "y": oy}}
     with open(os.path.join(destino, "config.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2)
     return {"ok": True, "sheet": sheet, "config": os.path.join(destino, "config.json"),
-            "resumen": "Avatar chibi generado: %d poses en %s" % (len(filas), sheet)}
+            "resumen": "Avatar chibi generado: %d poses en %s (bbox compartido %dx%d)" % (len(filas), sheet, bw, bh)}

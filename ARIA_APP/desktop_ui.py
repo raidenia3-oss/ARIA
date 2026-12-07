@@ -263,7 +263,17 @@ class VAAdapter:
         return {"status": "ok", "provider": "local"}
 
     def speak(self, text: str) -> None:
-        pass
+        """Habla `text` con la voz local del personaje activo (offline, en proceso)."""
+        texto = (text or "").strip()
+        if not texto:
+            return
+        try:
+            import voz_local as _vl
+            personaje = getattr(self, "_voz_personaje", "aria")
+            rol = getattr(self, "_voz_rol", "default")
+            _vl.hablar(texto, personaje=personaje, rol=rol)
+        except Exception:
+            pass
 
     def start_autonomous(self) -> None:
         self.autonomous = True
@@ -788,6 +798,10 @@ class ChatWindow(QMainWindow):
         self._setup_keyboard_shortcuts()
         self._load_settings()
         self._performance_monitor()
+        self._voz_hablado = True
+        self._voz_personaje = "aria"
+        self._voz_rol = "default"
+        self.response_received.connect(self._on_response_received)
         try:
             from chibi import crear_chibi
             self._chibi = crear_chibi(); self._chibi.start()
@@ -1402,6 +1416,38 @@ class ChatWindow(QMainWindow):
                 self._append_chat("ARIA", "Mejoras no disponibles: %s" % exc, C_ACCENT_CYAN_BRIGHT)
             return
 
+        # ---------------- comandos de control de PC (manos en la PC) ----------------
+        pc = self._cmd_pc(text)
+        if pc is not None:
+            return
+        # ---------------- voz / personaje ----------------
+        if low in ("voz on", "voz activa", "habla", "activa voz"):
+            self._voz_hablado = True
+            self._append_chat("ARIA", "Voz de salida activada. Te respondo hablando.", C_ACCENT_CYAN_BRIGHT)
+            return
+        if low in ("voz off", "voz desactiva", "calla", "desactiva voz"):
+            self._voz_hablado = False
+            try:
+                import voz_local as _vl
+                _vl.callar()
+            except Exception:
+                pass
+            self._append_chat("ARIA", "Voz de salida desactivada.", C_ACCENT_CYAN_BRIGHT)
+            return
+        m = re.match(r"^personaje\s+(.+)$", low)
+        if m:
+            nom = m.group(1).strip().lower()
+            mapa = {"ciel": ("aria", "ciel"), "gran_sabio": ("aria", "gran_sabio"), "raphael": ("aria", "raphael"),
+                    "echidna": ("aria", "echidna"), "iroha": ("aria", "iroha"),
+                    "lieselotte": ("asagi", "lieselotte"), "asagi": ("asagi", "asagi_aiba"),
+                    "levi": ("asagi", "levi_kazama")}
+            if nom in mapa:
+                self._voz_personaje, self._voz_rol = mapa[nom]
+                self._append_chat("ARIA", "Voz: %s (%s)" % (nom, self._voz_rol), C_ACCENT_CYAN_BRIGHT)
+            else:
+                self._append_chat("ARIA", "Personajes: ciel, gran_sabio, raphael, echidna, iroha, lieselotte, asagi, levi", C_ACCENT_CYAN_BRIGHT)
+            return
+
         m = low.split()
         if len(m) >= 3 and m[0] == "prueba" and m[1] == "mejora":
             try:
@@ -1456,6 +1502,109 @@ class ChatWindow(QMainWindow):
 
         threading.Thread(target=_async_chat, daemon=True).start()
 
+    # ---------------- control de PC desde el chat ----------------
+    def _cmd_pc(self, texto: str):
+        """Comandos de control de PC desde el chat: abre, escribe, mira, click, tecla, ventanas."""
+        import re as _re
+
+        def _n(s):
+            t = (s or "").strip().lower()
+            for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ñ", "n")):
+                t = t.replace(a, b)
+            return t
+
+        t = texto.strip()
+        n = t.lower()
+
+        def _app_resp(msg):
+            self._append_chat("ARIA", msg, C_ACCENT_CYAN_BRIGHT)
+            return True
+
+        m = _re.match(r"^(?:abre|abrir|lanza|ejecuta)\s+(.+)$", n)
+        if m:
+            app = t.split(None, 1)[1].strip()
+            try:
+                from app_automator import launch_app
+                nombres = {"bloc de notas": "notepad", "calculadora": "calc", "explorador": "explorer",
+                           "paint": "mspaint", "configuracion": "ms-settings:", "ajustes": "ms-settings:",
+                           "terminal": "wt", "cmd": "cmd", "powerpoint": "powerpnt", "word": "winword",
+                           "excel": "excel", "navegador": "start msedge", "chrome": "chrome", "edge": "msedge"}
+                ruta = nombres.get(_n(app), app)
+                r = launch_app(ruta)
+                if r.get("status") == "ok":
+                    return _app_resp("🖥 Abriendo %s…" % app)
+                return _app_resp("⚠ No pude abrir %s: %s" % (app, r.get("error", "?")))
+            except Exception as exc:
+                return _app_resp("⚠ Error abriendo %s: %s" % (app, exc))
+
+        if n in ("ventanas", "lista ventanas", "que ventanas tengo", "ventanas abiertas"):
+            try:
+                from app_automator import list_windows
+                wins = list_windows()
+                if wins:
+                    lista = "\n".join("• %s" % w["title"] for w in wins[:12])
+                    return _app_resp("Ventanas abiertas:\n%s" % lista)
+                return _app_resp("No hay ventanas visibles.")
+            except Exception as exc:
+                return _app_resp("⚠ %s" % exc)
+
+        m = _re.match(r"^(?:mira|mirar|pantalla|captura)\s*(?:la\s+pantalla)?$", n)
+        if m:
+            try:
+                import manos_pc as _mp
+                manos = _mp.Manos()
+                snap = manos.mirar()
+                lineas = _mp.texto_snapshot(snap, maximo=25)
+                self._append_chat("ARIA", "👁 Pantalla activa («%s»):\n%s" % (snap.get("ventana", "?"), "\n".join(lineas)), C_ACCENT_CYAN_BRIGHT)
+            except Exception as exc:
+                self._append_chat("ARIA", "⚠ No pude leer la pantalla: %s" % exc, C_ACCENT_CYAN_BRIGHT)
+            return True
+
+        m = _re.match(r"^(?:click|clic|toca|pulsa|presiona|selecciona)\s+(.+)$", n)
+        if m:
+            objetivo = t[len(t) - len(m.group(1)):].strip().strip("\"'«»")
+            try:
+                import manos_pc as _mp
+                manos = _mp.Manos()
+                snap = manos.mirar()
+                it = _mp.buscar(snap, objetivo)
+                if it is None:
+                    return _app_resp("⚠ No veo «%s» en la pantalla." % objetivo)
+                ref = it["ref"]
+                manos.hacer({"a": "tocar", "ref": ref})
+                return _app_resp("👆 Tocando «%s»." % objetivo)
+            except Exception as exc:
+                return _app_resp("⚠ No pude tocar: %s" % exc)
+
+        m = _re.match(r"^(?:escribe|escribir|teclea)\s+(?:en\s+(.+?)\s*:\s*)?(.+)$", n)
+        if m:
+            campo = m.group(1)
+            texto_a_escribir = m.group(2).strip().strip("\"'«»")
+            try:
+                import manos_pc as _mp
+                manos = _mp.Manos()
+                p = {"a": "escribir", "texto": texto_a_escribir}
+                if campo:
+                    p["campo"] = campo
+                manos.hacer(p)
+                objetivo_txt = "en «%s»" % campo if campo else "en el campo activo"
+                return _app_resp("⌨ Escribiendo %s: «%s»" % (objetivo_txt, texto_a_escribir[:60]))
+            except Exception as exc:
+                return _app_resp("⚠ No pude escribir: %s" % exc)
+
+        m = _re.match(r"^(?:tecla|pulsa|presiona)\s+(enter|intro|tab|escape|esc)$", n)
+        if m:
+            tecla = m.group(1)
+            try:
+                from app_automator import key_press
+                VK = {"enter": 0x0D, "intro": 0x0D, "tab": 0x09, "escape": 0x1B, "esc": 0x1B}
+                key_press(VK[tecla])
+                return _app_resp("⌨ Tecla %s pulsada." % tecla)
+            except Exception as exc:
+                return _app_resp("⚠ No pude pulsar la tecla: %s" % exc)
+
+        return None
+
     def _on_aria_says(self, text):
         """ARIA dice algo por su cuenta: lo ha decidido su latido."""
         text = str(text or "").strip()
@@ -1479,6 +1628,57 @@ class ChatWindow(QMainWindow):
         self.orb.set_state("responding")
         self.status_dot.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 10px;")
         self.status_label.setText("Hablando sola...")
+        self.status_label.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 11px; font-family: 'Segoe UI';")
+        QTimer.singleShot(2500, lambda: (self.orb.set_state("idle"),
+            self.status_dot.setStyleSheet(f"color: {C_SUCCESS}; font-size: 10px;"),
+            self.status_label.setText("Listo"),
+            self.status_label.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 11px; font-family: 'Segoe UI';")))
+
+    def _on_response_received(self, result: dict):
+        """Llega la respuesta del LLM (hilo secundario -> slot en GUI).
+        La muestra en el chat y, si la voz está activa, la habla."""
+        if result.get("status") != "ok":
+            self._append_chat("ARIA", "Error: %s" % result.get("error", "desconocido"), "#ef4444")
+            self.orb.set_state("idle")
+            self.status_label.setText("● Error")
+            self.status_label.setStyleSheet("color: #ef4444; font-size: 11px;")
+            QTimer.singleShot(2000, lambda: (self.status_label.setText("Listo"),
+                self.status_label.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 11px; font-family: 'Segoe UI';")))
+            return
+        respuesta = result.get("response", "") or ""
+        if not respuesta:
+            respuesta = "(sin respuesta)"
+        self._append_chat("ARIA", respuesta, C_ACCENT_CYAN_BRIGHT)
+        self._add_action_buttons(respuesta)
+        # Aprender en grafo y experiencia (solo si no es eco de ASAGI)
+        try:
+            import conocimiento
+            conocimiento.grafo().aprender(respuesta, tema="aria")
+        except Exception:
+            pass
+        try:
+            import experiencia
+            experiencia.registrar(respuesta, contexto=getattr(self, "_ultimo_texto_usuario", ""),
+                                 resultado="exito", tema="aria")
+        except Exception:
+            pass
+        # Sugerencia proactiva de memoria: lecciones previas relevantes a lo que se acaba de decir
+        try:
+            lecciones = getattr(self, "_lecciones_actuales", None) or []
+            if lecciones:
+                resumen_mem = " | ".join("«%s»" % l.get("leccion", "")[:60] for l in lecciones[:3])
+                self._append_chat("ARIA", "🧠 Recuerdo relacionado: %s" % resumen_mem, "#c084fc")
+        except Exception:
+            pass
+        # Voz de salida: hablar la respuesta si está activada
+        if getattr(self, "_voz_hablado", False) and respuesta.strip():
+            try:
+                self.va.speak(respuesta)
+            except Exception:
+                pass
+        self.orb.set_state("responding")
+        self.status_dot.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 10px;")
+        self.status_label.setText("Hablando...")
         self.status_label.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 11px; font-family: 'Segoe UI';")
         QTimer.singleShot(2500, lambda: (self.orb.set_state("idle"),
             self.status_dot.setStyleSheet(f"color: {C_SUCCESS}; font-size: 10px;"),
@@ -1915,8 +2115,10 @@ class ChatWindow(QMainWindow):
         gl2.addRow('Notificaciones', self._cc_notif_toggle)
 
         self._cc_sound_toggle = QCheckBox('Sonido de respuesta')
-        self._cc_sound_toggle.setChecked(False)
+        self._cc_sound_toggle.setChecked(bool(getattr(self, "_voz_hablado", True)))
         self._cc_sound_toggle.setStyleSheet(f"QCheckBox {{ color: {C_TEXT_SECONDARY}; font-size: 11px; }}")
+        self._cc_sound_toggle.toggled.connect(
+            lambda v: setattr(self, "_voz_hablado", bool(v)))
         gl2.addRow('Sonido', self._cc_sound_toggle)
         grp_notif.setLayout(gl2)
         v.addWidget(grp_notif)

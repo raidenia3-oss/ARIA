@@ -36,6 +36,11 @@
       "fila": 6,
       "frames": 1,
       "fps": 6
+    },
+    "mirando": {
+      "fila": 6,
+      "frames": 1,
+      "fps": 6
     }
   },
   "eye_box": [

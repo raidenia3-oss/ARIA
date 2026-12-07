@@ -10,7 +10,7 @@ como si estuviera viva:
   - las particulas se atraen hacia el cursor y se aceleran con la cercania.
 
 Orbe = espirografo (hipotrocoide) de lineas finas cyan sobre campo de estrellas, con
-anillos orbitales y glow. Paleta cyan de ARIA (#38bdf8). Frameless/translucido/topmost.
+anillos orbitales y glow. Paleta cyan de ARIA (#e5c064). Frameless/translucido/topmost.
 
 La matematica del orbe (_espirografo) y de la reaccion al mouse (_reaccion) son PURAS
 (sin Qt): testeables sin pantalla. El render usa QPainter (sin deps nuevas).
@@ -26,9 +26,12 @@ try:
 except Exception:
     _QT = False
 
-CYAN = (56, 189, 248)       # #38bdf8 (paleta ARIA)
+CYAN = (56, 189, 248)       # #38bdf8 Ciel (ojos, visor, informacion)
 TEAL = (45, 212, 191)
+VIOLETA = (139, 92, 246)    # #8b5cf6 Gran Sabio (sabiduria, analisis)
+ROSA = (236, 72, 153)       # #ec4899 Rafael (transformacion)
 BLANCO = (220, 240, 255)
+PLATA = (232, 237, 244)     # #e8edf4 Echidna (pelo blanco largo)
 
 
 def _espirografo(R, r, d, vueltas=24, n=720):
@@ -225,8 +228,8 @@ if _QT:
 
         def _fondo(self, p, S):
             g = QRadialGradient(S / 2, S / 2, S / 2)
-            g.setColorAt(0, QColor(10, 18, 34, 235))
-            g.setColorAt(1, QColor(4, 8, 18, 245))
+            g.setColorAt(0, QColor(14, 16, 30, 235))
+            g.setColorAt(1, QColor(7, 8, 15, 245))
             p.setBrush(g); p.setPen(Qt.NoPen)
             p.drawEllipse(QRectF(0, 0, S, S))
 

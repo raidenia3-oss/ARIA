@@ -57,12 +57,37 @@ def abrir():
     return False
 
 
+def _linea_de_comando(pid):
+    """Línea de comando del proceso (para saber si de verdad es el Chrome de ARIA)."""
+    try:
+        import psutil
+        return " ".join(psutil.Process(pid).cmdline())
+    except Exception:
+        pass
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command",
+                              "(Get-CimInstance Win32_Process -Filter 'ProcessId=%d').CommandLine" % int(pid)],
+                             capture_output=True, text=True, timeout=8)
+        return out.stdout or ""
+    except Exception:
+        return ""
+
+
+def es_mio(pid):
+    """True solo si el PID es un Chrome/Edge lanzado con el perfil de ARIA. PURO salvo la consulta."""
+    cmd = _linea_de_comando(pid).lower()
+    return bool(cmd) and os.path.normcase(PROFILE).lower() in os.path.normcase(cmd).lower()
+
+
 def cerrar():
+    """Cierra SOLO el navegador de ARIA. Antes hacía taskkill /T /F al PID guardado aunque ya no fuera
+    el suyo: si Windows había reutilizado ese número, podía matar tu Chrome, VS Code u otra ventana."""
     if os.path.isfile(PIDFILE):
         try:
             pid = int(open(PIDFILE, encoding="utf-8").read().strip())
-            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if es_mio(pid):
+                subprocess.run(["taskkill", "/PID", str(pid), "/T"],      # sin /F: cierre normal
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
             pass
         try:

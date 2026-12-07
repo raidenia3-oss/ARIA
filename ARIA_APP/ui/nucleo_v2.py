@@ -1,25 +1,26 @@
-import math, random, time
+import math, random, time, sys
 from PyQt5.QtCore import Qt, QPointF, QRectF, QLineF
 from PyQt5.QtGui import (QColor, QPainter, QRadialGradient, QConicalGradient,
                          QLinearGradient, QPen, QBrush, QPixmap, QFont,
                          QFontDatabase, QFontMetricsF, QImage, QPainterPath)
 from PyQt5.QtWidgets import QApplication
 
+# Paleta fija ARIA: #080408 (negro), #DC143C (carmesí), #FFD700 (oro), #F0F0F8 (blanco lila)
 TEMA = {
-    "bg0": "#0b1224",
-    "bg1": "#050a16",
-    "cyan": "#38bdf8",
+    "bg0": "#080408",
+    "bg1": "#080408",
+    "oro": "#FFD700",
     "estados": {
-        "reposo":     {"a": "#38bdf8", "b": "#818cf8", "glow": 0.60, "spin": 0.12, "pulse": 0.35, "label": "EN REPOSO", "sub": "esperando tu orden"},
-        "escuchando": {"a": "#2dd4bf", "b": "#38bdf8", "glow": 0.80, "spin": 0.20, "pulse": 0.90, "label": "ESCUCHANDO", "sub": "te escucho..."},
-        "pensando":   {"a": "#a78bfa", "b": "#38bdf8", "glow": 0.90, "spin": 0.55, "pulse": 0.50, "label": "PENSANDO", "sub": "procesando tu orden"},
-        "hablando":   {"a": "#7dd3fc", "b": "#e0f2fe", "glow": 1.00, "spin": 0.25, "pulse": 1.00, "label": "HABLANDO", "sub": "respondiendo"},
-        "alerta":     {"a": "#fbbf24", "b": "#fb7185", "glow": 0.95, "spin": 0.30, "pulse": 1.20, "label": "ALERTA", "sub": "requiere tu aprobacion"},
+        "reposo":     {"a": "#FFD700", "b": "#F0F0F8", "glow": 0.60, "spin": 0.12, "pulse": 0.35, "label": "EN REPOSO", "sub": "esperando tu orden"},
+        "escuchando": {"a": "#DC143C", "b": "#FFD700", "glow": 0.80, "spin": 0.20, "pulse": 0.90, "label": "ESCUCHANDO", "sub": "te escucho..."},
+        "pensando":   {"a": "#F0F0F8", "b": "#FFD700", "glow": 0.90, "spin": 0.55, "pulse": 0.50, "label": "PENSANDO", "sub": "procesando tu orden"},
+        "hablando":   {"a": "#FFD700", "b": "#F0F0F8", "glow": 1.00, "spin": 0.25, "pulse": 1.00, "label": "HABLANDO", "sub": "respondiendo"},
+        "alerta":     {"a": "#DC143C", "b": "#FFD700", "glow": 0.95, "spin": 0.30, "pulse": 1.20, "label": "ALERTA", "sub": "requiere tu aprobacion"},
     },
 }
 ESTADOS = TEMA["estados"]
 BG0, BG1 = TEMA["bg0"], TEMA["bg1"]
-CYAN = TEMA["cyan"]
+ORO = TEMA["oro"]
 FUENTE = "DejaVu Sans"
 
 def elegir_fuente():
@@ -30,7 +31,7 @@ def elegir_fuente():
             FUENTE = f
             return
 
-def texto(p, x, y, s, px=12, color="#cbd5e1", bold=False, esp=0.0, alinear="l", alpha=255):
+def texto(p, x, y, s, px=12, color="#f0daa3", bold=False, esp=0.0, alinear="l", alpha=255):
     f = QFont(FUENTE); f.setPixelSize(px); f.setBold(bold)
     if esp:
         f.setLetterSpacing(QFont.AbsoluteSpacing, esp)
@@ -106,7 +107,7 @@ class Nucleo:
         pm = QPixmap(D, D); pm.fill(Qt.transparent)
         q = QPainter(pm); q.setRenderHint(QPainter.Antialiasing)
         g = QRadialGradient(D / 2 - R * 0.25, D / 2 - R * 0.30, R * 1.15)
-        g.setColorAt(0.0, QColor(20, 36, 70, 235)); g.setColorAt(1.0, QColor(4, 9, 20, 248))
+        g.setColorAt(0.0, QColor(29, 33, 61, 235)); g.setColorAt(1.0, QColor(8, 9, 16, 248))
         q.setPen(Qt.NoPen); q.setBrush(QBrush(g)); q.drawEllipse(QPointF(D / 2, D / 2), R * 0.94, R * 0.94); q.end()
         return pm
 
@@ -274,12 +275,12 @@ class Nucleo:
             fill = QColor(ca); fill.setAlpha(215)
             p.setPen(QPen(fill, 5, Qt.SolidLine, Qt.RoundCap)); p.drawArc(rm, int((centro - 36) * 16), int(72 * val * 16))
             tx = cx + (-1 if centro == 180 else 1) * (R * 2.22 + 18)
-            texto(p, tx, cy - 4, nombre, 11, "#94a3b8", esp=2, alinear="r" if centro == 180 else "l")
-            texto(p, tx, cy + 16, "%d%%" % int(val * 100), 15, "#e2e8f0", bold=True, alinear="r" if centro == 180 else "l")
+            texto(p, tx, cy - 4, nombre, 11, "#969ab6", esp=2, alinear="r" if centro == 180 else "l")
+            texto(p, tx, cy + 16, "%d%%" % int(val * 100), 15, "#f3e2b7", bold=True, alinear="r" if centro == 180 else "l")
 
 def fondo(p, w, h):
     g = QRadialGradient(w / 2, h / 2, max(w, h) * 0.75)
-    g.setColorAt(0.0, QColor("#13213f")); g.setColorAt(0.55, QColor(BG0)); g.setColorAt(1.0, QColor(BG1))
+    g.setColorAt(0.0, QColor("#1b1e37")); g.setColorAt(0.55, QColor(BG0)); g.setColorAt(1.0, QColor(BG1))
     p.fillRect(0, 0, w, h, QBrush(g))
 
 def renderizar(salida="."):

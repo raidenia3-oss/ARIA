@@ -29,22 +29,22 @@ sin servidores. pywinstyles (blur nativo) es opcional.
 # formas al evolucionar). ARIA nace solo con ANALISTA y libera el resto al crecer.
 # El mas peligroso (ARQUITECTA: se reescribe sola) se desbloquea de ultimo.
 MODOS = [
-    {"id": "analista",  "nombre": "ANALISTA",  "color": "#38bdf8", "lema": "Analiza y predice.",
+    {"id": "analista",  "nombre": "ANALISTA",  "color": "#e5c064", "lema": "Analiza y predice.",
      "skills": ["conocimiento", "investigacion", "certeza", "coherencia", "atomizacion"],
      "forma": "nucleo", "req": 0},
-    {"id": "vigia",     "nombre": "VIGIA",     "color": "#2dd4bf", "lema": "Explora el mundo de hoy.",
+    {"id": "vigia",     "nombre": "VIGIA",     "color": "#ec6da0", "lema": "Explora el mundo de hoy.",
      "skills": ["noticias", "bandeja", "brief"],
      "forma": "nucleo", "req": 1},
-    {"id": "social",    "nombre": "SOCIAL",    "color": "#a78bfa", "lema": "Lee a la gente.",
+    {"id": "social",    "nombre": "SOCIAL",    "color": "#cfc7ff", "lema": "Lee a la gente.",
      "skills": ["social_skills", "conversacion", "social_rolemodels"],
      "forma": "avatar", "req": 2},
-    {"id": "creadora",  "nombre": "CREADORA",  "color": "#f0abfc", "lema": "Crea imagen y forma.",
+    {"id": "creadora",  "nombre": "CREADORA",  "color": "#e0dbff", "lema": "Crea imagen y forma.",
      "skills": ["gen_local", "chibi_art"],
      "forma": "avatar", "req": 4},
     {"id": "mentora",   "nombre": "MENTORA",   "color": "#fbbf24", "lema": "Te ensena de verdad.",
      "skills": ["aprendizaje", "planificador"],
      "forma": "avatar", "req": 3},
-    {"id": "arquitecta", "nombre": "ARQUITECTA", "color": "#f87171", "lema": "Se mejora a si misma.",
+    {"id": "arquitecta", "nombre": "ARQUITECTA", "color": "#f3a4c4", "lema": "Se mejora a si misma.",
      "skills": ["mejora", "autodiagnostico", "auditoria", "autonomia_guardia"],
      "forma": "nucleo", "req": 5},
 ]
@@ -382,8 +382,8 @@ if _QT:
 
         def _base(self, p, S, c, col):
             g = QRadialGradient(c, c, c)
-            g.setColorAt(0, QColor(12, 18, 34, 220))
-            g.setColorAt(1, QColor(4, 8, 18, 140))
+            g.setColorAt(0, QColor(15, 17, 31, 220))
+            g.setColorAt(1, QColor(7, 8, 15, 140))
             p.setBrush(g); p.setPen(Qt.NoPen)
             p.drawEllipse(QRectF(0, 0, S, S))
 
@@ -393,11 +393,11 @@ if _QT:
             rect = QRectF(c - r, c - r, 2 * r, 2 * r)
             p.setBrush(Qt.NoBrush)
             # pista tenue
-            p.setPen(QPen(QColor(120, 160, 200, 45), 2.0))
+            p.setPen(QPen(QColor(230, 196, 108, 45), 2.0))
             p.drawEllipse(rect)
             # progreso (desde arriba, horario)
             prog = self._evo.get("progreso", 0.0)
-            p.setPen(QPen(QColor(56, 189, 248, 210), 3.0, cap=Qt.RoundCap))
+            p.setPen(QPen(QColor(229, 192, 100, 210), 3.0, cap=Qt.RoundCap))
             p.drawArc(rect, 90 * 16, -int(360 * prog * 16))
 
         def _anillo_modos(self, p, S, c, col):
@@ -415,10 +415,10 @@ if _QT:
                 activo = (i == self._idx)
                 if bloq:
                     # punto apagado + aro de candado
-                    p.setBrush(QColor(120, 140, 160, 55)); p.setPen(Qt.NoPen)
+                    p.setBrush(QColor(119, 124, 161, 55)); p.setPen(Qt.NoPen)
                     p.drawEllipse(QPointF(x, y), 3.0, 3.0)
                     p.setBrush(Qt.NoBrush)
-                    p.setPen(QPen(QColor(150, 170, 190, 90), 1.2))
+                    p.setPen(QPen(QColor(232, 200, 118, 90), 1.2))
                     p.drawArc(QRectF(x - 5, y - 4, 10, 9), 0, 180 * 16)
                     continue
                 rad = 7 if activo else 3.5
@@ -434,7 +434,7 @@ if _QT:
             # destello rojo al tocar un modo bloqueado
             if self._flash > 0:
                 p.setBrush(Qt.NoBrush)
-                p.setPen(QPen(QColor(248, 113, 113, int(200 * self._flash)), 2.5))
+                p.setPen(QPen(QColor(243, 164, 196, int(200 * self._flash)), 2.5))
                 rr = S * 0.46
                 p.drawEllipse(QRectF(c - rr, c - rr, 2 * rr, 2 * rr))
 
@@ -449,7 +449,7 @@ if _QT:
             p.setBrush(g); p.setPen(Qt.NoPen)
             p.drawEllipse(QPointF(c, c), r, r)
             # textos: etapa (arriba), nombre del modo (centro), lema (abajo)
-            p.setPen(QColor(205, 232, 255, 230))
+            p.setPen(QColor(242, 225, 180, 230))
             fe = QFont("Consolas", 8); fe.setLetterSpacing(QFont.AbsoluteSpacing, 1.5)
             p.setFont(fe)
             p.drawText(QRectF(0, c - S * 0.17, S, 16), Qt.AlignCenter,

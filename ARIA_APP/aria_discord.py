@@ -17,6 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
 from remote_discord import iniciar  # noqa: E402
+from discord_bridge import DiscordBridge  # noqa: E402
 
 
 def _brain_responder():
@@ -28,7 +29,7 @@ def _brain_responder():
             return brain.chat(texto).get("response", "...")
         except Exception as exc:
             return "error: %s" % exc
-    return responder
+    return responder, brain
 
 
 def main():
@@ -39,10 +40,25 @@ def main():
         pass
     prefijo = os.environ.get("ARIA_DISCORD_PREFIX", "aria").strip()
     canal_id = os.environ.get("ARIA_DISCORD_CHANNEL_ID", "").strip() or None
-    res, _ = iniciar(_brain_responder(), prefijo=prefijo, canal_id=canal_id)
+    token = os.environ.get("ARIA_DISCORD_TOKEN", "").strip()
+    ids = os.environ.get("ARIA_DISCORD_USERS", "").replace(" ", "")
+    autorizados = [int(x) for x in ids.split(",") if x.isdigit()]
+
+    responder, brain = _brain_responder()
+    res, _ = iniciar(responder, token=token, autorizados=autorizados,
+                     prefijo=prefijo, canal_id=canal_id)
     print("[ARIA-Discord]", res, flush=True)
     if not res.get("ok"):
         return
+
+    # Puente de salida: vigía del enlace -> canal Discord (ASAGI -> ARIA por Discord)
+    bridge = DiscordBridge(
+        brain, token=token, canal_id=canal_id,
+        autorizados=autorizados, prefijo=prefijo,
+    )
+    br = bridge.iniciar()
+    print("[ARIA-Discord-Bridge]", br, flush=True)
+
     print("Control remoto activo. Ctrl+C para salir.", flush=True)
     while True:
         time.sleep(60)

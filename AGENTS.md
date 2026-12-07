@@ -128,3 +128,7 @@ npm run build:exe      # electron-builder --win â†’ release/ (NSIS + portab
 - `AURA_APP/frontend/index.html` â€” HUD glassmorphic
 - `dist/AURA OS.exe` â€” ejecutable standalone (337MB)
 
+
+
+## PENDIENTE QUE NO SE OLVIDA (11-nov-2026)
+Cuando Daniel apruebe el avatar nuevo de ARIA, la siguiente tarea es la **mascota que ve la pantalla**. Instrucciones completas en `ARIA_APP/KILO_PROMPT.md`, sección "TAREA PENDIENTE (NO OLVIDAR): mascota que ve la pantalla". No cierres la tarea del avatar sin hacerla. Mientras falte `ARIA_APP/ui/mascota_vision.py`, el comando `componentes` de ARIA la muestra como pendiente.

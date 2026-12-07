@@ -56,6 +56,14 @@
         "GITHUB_PERSONAL_ACCESS_TOKEN": "{file:.kilo/github_token}",
         "GITHUB_READ_ONLY": "1"
       }
+    },
+    "aria": {
+      "type": "local",
+      "command": [
+        "python",
+        "C:/Users/User/Downloads/AURA/ARIA_APP/aria_mcp.py"
+      ],
+      "enabled": true
     }
   }
 }

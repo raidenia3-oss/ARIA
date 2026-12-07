@@ -14,6 +14,9 @@
     },
     "n8n-mcp": {
       "enabled": true
+    },
+    "aria": {
+      "enabled": true
     }
   }
 }

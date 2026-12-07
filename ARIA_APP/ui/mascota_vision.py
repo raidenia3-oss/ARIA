@@ -189,7 +189,7 @@ class MascotaVision:
             return
 
         nodos = self.backend.nodos(ventana)
-        snap = armar_snapshot(ventana, nodos)
+        snap, _mapa = armar_snapshot(ventana, nodos)
 
         ahora = time.time()
         if self.ultima_snap is not None and cambio(self.ultima_snap, snap):

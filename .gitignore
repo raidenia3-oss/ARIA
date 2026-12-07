@@ -148,6 +148,10 @@ packages/backend/security_state/identities/
 ARIA_APP/data/vault/humano/
 ARIA_APP/data/backups/
 
+# Mapa mundo procedimental (datos privados del usuario, via USB/SD)
+ARIA_APP/data/mundo/
+*.auraworld
+
 # Claves de identidad LAN ASAGI (no al repo: permiten emparejamiento celular)
 ARIA_APP/.aria_lan_clave
 ARIA_APP/.aria_mi_celular.json

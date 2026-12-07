@@ -5,8 +5,6 @@ Decide qué trabajo hacer a partir de lo que el scout encuentra, y delega la
 ejecucion a la skill correspondiente (callback provisto por el runtime).
 """
 
-import time
-
 
 class DarkAgent:
     def __init__(self, run_skill_cb=None):

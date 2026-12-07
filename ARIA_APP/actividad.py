@@ -18,11 +18,11 @@ import time
 
 # colores por tipo de actividad (paleta ARIA)
 COLORES = {
-    "noticia": "#2dd4bf",   # vigia / mundo
+    "noticia": "#ec6da0",   # vigia / mundo
     "leccion": "#fbbf24",   # aprendio
-    "accion":  "#38bdf8",   # hizo algo
-    "auto":    "#f87171",   # accion autonoma (ojo)
-    "recuerdo": "#a78bfa",  # resurgir
+    "accion":  "#e5c064",   # hizo algo
+    "auto":    "#f3a4c4",   # accion autonoma (ojo)
+    "recuerdo": "#cfc7ff",  # resurgir
 }
 ICONO = {"noticia": "N", "leccion": "L", "accion": "A", "auto": "!", "recuerdo": "R"}
 
@@ -256,9 +256,9 @@ if _QT:
             # orbe + conteo del dia
             r = S * 0.13
             g = QRadialGradient(c, c, r * 1.6)
-            g.setColorAt(0, QColor(56, 189, 248, 210))
-            g.setColorAt(0.7, QColor(56, 189, 248, 60))
-            g.setColorAt(1, QColor(56, 189, 248, 0))
+            g.setColorAt(0, QColor(229, 192, 100, 210))
+            g.setColorAt(0.7, QColor(229, 192, 100, 60))
+            g.setColorAt(1, QColor(229, 192, 100, 0))
             p.setBrush(g); p.setPen(Qt.NoPen)
             p.drawEllipse(QPointF(c, c), r * 1.6, r * 1.6)
             n = len(self._items)
@@ -266,14 +266,14 @@ if _QT:
             fn = QFont("Consolas", 26); fn.setBold(True); p.setFont(fn)
             p.drawText(QRectF(0, c - 28, S, 40), Qt.AlignCenter, str(n))
             fl = QFont("Consolas", 9); fl.setLetterSpacing(QFont.AbsoluteSpacing, 2)
-            p.setFont(fl); p.setPen(QColor(205, 232, 255, 220))
+            p.setFont(fl); p.setPen(QColor(242, 225, 180, 220))
             p.drawText(QRectF(0, c + 10, S, 18), Qt.AlignCenter,
                        "COSAS HOY" if n != 1 else "COSA HOY")
 
         def _orbitas(self, p, S, c):
             p.setBrush(Qt.NoBrush)
             for rr in (S * 0.26, S * 0.37):
-                p.setPen(QPen(QColor(90, 140, 190, 40), 1.0))
+                p.setPen(QPen(QColor(227, 188, 87, 40), 1.0))
                 p.drawEllipse(QRectF(c - rr, c - rr * 0.74, 2 * rr, 2 * rr * 0.74))
 
         def _tarjetas(self, p, S, c):
@@ -286,9 +286,9 @@ if _QT:
                 y = c + ry * math.sin(ang)
                 rect = QRectF(x - w / 2, y - h / 2, w, h)
                 self._rects.append((rect, it.get("url", "")))
-                col = _rgb(it.get("color", "#38bdf8"))
+                col = _rgb(it.get("color", "#e5c064"))
                 # tarjeta
-                p.setBrush(QColor(10, 16, 34, 220))
+                p.setBrush(QColor(14, 16, 30, 220))
                 p.setPen(QPen(QColor(col[0], col[1], col[2], 160), 1.2))
                 p.drawRoundedRect(rect, 8, 8)
                 # punto de color + icono
@@ -298,7 +298,7 @@ if _QT:
                 fi = QFont("Consolas", 8); fi.setBold(True); p.setFont(fi)
                 p.drawText(QRectF(x - w / 2 + 18, y - 8, 14, 16), Qt.AlignCenter, it.get("icono", ""))
                 # titulo recortado
-                p.setPen(QColor(220, 235, 255, 235))
+                p.setPen(QColor(244, 228, 188, 235))
                 ft = QFont("Consolas", 8); p.setFont(ft)
                 tt = (it.get("titulo") or "")
                 if len(tt) > 26:
