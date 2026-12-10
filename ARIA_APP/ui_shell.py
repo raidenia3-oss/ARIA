@@ -2679,6 +2679,7 @@ if _QT:
                             self._pintar_toggles(),
                             self._guardar_toggles(),
                         ),
+                        tema="cyberpunk",
                     )
                 except Exception as exc:
                     self._mascota = None

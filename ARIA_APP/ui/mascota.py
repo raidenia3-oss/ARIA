@@ -103,8 +103,13 @@ class Mascota(QWidget):
                 LADO,
                 tema_nombre=tema,
             )
+            if self._ctrl is not None and getattr(self._sheet, "states", None):
+                self._ctrl.cfg = self._sheet.states
             self._fx = EmocionFX()
             self._ChibiState = ChibiState
+            # conectar señal repintar para actualizar widget
+            self._ctrl.repintar.connect(self.update)
+            self._tema = tema
         except Exception:
             self._ctrl = None
             self._sheet = None
@@ -176,6 +181,10 @@ class Mascota(QWidget):
                 self._ctrl.set_estado(self._ChibiState.IDLE)
             self._estado, self._estado_hasta = "idle", 0.0
         if self._ctrl is not None:
+            try:
+                self._ctrl.tick_idle()
+            except Exception:
+                pass
             self._ctrl.tick_anim()
         self.update()
 
@@ -208,8 +217,12 @@ class Mascota(QWidget):
             bob = (time.time() * 2) % 6.28
             bob = __import__("math").sin(bob) * (LADO * 0.01)
             dest = QRectF(chibi_rect.x(), chibi_rect.y() + bob, LADO, LADO)
-            src = self._sheet.frame(self._ctrl.estado, self._ctrl.frame)
-            p.drawPixmap(dest, self._sheet.pixmap, QRectF(src))
+            try:
+                src = self._sheet.frame(self._ctrl.estado, self._ctrl.frame)
+            except Exception:
+                src = None
+            if src is not None:
+                p.drawPixmap(dest, self._sheet.pixmap, QRectF(src))
             if self._ctrl.estado != self._ChibiState.SLEEP:
                 self._ojos_cursor(p, chibi_rect)
             if self._fx is not None:

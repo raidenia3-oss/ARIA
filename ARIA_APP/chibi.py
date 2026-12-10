@@ -2,8 +2,7 @@
 """ARIA Chibi - avatar de escritorio para ARIA (PyQt5, un proceso, sin red/servidores).
 
 Hibrido: capa base por SPRITE SHEET (arte) + capa de EXPRESIONES procedural (QPainter).
-Si no hay sheet, genera un placeholder dibujado por codigo (paleta plata/cian: fusion
-Ciel/Gran Sabio/Rafael + Echidna + Iroha Kohinata). Bajo consumo: timers ~12 fps,
+Si no hay sheet, genera un placeholder dibujado por codigo (paleta plata/cian: fusion Ciel/Gran Sabio/Rafael + Echidna + Iroha Kohinata). Bajo consumo: timers ~12 fps,
 motor raster (sin GPU).
 
 Integracion: conecta los slots on_pensando/on_escuchando/on_respondio/on_idle a las
@@ -88,11 +87,15 @@ class SpriteSheet:
         self.pixmap = pm
 
     def frame(self, estado, i):
-        a = self.states[estado]
+        a = self.states.get(estado)
+        if a is None:
+            a = list(self.states.values())[0] if self.states else EstadoAnim(0, 1, 8)
         if getattr(self, "placeholder", False):
-            i = 0  # placeholder solo tiene frame 0
-        else:
+            i = 0
+        elif a.frames > 0:
             i = i % a.frames
+        else:
+            i = 0
         return QRect(i * self.fw, a.fila * self.fh, self.fw, self.fh)
 
     def _placeholder(self):
@@ -171,7 +174,7 @@ def _dibujar_cyberpunk(p, r, estado, frame):
     fle.cubicTo(cx - ch_r * 0.2, ch_y - ch_r * 0.35, cx - ch_r * 0.5, ch_y - ch_r * 0.5,
                 cx - ch_r, ch_y - ch_r * 0.1)
     p.fillPath(fle, QBrush(QColor(PLATA)))
-    # visor cyber cian (de Ciel): banda translucida en la frente
+    # visor cyber cian: banda translucida en la frente
     p.setBrush(QColor(56, 189, 248, 70))
     ojo_y = ch_y + ch_r * 0.12
     parpadea = (frame % 5 == 4) or durmiendo
@@ -314,7 +317,7 @@ def _dibujar_asagi(p, r, estado, frame):
     for dx in (-ch_r * 0.5, ch_r * 0.5):
         p.drawEllipse(QPointF(cx + dx, ch_y + ch_r * 0.3), ch_r * 0.15, ch_r * 0.09)
 
-    # ojos heterocromia: izq rojo puro, der rojo-dorado
+    # ojos heterocromia: izq rojo, der rojo-dorado
     ojo_y = ch_y + ch_r * 0.1
     parpadea = (frame % 6 == 5) or durmiendo
     mirada_dx = ch_r * 0.18 if mirando else 0
@@ -342,7 +345,7 @@ def _dibujar_asagi(p, r, estado, frame):
             p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(cx + dx + pupila_dx + ch_r * 0.07, ojo_y - ch_r * 0.05), ch_r * 0.06, ch_r * 0.07)
 
-    # boquita: media sonrisa lateral caracteristica (Liese)
+    # boquita: media sonrisa lateral
     p.setPen(QPen(QColor(180, 60, 80), max(1.5, ch_r * 0.04)))
     if durmiendo:
         p.drawArc(QRectF(cx - ch_r * 0.1, ch_y + ch_r * 0.42, ch_r * 0.2, ch_r * 0.12), 0, 180 * 16)
@@ -433,7 +436,7 @@ def _dibujar_aria(p, r, estado, frame):
     # pelo volumen detras
     p.setBrush(QColor(ARIA_PLATA))
     p.drawEllipse(QPointF(cx, ch_y + ch_r * 0.1), ch_r * 1.18, ch_r * 1.26)
-    # flequillo recto estilo Iroha
+    # flequillo recto
     fle = QPainterPath()
     fle.moveTo(cx - ch_r * 1.0, ch_y - ch_r * 0.05)
     fle.lineTo(cx - ch_r * 0.95, ch_y - ch_r * 1.0)
@@ -452,13 +455,13 @@ def _dibujar_aria(p, r, estado, frame):
     # cara piel porcelana
     p.setBrush(QColor(ARIA_PIEL))
     p.drawEllipse(QPointF(cx, ch_y), ch_r, ch_r * 1.02)
-    # rubor leve solo cuando "torpe/avergonzada" (Iroha)
+    # rubor leve en reaccion
     if estado in (ChibiState.REACT, ChibiState.TALK):
         p.setBrush(QColor(240, 140, 180, 80))
         for dx in (-ch_r * 0.5, ch_r * 0.5):
             p.drawEllipse(QPointF(cx + dx, ch_y + ch_r * 0.32), ch_r * 0.15, ch_r * 0.09)
 
-    # ojos heterocromia: izq dorado brillante, der negro con aro dorado
+    # ojos heterocromia: izq dorado, der negro con aro dorado
     ojo_y = ch_y + ch_r * 0.12
     parpadea = (frame % 7 == 6) or durmiendo
     mirada_dx = ch_r * 0.14 if mirando else 0
@@ -471,7 +474,7 @@ def _dibujar_aria(p, r, estado, frame):
         else:
             p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(cx + dx, ojo_y), ch_r * 0.21, ch_r * 0.26)
-            if i == 0:  # ojo izq - dorado (Ciel/Gran Sabio)
+            if i == 0:  # ojo izq - dorado
                 grad = QRadialGradient(cx + dx, ojo_y + ch_r * 0.05, ch_r * 0.23)
                 grad.setColorAt(0, QColor(ARIA_ORO))
                 grad.setColorAt(0.6, QColor("#b8860b"))
@@ -485,7 +488,7 @@ def _dibujar_aria(p, r, estado, frame):
             p.setBrush(QColor(10, 5, 15))
             pupila_dx = mirada_dx if dx > 0 else -mirada_dx
             p.drawEllipse(QPointF(cx + dx + pupila_dx, ojo_y + ch_r * 0.04), ch_r * 0.085, ch_r * 0.1)
-            # aro hexagonal dorado en ojo der (Echidna)
+            # aro hexagonal dorado en ojo der
             if i == 1:
                 p.setPen(QPen(QColor(ARIA_ORO), max(1.5, ch_r * 0.03)))
                 p.setBrush(Qt.NoBrush)
@@ -503,7 +506,7 @@ def _dibujar_aria(p, r, estado, frame):
             p.setBrush(QColor(255, 255, 255, 160))
             p.drawEllipse(QPointF(cx + dx + pupila_dx - ch_r * 0.04, ojo_y + ch_r * 0.09), ch_r * 0.03, ch_r * 0.035)
 
-    # boquita: rara pero genuina (Iroha) / seria analitica (Ciel)
+    # boquita: expresion analitica
     p.setPen(QPen(QColor(100, 80, 120), max(1.5, ch_r * 0.04)))
     if durmiendo:
         p.drawArc(QRectF(cx - ch_r * 0.1, ch_y + ch_r * 0.4, ch_r * 0.2, ch_r * 0.15), 0, 180 * 16)
@@ -543,7 +546,7 @@ def _dibujar_aria(p, r, estado, frame):
     p.setBrush(QColor(ARIA_ORO))
     p.drawEllipse(QPointF(cx + ch_r * 0.85, base_y + ch_r * 0.7), ch_r * 0.04, ch_r * 0.04)
 
-    # runas/aros orbitantes al pensar (Gran Sabio)
+    # aros orbitantes al pensar
     if estado == ChibiState.THINK:
         t = time.time() * 2
         for i in range(5):
@@ -663,8 +666,7 @@ class ChibiController(QObject):
     pedir_abrir = pyqtSignal()
     pedir_mover = pyqtSignal(int, int)
 
-    T_WALK = 20.0
-    T_SLEEP = 120.0
+    T_MIRANDO = 8.0  # segundos antes de volver a idle
 
     def __init__(self, clock=time.time, parent=None):
         super().__init__(parent)
@@ -675,6 +677,7 @@ class ChibiController(QObject):
         self.cfg = DEFAULT_STATES
         self.fx = EmocionFX(clock=clock)
         self.ultimo_evento = clock()
+        self._mirando_hasta = 0.0
 
     def set_estado(self, s, fx=None):
         if s != self.estado:
@@ -705,6 +708,7 @@ class ChibiController(QObject):
 
     def on_mirando(self):
         self.interaccion(); self.set_estado(ChibiState.MIRANDO)
+        self._mirando_hasta = self.clock() + self.T_MIRANDO
 
     def click(self):
         self.interaccion()
@@ -725,7 +729,11 @@ class ChibiController(QObject):
 
     def tick_idle(self):
         dt = self.clock() - self.ultimo_evento
-        if self.estado in (ChibiState.THINK, ChibiState.LISTEN, ChibiState.TALK, ChibiState.REACT, ChibiState.MIRANDO):
+        if self.estado == ChibiState.MIRANDO:
+            if self.clock() >= self._mirando_hasta:
+                self.set_estado(ChibiState.IDLE)
+            return
+        if self.estado in (ChibiState.THINK, ChibiState.LISTEN, ChibiState.TALK, ChibiState.REACT):
             return
         if dt > self.T_SLEEP:
             if self.estado != ChibiState.SLEEP:
@@ -752,6 +760,8 @@ class ChibiWidget(QWidget):
         self.persist = ChibiPersistence()
         self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), size, size, tema_nombre=tema)
         self.ctrl = ChibiController()
+        if getattr(self.sheet, "states", None):
+            self.ctrl.cfg = self.sheet.states
         self.ctrl.repintar.connect(self.update)
         self.ctrl.pedir_mover.connect(self._caminar_hacia)
         self._arrastrando = False
@@ -762,7 +772,7 @@ class ChibiWidget(QWidget):
         self._restaurar()
 
     def start(self):
-        self._t_anim = QTimer(self); self._t_anim.timeout.connect(self.ctrl.tick_anim); self._t_anim.start(80)
+        self._t_anim = QTimer(self); self._t_anim.timeout.connect(self.ctrl.tick_anim); self._t_anim.start(60)
         self._t_idle = QTimer(self); self._t_idle.timeout.connect(self.ctrl.tick_idle); self._t_idle.start(1000)
         self._t_cursor = QTimer(self); self._t_cursor.timeout.connect(self._mirar_cursor); self._t_cursor.start(300)
         self._t_walk = QTimer(self); self._t_walk.timeout.connect(self._paso_caminata); self._t_walk.start(60)
@@ -776,6 +786,12 @@ class ChibiWidget(QWidget):
         elif QApplication.instance() and QApplication.primaryScreen():
             scr = QApplication.primaryScreen().availableGeometry()
             self.move(scr.right() - self._size - 30, scr.bottom() - self._size - 30)
+        est = d.get("estado")
+        if est:
+            try:
+                self.ctrl.set_estado(ChibiState(est))
+            except Exception:
+                pass
 
     def _guardar(self):
         self.persist.save({"pos": [self.x(), self.y()], "tema": self.tema,
@@ -848,9 +864,18 @@ class ChibiWidget(QWidget):
     def set_tema(self, tema):
         self.tema = tema
         self.sheet = SpriteSheet(os.path.join(_ASSETS, tema), self._size, self._size, tema_nombre=tema)
+        if getattr(self.sheet, "states", None):
+            self.ctrl.cfg = self.sheet.states
         self.update()
 
     def closeEvent(self, e):
+        for t in ("_t_anim", "_t_idle", "_t_cursor", "_t_walk"):
+            tm = getattr(self, t, None)
+            if tm is not None:
+                try:
+                    tm.stop()
+                except Exception:
+                    pass
         self._guardar()
         super().closeEvent(e)
 
