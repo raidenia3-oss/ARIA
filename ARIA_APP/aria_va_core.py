@@ -50,6 +50,14 @@ except Exception:
     _REASONING_OK = False
 
 try:
+    from backend.aria_brain.math_reasoning import MathReasoning
+    _math_reasoning = MathReasoning()
+    _MATH_OK = True
+except Exception:
+    _math_reasoning = None
+    _MATH_OK = False
+
+try:
     from skill_registry_enhanced import get_registry as _get_skill_registry
     _SKILL_REGISTRY_OK = True
 except Exception:
@@ -889,6 +897,18 @@ class LocalAIBrain:
         messages.append({"role": "user", "content": msg})
         # Un solo modelo local: los bots de ASAGI, el equipo y el chat pueden llegar a la vez;
         # se turnan aqui en vez de pisarse dentro del motor.
+        # (0.5) Razonamiento matemático verificable antes del LLM: si hay una operación
+        # clara, se resuelve con stdlib y se devuelve sin consultar al modelo.
+        if _math_reasoning is not None:
+            try:
+                _mc = _math_reasoning.razonar_con_matematicas(msg)
+                if _mc.get("tiene_matematicas") and _mc.get("verificado"):
+                    _r = _mc.get("resultado") or {}
+                    _expr = _r.get("expresion", "")
+                    _val = _r.get("resultado", _r.get("exacto", ""))
+                    return "{} = {}".format(_expr, _val) if _expr else str(_val)
+            except Exception:
+                pass
         try:
             with self._gen_lock:
                 if on_token is not None and hasattr(eng, "chat_stream"):
