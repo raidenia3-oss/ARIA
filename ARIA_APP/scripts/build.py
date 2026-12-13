@@ -45,7 +45,7 @@ def run():
 
     # Step 2: Build with minimal dependencies
     print("\n[2/3] Building EXE (minimal deps)...")
-env_path = str(ARIA_APP / ".env")
+    env_path = str(ARIA_APP / '.env')
     data_path = str(ARIA_APP / "data")
     frontend_path = str(ARIA_APP / "frontend")
     ai_providers_path = str(ARIA_APP / "ai_providers.py")

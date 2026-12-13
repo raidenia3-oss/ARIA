@@ -250,7 +250,7 @@ if _QT:
             scr = QApplication.primaryScreen().availableGeometry() if QApplication.instance() else None
             if scr:
                 self.move(scr.center().x() - self._s // 2, scr.center().y() - self._s // 2)
-            self.show()
+            # self.show()  # deshabilitado: solo una ventana principal de ARIA
 
         def _tick(self):
             self._t += 0.05

@@ -7,7 +7,8 @@ un parte claro: [OK]/[FALLA] + pista de que arreglar. Asi los problemas se ven A
 de explotar en el chat.
 
 Chequea: modulos criticos importables, RAM/disco, cerebro, memoria semantica, grafo,
-guardia de autonomia enganchada, avatar presente, vault. 100% local, Regla v2.
+guardia de autonomia enganchada, avatar presente, vault, actualizaciones (GitHub) y
+enlace con ASAGI (LAN). 100% local, Regla v2.
 El runner (_evaluar) es puro y testeable.
 """
 import os
@@ -111,11 +112,38 @@ def _chk_vault():
         return (False, "vault_md no importa: %s" % exc)
 
 
+def _chk_actualizaciones():
+    try:
+        import aria_actualizador as au
+        e = au.leer_estado()
+        ult = e.get("ultima") or 0
+        if not ult:
+            return (True, "sin revisión aún (se hace sola al abrir ARIA)")
+        import time
+        h = (time.time() - ult) / 3600
+        conf = len(e.get("conflictos") or [])
+        return (True, "última hace %.1f h%s" % (h, "" if not conf else " · %d conflicto(s) sin pisar" % conf))
+    except Exception as exc:
+        return (False, "no lee el estado: %s" % exc)
+
+
+def _chk_enlace_asagi():
+    try:
+        import lan
+        clave = lan.clave_guardada()
+        if clave:
+            return (True, "emparejado con ASAGI (clave local presente)")
+        return (True, "sin emparejar: ASAGI se conecta solo por WiFi al abrirlo")
+    except Exception as exc:
+        return (False, "lan no importa: %s" % exc)
+
+
 _CHEQUEOS = [
     ("modulos", _chk_modulos), ("ram", _chk_ram), ("disco", _chk_disco),
     ("cerebro", _chk_cerebro), ("memoria_semantica", _chk_semantica),
     ("grafo", _chk_grafo), ("guardia_autonomia", _chk_guardia_enganchada),
     ("avatar", _chk_avatar), ("vault", _chk_vault),
+    ("actualizaciones", _chk_actualizaciones), ("enlace_asagi", _chk_enlace_asagi),
 ]
 
 

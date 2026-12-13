@@ -2,6 +2,14 @@
 ARIA es una aplicación de escritorio (PyQt5) en UN solo proceso. ARIA NO se construye sobre servidores ni servicios: todo lo que necesita para arrancar y pensar vive dentro de su propio proceso o en archivos locales.
 ARIA SÍ puede usar internet (como una persona con un navegador): buscar, descargar, consultar páginas o APIs públicas. Eso es una CAPACIDAD (skill), no una dependencia.
 
+## REGLA DE EJECUCIÓN — No trabarse ni demorarse (2026-12-12, pedido de Daniel)
+1. Todo comando va con timeout explícito (bash: 30–120 s; nunca esperar sin límite). Si vence, cortar, anotar el error exacto y seguir por otra vía.
+2. Proceso que tarda >3 min: pasarlo a background con PID registrado o abandonarlo y reportarlo; nunca bloquear la tarea esperándolo en silencio.
+3. Si una herramienta falla 2 veces seguidas con el mismo error (p. ej. MCP caído, CDP sin conexión): no reintentar lo mismo; cambiar de vía (yt-dlp, webfetch, lectura directa) y decirlo en 1 línea.
+4. Trabajar en pasos cortos verificables: editar → compilar/probar → recién seguir. Nada de tandas largas sin comprobar.
+5. Prohibido dejar una tarea "casi lista" sin decir el bloqueo exacto: al terminar, lo hecho va verificado y lo pendiente va con causa concreta y siguiente paso.
+6. Ante duda de ruta/herramienta: máximo 2 comprobaciones rápidas (Test-Path, versión). Si no aparece, parar de buscar y entregar lo verificable.
+
 NO (prohibido):
 1. Abrir puertos o servidores: ARIA nunca "escucha" (bind/listen, http.server, socketserver, Flask, FastAPI, uvicorn, aiohttp.web, Axum, Tauri/Electron con servidor, servidor WebSocket).
 2. Hablar con servicios de la propia PC para funcionar: nada de localhost / 127.0.0.1 / ::1 / 0.0.0.0 ni puertos 8000, 8002, 8080, 11434, 11500. Incluye Ollama, llama-server, LM Studio y cualquier endpoint "OpenAI-compatible" local.
@@ -132,3 +140,11 @@ npm run build:exe      # electron-builder --win â†’ release/ (NSIS + portab
 
 ## PENDIENTE QUE NO SE OLVIDA (11-nov-2026)
 Cuando Daniel apruebe el avatar nuevo de ARIA, la siguiente tarea es la **mascota que ve la pantalla**. Instrucciones completas en `ARIA_APP/KILO_PROMPT.md`, sección "TAREA PENDIENTE (NO OLVIDAR): mascota que ve la pantalla". No cierres la tarea del avatar sin hacerla. Mientras falte `ARIA_APP/ui/mascota_vision.py`, el comando `componentes` de ARIA la muestra como pendiente.
+
+## Regla de ejecucion - No trabarse ni demorarse (aplica a todos los agentes)
+1. Todo comando con timeout explicito (30-120s). Si vence, cortar, anotar error exacto y seguir por otra via.
+2. Proceso >3 min: background con PID o abandonar y reportar; nunca bloquear en silencio.
+3. Si una herramienta falla 2 veces con mismo error: cambiar de via y decirlo en 1 linea.
+4. Trabajar en pasos cortos verificables: editar -> compilar/probar -> seguir.
+5. No dejar tarea casi lista sin decir el bloqueo exacto.
+6. Ante duda de ruta/herramienta: maximo 2 comprobaciones rapidas. Si no aparece, parar de buscar y entregar lo verificable.

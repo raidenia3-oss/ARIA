@@ -48,4 +48,3 @@ def status() -> dict:
         "memory_exists": os.path.exists(mem),
         "skills_dir": skills_dir(root),
     }
-EOF

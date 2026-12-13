@@ -744,7 +744,7 @@ if _QT:
 
         def __init__(self, parent=None):
             super().__init__(parent)
-            self.setFixedSize(160, 160)
+            self.setFixedSize(132, 132)
             self._nucleo = None
             self._t = 0.0
             self._estado = "reposo"
@@ -2023,7 +2023,7 @@ if _QT:
             root.addLayout(self._polybar())
             fila = QHBoxLayout()
             fila.setSpacing(12)
-            # escritorio propio: 1 Chat · 2 Apps · 3 Archivos · 4 Ventanas (pestañas arriba o Ctrl+1..4)
+            # escritorio propio: 1 Chat · 2 Apps · 3 Archivos · 4 Ventanas · 5 Mundo (pestañas arriba o Ctrl+1..5)
             self._pila = QStackedWidget()
             self._pila.setStyleSheet("background:transparent;")
             chat = QWidget()
@@ -2031,7 +2031,7 @@ if _QT:
             chat.layout().setContentsMargins(0, 0, 0, 0)
             self._pila.addWidget(chat)
             try:
-                from ui.escritorio_ui import PaginaApps, PaginaArchivos, PaginaVentanas
+                from ui.escritorio_ui import PaginaApps, PaginaArchivos, PaginaVentanas, PaginaMundo
 
                 def decir(txt):
                     self._linea(txt, "sys")
@@ -2039,9 +2039,21 @@ if _QT:
                 self._pila.addWidget(PaginaApps(decir, self._preguntar_desde_apps))
                 self._pila.addWidget(PaginaArchivos(decir))
                 self._pila.addWidget(PaginaVentanas(decir))
+                self._pila.addWidget(
+                    PaginaMundo(
+                        decir,
+                        self.responder,
+                        al_chat=lambda: self._ir_pestana(0),
+                        al_apps=lambda: self._ir_pestana(1),
+                        al_fondo=lambda: self._cmd_fondo("fondo"),
+                        al_so=lambda: self._modo_escritorio(
+                            not self.toggles.get("escritorio")
+                        ),
+                    )
+                )
             except Exception as exc:
                 self._linea("escritorio no disponible: %s" % exc, "sys")
-            for i in range(4):
+            for i in range(5):
                 QShortcut(
                     QKeySequence("Ctrl+%d" % (i + 1)),
                     self,
@@ -2056,7 +2068,9 @@ if _QT:
                 from ui.escritorio_ui import BarraTareas
 
                 self._barra = BarraTareas(
-                    lambda txt: self._linea(txt, "sys"), lambda: self._ir_pestana(1)
+                    lambda txt: self._linea(txt, "sys"),
+                    lambda: self._ir_pestana(1),
+                    al_mundo=lambda: self._ir_pestana(4),
                 )
                 self._barra.setVisible(False)
                 root.addWidget(self._barra)
@@ -2079,7 +2093,7 @@ if _QT:
             ws = QHBoxLayout()
             ws.setSpacing(4)
             self._pestanas = []
-            for i, nom in enumerate(("Chat", "Apps", "Archivos", "Ventanas")):
+            for i, nom in enumerate(("Chat", "Apps", "Archivos", "Ventanas", "Mundo")):
                 b = QPushButton("%d %s" % (i + 1, nom))
                 b.setCursor(Qt.PointingHandCursor)
                 b.setToolTip("Ctrl+%d" % (i + 1))
@@ -2092,8 +2106,10 @@ if _QT:
             )
             self._lbl_sys = QLabel("")
             self._lbl_sys.setStyleSheet("color:%s;font:11px '%s';" % (TEAL, MONO))
+            self._lbl_sys.setMinimumWidth(0)
             self._lbl_rel = QLabel("")
             self._lbl_rel.setStyleSheet("color:%s;font:700 12px '%s';" % (CYAN, MONO))
+            self._lbl_rel.setMinimumWidth(0)
             bar.addLayout(ws)
             bar.addStretch(1)
             bar.addWidget(tit)
@@ -2221,9 +2237,10 @@ if _QT:
             ):
                 bt = QPushButton(txt)
                 bt.setCursor(Qt.PointingHandCursor)
+                bt.setToolTip(txt)
                 bt.setStyleSheet(
                     "QPushButton{background:rgba(14, 5, 11, 0.6);color:%s;border:1px solid rgba(255, 217, 13, 0.35);"
-                    "border-radius:12px;font:11px '%s';padding:5px 12px;}"
+                    "border-radius:12px;font:10px '%s';padding:4px 9px;}"
                     "QPushButton:hover{border:1px solid %s;color:%s;}"
                     % (PAPEL, MONO, CYAN, CYAN)
                 )
@@ -2247,13 +2264,14 @@ if _QT:
 
         def _widgets(self):
             col = QVBoxLayout()
-            col.setSpacing(12)
+            col.setSpacing(8)
             self._orb_mini = _OrbMini()
             self._orb_mini.set_modo(self.toggles["cuerpo"])
             self._orb_mini.setVisible(self.toggles["cuerpo"] in ("nucleo", "rostro"))
             col.addWidget(self._orb_mini, 0, Qt.AlignHCenter)
             col.addWidget(self._card_reloj())
             col.addWidget(self._card_sistema())
+            col.addWidget(self._card_agenda())
             _cs = self._card_skills()
             _cs.setVisible(bool(self.skills))
             col.addWidget(_cs)
@@ -2394,6 +2412,44 @@ if _QT:
             self._evo_timer.start(60000)
             self._t0 = time.time()
             return c
+
+        def _card_agenda(self):
+            c = _tarjeta()
+            c.setFixedWidth(240)
+            lay = QVBoxLayout(c)
+            lay.setContentsMargins(16, 12, 16, 12)
+            lay.setSpacing(6)
+            tit = QLabel("AGENDA")
+            tit.setStyleSheet(
+                "color:%s;font:700 10px '%s';letter-spacing:2px;" % (CYAN, MONO)
+            )
+            self._lbl_agenda = QLabel("rutinas · bots …")
+            self._lbl_agenda.setWordWrap(True)
+            self._lbl_agenda.setStyleSheet(
+                "color:%s;font:10px '%s';" % (TXT, MONO)
+            )
+            self._lbl_agenda.setToolTip(
+                "Rutinas enseñadas, bots programados y enlace con ASAGI. "
+                "En el chat: «agenda» o «estado asagi»."
+            )
+            lay.addWidget(tit)
+            lay.addWidget(self._lbl_agenda)
+            QTimer.singleShot(2000, self._refrescar_agenda)
+            self._agenda_t = QTimer(self)
+            self._agenda_t.timeout.connect(self._refrescar_agenda)
+            self._agenda_t.start(30000)
+            return c
+
+        def _refrescar_agenda(self):
+            lbl = getattr(self, "_lbl_agenda", None)
+            if lbl is None:
+                return
+            try:
+                import comandos.agenda as _ag
+
+                lbl.setText(_ag.resumen(self.responder)["tarjeta"])
+            except Exception:
+                pass
 
         def _pintar_evo(self):
             try:
@@ -2840,7 +2896,7 @@ if _QT:
                     if isinstance(a.get("bateria"), (int, float))
                     else ""
                 )
-            return "ASAGI ○ vista hace %s" % (
+            return "ASAGI ○ %s" % (
                 "%d min" % (hace // 60)
                 if hace < 3600
                 else (
@@ -3240,7 +3296,7 @@ if _QT:
                 filas.append(
                     (
                         "TU CELULAR",
-                        "ASAGI aún no se enlaza: en el celular di «enlace pc»",
+                        "sin enlazar · di «enlace pc»",
                     )
                 )
             try:
@@ -3257,7 +3313,7 @@ if _QT:
                         (
                             ("%d programado(s)" % e["activos"])
                             if e.get("activos")
-                            else "ninguno programado · prueba «cada día a las 8 revisa mi correo»"
+                            else "ninguno programado"
                         ),
                     )
                 )
@@ -3282,10 +3338,14 @@ if _QT:
                     )
             except Exception:
                 self._resurgida = None
+            def _corto(x):
+                x = str(x)
+                return x if len(x) <= 90 else x[:87] + "…"
+
             celdas = "".join(
                 '<td width="%d%%" style="padding:10px 12px;border:1px solid rgba(255,217,13,0.25);"><span style="color:%s;font-family:\'%s\';font-size:9px;letter-spacing:2px;">%s</span><br>'
                 '<span style="color:%s;font-family:\'%s\';font-size:12px;">%s</span></td><td width="10"></td>'
-                % (100 // len(filas) - 2, CYAN, MONO, t, PAPEL, MONO, v)
+                % (100 // len(filas) - 2, CYAN, MONO, t, PAPEL, MONO, _corto(v))
                 for t, v in filas
             )
             return (
@@ -3350,12 +3410,80 @@ if _QT:
             ):
                 m.decir(texto)
 
+        def _cmd_permisos(self, t):
+            """«permisos»: lista, concede o revoca permisos de servicios conectados."""
+            try:
+                from permisos import (
+                    listar as _p_listar, estado_servicio as _p_estado,
+                    conceder as _p_conceder, revocar as _p_revocar,
+                    historial as _p_historial, servicios_pendientes as _p_pend,
+                )
+            except Exception:
+                return False
+            low = (t or "").strip().lower()
+            if low in ("permisos", "mis permisos", "permisos listar", "lista permisos"):
+                self.entrada.clear(); self._linea(t, "user")
+                datos = _p_listar()
+                conc = datos.get("concedidos", {})
+                lines = ["Permisos concedidos (%d):" % len(conc)]
+                for key, val in conc.items():
+                    lines.append("  • %s:%s (por %s)" % (val.get("servicio", ""), val.get("scope", ""), val.get("ok_por", "")))
+                if not conc:
+                    lines.append("  (ninguno)")
+                pend = _p_pend()
+                if pend:
+                    lines.append("")
+                    lines.append("Sin conectar: %s. Di 'conecta google' o 'conecta paypal'." % ", ".join(pend))
+                self._linea("\n".join(lines), "aria")
+                return True
+            if low.startswith("conecta ") or low.startswith("conectar "):
+                self.entrada.clear(); self._linea(t, "user")
+                svc = low.split()[-1]
+                if svc == "google":
+                    self._linea("Elige servicio: adsense, drive, gmail o youtube. Ej: 'conecta google adsense'.", "aria")
+                elif svc == "paypal":
+                    self._linea("PayPal: necesitas client_id y client_secret. Di 'cliente paypal: ID' y 'secreto paypal: SECRET'.", "aria")
+                else:
+                    self._linea("Servicio desconocido: %s. Usa: google o paypal." % svc, "aria")
+                return True
+            if low.startswith("estado ") and ("google" in low or "paypal" in low):
+                self.entrada.clear(); self._linea(t, "user")
+                svc = "google" if "google" in low else "paypal"
+                est = _p_estado(svc)
+                lines = ["Estado %s:" % est.get("nombre", svc)]
+                lines.append("  Conectado: %s" % ("sí" if est.get("conectado") else "no"))
+                if est.get("scopes_concedidos"):
+                    for scope, val in est["scopes_concedidos"].items():
+                        lines.append("  • %s (ok por %s)" % (scope, val.get("ok_por", "")))
+                self._linea("\n".join(lines), "aria")
+                return True
+            if low.startswith("revoca ") or low.startswith("revocar "):
+                self.entrada.clear(); self._linea(t, "user")
+                partes = low.split()
+                if len(partes) >= 3:
+                    svc, scope = partes[1], partes[2]
+                    res = _p_revocar(svc, scope)
+                    self._linea(res.get("texto", res.get("error", "listo")), "aria")
+                else:
+                    self._linea("Uso: revoca <servicio> <scope>. Ej: revoca google adsense", "aria")
+                return True
+            if low in ("historial permisos", "permisos historial", "log permisos"):
+                self.entrada.clear(); self._linea(t, "user")
+                hist = _p_historial(20)
+                entries = hist.get("historial", [])
+                lines = ["Historial de permisos (últimas %d):" % len(entries)]
+                for e in entries[-10:]:
+                    lines.append("  %s %s:%s -> %s" % (e.get("servicio", ""), e.get("accion", ""), e.get("detalle", ""), e.get("resultado", "")))
+                self._linea("\n".join(lines), "aria")
+                return True
+            return False
+
         def _cmd_dispatch(self, t):
             """Intenta cada _cmd_XXX en orden; devuelve True si alguno consumió el comando."""
             for nombre in (
                 "ayuda", "escritorio", "habilidades", "voz_extra", "wiki", "taller",
                 "claude", "fondo", "rollercoin", "sesiones", "video", "correo", "orden",
-                "traspaso", "musa", "vista", "darkfactory", "navegador",
+                "traspaso", "musa", "vista", "darkfactory", "navegador", "permisos",
             ):
                 fn = getattr(self, "_cmd_" + nombre, None)
                 if fn is not None and fn(t):

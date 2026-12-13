@@ -758,17 +758,17 @@ def test_parse_vacio_no_revienta():
     assert NOT._parse_feed("basura no xml", "X") == []
 
 def test_bandeja_set_noticias():
+    # bandeja.py actual es el clasificador de datos (API: clasificar/ingestar/formato);
+    # la antigua API de widget (crear_bandeja/set_noticias) ya no existe en HEAD.
     import bandeja
-    try:
-        from PyQt5.QtWidgets import QApplication
-        _ = QApplication.instance() or QApplication([])
-    except Exception:
-        return
-    b = bandeja.crear_bandeja()
-    if isinstance(b, dict):   # sin PyQt5
-        return
-    n = b.set_noticias({"noticias": [{"titulo": "hola", "fuente": "X", "url": "http://x"}], "fecha": "hoy"})
-    assert n == 1
+    bandeja.guardar = lambda estado: None  # no tocar la BD real en el test
+    assert bandeja.clasificar("pagar la factura hoy")["cubo"] == "urgente"
+    assert bandeja.clasificar("llamar a tu amigo")["cubo"] == "gente"
+    est = bandeja.vacio()
+    it = bandeja.ingestar(est, "pagar la factura hoy", "yo")
+    assert it is not None and it.cubo == "urgente"
+    assert "1" in bandeja.formato(est, "resumen")
+    assert bandeja.parsear("guarda en la bandeja: revisar el paper")["tipo"] == "guardar"
 
 
 # ---------------------------------------------------------------- runner manual

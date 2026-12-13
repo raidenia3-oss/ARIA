@@ -87,7 +87,7 @@ class HudCyber(QWidget):
         scr = QApplication.primaryScreen().availableGeometry() if QApplication.instance() else None
         if scr:
             self.move(scr.right() - self._w - 24, scr.top() + 24)
-        self.show()
+        # self.show()  # deshabilitado: solo una ventana principal de ARIA
 
     def _tick(self):
         self._cpu, self._ram, self._disk = _stats()

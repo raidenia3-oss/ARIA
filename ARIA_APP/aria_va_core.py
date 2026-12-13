@@ -41,6 +41,18 @@ except Exception:  # noqa: BLE001
     _enlace_adb = None
     _ENLACE_ADB_OK = False
 
+try:
+    from permisos import (
+        check as _perm_check, conceder as _perm_conceder,
+        revocar as _perm_revocar, listar as _perm_listar,
+        historial as _perm_historial, estado_servicio as _perm_estado,
+        servicios_pendientes as _perm_pendientes, tiene_permiso as _perm_tiene,
+        SERVICIOS as _PERM_SERVICIOS,
+    )
+    _PERMISOS_OK = True
+except Exception:  # noqa: BLE001
+    _PERMISOS_OK = False
+
 # --- Nuevos módulos integrados ---
 try:
     from reasoning_engine import planificar as _planificar, autoevaluar as _autoevaluar, razonar_cot as _razonar_cot
@@ -1539,6 +1551,31 @@ class LocalAIBrain:
         if any(g in lower for g in ["qué hora", "que hora", "qué día", "que dia", "qué fecha", "que fecha"]):
             from datetime import datetime as _dt
             return _dt.now().strftime("Son las %H:%M del %d/%m/%Y.")
+        if any(g in lower for g in ["estado de actualizacion", "estado de actualización", "cómo van las actualizaciones", "como van las actualizaciones"]):
+            try:
+                import aria_actualizador as _au
+                return _au.estado_texto()
+            except Exception:
+                return None
+        if any(g in lower for g in ["actualízate", "actualizate", "actualiza aria", "busca actualizaciones", "buscar actualizaciones"]):
+            try:
+                import aria_actualizador as _au
+                r = _au.revisar()
+                hay = r["instalados"] or r["actualizados"]
+                if r["errores"] and not hay:
+                    return "No pude buscar actualizaciones (%s)." % r["errores"][0]
+                if not hay:
+                    txt = "Estoy al día: sin novedades en el repo."
+                    if r["conflictos"]:
+                        txt += " Ojo: %d archivo(s) cambiado(s) en la PC no los piso." % len(r["conflictos"])
+                    return txt
+                threading.Thread(target=_au.actualizar, daemon=True).start()
+                return (
+                    "Vi novedades: %d nuevo(s) y %d actualizado(s). Las instalo en segundo plano; lo de código se aplica al reiniciar."
+                    % (len(r["instalados"]), len(r["actualizados"]))
+                )
+            except Exception:
+                return None
         return None
 
     def _rules_reply(self, message: str) -> Optional[str]:
@@ -2082,9 +2119,28 @@ class LocalSkills:
             {"id": "voice_wake", "name": "Activar escucha por voz (wake word)", "category": "voz"},
             {"id": "bandeja", "name": "Bandeja (segundo cerebro)", "category": "memoria"},
             {"id": "reglas", "name": "Gestionar reglas (rules/voice/attention)", "category": "sistema"},
+            {"id": "permisos_listar", "name": "Listar permisos", "category": "seguridad"},
+            {"id": "permisos_estado", "name": "Estado de permisos", "category": "seguridad"},
+            {"id": "permisos_conceder", "name": "Conceder permiso", "category": "seguridad"},
+            {"id": "permisos_revocar", "name": "Revocar permiso", "category": "seguridad"},
+            {"id": "permisos_historial", "name": "Historial de permisos", "category": "seguridad"},
+            {"id": "permisos_pendientes", "name": "Servicios sin permiso", "category": "seguridad"},
+            {"id": "paypal_oauth", "name": "Vincular cuenta PayPal", "category": "red"},
         ]
 
     def run(self, skill_id: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        # ── Check de permisos (falla cerrado) ────────────────────────────────
+        if _PERMISOS_OK and not skill_id.startswith("permisos_"):
+            _skip = {"google_link", "paypal_oauth", "system_status", "memory_status",
+                     "permisos_listar", "permisos_estado", "permisos_conceder",
+                     "permisos_revocar", "permisos_historial", "permisos_pendientes"}
+            if skill_id not in _skip:
+                permiso = self._perm_requerido(skill_id, params)
+                if permiso:
+                    res = _perm_check(permiso["servicio"], permiso["scope"],
+                                      params.get("accion", skill_id))
+                    if res.get("status") == "denegado":
+                        return res
         if skill_id == "system_status":
             return self._sys_status()
         if skill_id == "memory_status":
@@ -2207,9 +2263,121 @@ class LocalSkills:
             return self._bandeja(params)
         if skill_id == "reglas":
             return self._reglas(params)
+        if skill_id == "permisos_listar":
+            return self._permisos_listar()
+        if skill_id == "permisos_estado":
+            return self._permisos_estado(params.get("servicio", ""))
+        if skill_id == "permisos_conceder":
+            return self._permisos_conceder(
+                params.get("servicio", ""), params.get("scope", ""),
+                params.get("ok_por", "usuario"),
+            )
+        if skill_id == "permisos_revocar":
+            return self._permisos_revocar(
+                params.get("servicio", ""), params.get("scope", ""),
+            )
+        if skill_id == "permisos_historial":
+            return self._permisos_historial(params.get("n", 50))
+        if skill_id == "permisos_pendientes":
+            return self._permisos_pendientes()
+        if skill_id == "paypal_oauth":
+            return self._paypal_oauth(params)
         return {"status": "error", "error": f"skill desconocida: {skill_id}"}
 
-    # -- implementaciones -----------------------------------------------------
+    # ── Permisos: determinar qué permiso necesita cada skill ─────────────────
+    def _perm_requerido(self, skill_id: str, params: Dict[str, Any]) -> Optional[Dict[str, str]]:
+        """Devuelve {'servicio':..., 'scope':...} si la skill requiere permiso, o None."""
+        # Google services
+        google_skills = {
+            "adsense_read": ("google", "https://www.googleapis.com/auth/adsense.readonly"),
+            "drive_read": ("google", "https://www.googleapis.com/auth/drive.readonly"),
+            "gmail_read": ("google", "https://www.googleapis.com/auth/gmail.readonly"),
+            "youtube_read": ("google", "https://www.googleapis.com/auth/youtube.readonly"),
+        }
+        if skill_id in google_skills:
+            return {"servicio": google_skills[skill_id][0], "scope": google_skills[skill_id][1]}
+        # PayPal
+        if skill_id == "paypal_read":
+            return {"servicio": "paypal", "scope": "https://api.paypal.com/v1/oauth2/token"}
+        # Skills genéricas de red que usan Google
+        if skill_id in ("vision_url", "vision_preview", "vision_image",
+                        "web_info", "whois_lookup", "dns_lookup"):
+            return {"servicio": "google", "scope": "https://www.googleapis.com/auth/userinfo.email"}
+        return None
+
+    # ── Implementaciones de skills de permisos ───────────────────────────────
+    def _permisos_listar(self) -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        return _perm_listar()
+
+    def _permisos_estado(self, servicio: str) -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        if not servicio:
+            return {"status": "error", "error": "indica el servicio: google o paypal"}
+        return _perm_estado(servicio)
+
+    def _permisos_conceder(self, servicio: str, scope: str, ok_por: str = "usuario") -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        if not servicio or not scope:
+            return {"status": "error", "error": "indica servicio y scope"}
+        return _perm_conceder(servicio, scope, ok_por)
+
+    def _permisos_revocar(self, servicio: str, scope: str) -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        if not servicio or not scope:
+            return {"status": "error", "error": "indica servicio y scope"}
+        return _perm_revocar(servicio, scope)
+
+    def _permisos_historial(self, n: int = 50) -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        return _perm_historial(n)
+
+    def _permisos_pendientes(self) -> Dict[str, Any]:
+        if not _PERMISOS_OK:
+            return {"status": "error", "error": "modulo permisos no disponible"}
+        pend = _perm_pendientes()
+        return {
+            "status": "ok",
+            "pendientes": pend,
+            "total": len(pend),
+            "texto": "Sin permisos: %s" % (", ".join(pend) if pend else "todos conectados"),
+        }
+
+    # ── PayPal OAuth ─────────────────────────────────────────────────────────
+    def _paypal_oauth(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        try:
+            from paypal_oauth import (
+                solicitar_autorizacion, intercambiar_codigo,
+                obtener_info_usuario, estado_vinculacion, configurar_client_id,
+                configurar_client_secret,
+            )
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)}
+        action = params.get("action", "estado")
+        if action == "configurar_client_id":
+            return configurar_client_id(params.get("client_id", ""))
+        if action == "configurar_client_secret":
+            return configurar_client_secret(params.get("client_secret", ""))
+        if action == "solicitar_autorizacion":
+            return solicitar_autorizacion(params.get("client_id"))
+        if action == "intercambiar_codigo":
+            return intercambiar_codigo(
+                params.get("codigo", ""),
+                params.get("client_id"),
+                params.get("client_secret"),
+            )
+        if action == "info_usuario":
+            return obtener_info_usuario(params.get("access_token", ""))
+        if action == "estado":
+            return estado_vinculacion()
+        return {"status": "error", "error": "acción paypal desconocida: %s" % action}
+
+    # -- implementaciones ----------------------------------------------------
     def _sys_status(self) -> Dict[str, Any]:
         import platform
         return {
@@ -2754,18 +2922,25 @@ class LocalSkills:
         try:
             from google_link import (
                 solicitar_codigo, esperar_token, obtener_info_usuario,
-                estado_vinculacion, configurar_client_id,
+                estado_vinculacion, configurar_client_id, conectar_servicio,
             )
         except Exception as exc:
             return {"status": "error", "error": str(exc)}
         action = params.get("action", "estado")
         if action == "configurar_client_id":
             return configurar_client_id(params.get("client_id", ""))
-        if action == "solicitar_codigo":
-            return solicitar_codigo(params.get("client_id"))
+        if action in ("solicitar_codigo", "conectar_servicio"):
+            servicio = params.get("servicio", "adsense")
+            res = conectar_servicio(servicio)
+            if res.get("status") == "ya_concedido":
+                return res
+            if res.get("status") != "esperando_autorizacion":
+                return res
+            return res
         if action == "esperar_token":
             return esperar_token(
                 params.get("device_code", ""),
+                params.get("servicio", "adsense"),
                 params.get("client_id"),
                 params.get("max_espera", 900),
             )
