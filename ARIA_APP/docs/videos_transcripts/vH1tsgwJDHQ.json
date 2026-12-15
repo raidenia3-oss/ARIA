@@ -1,0 +1,1799 @@
+{
+  "success": true,
+  "video_id": "vH1tsgwJDHQ",
+  "language": "de",
+  "auto_generated": true,
+  "segment_count": 358,
+  "segments": [
+    {
+      "start": 0.1,
+      "duration": 5.079,
+      "text": "GitHub. Hier lebt der Code der Welt."
+    },
+    {
+      "start": 2.88,
+      "duration": 4.615,
+      "text": "Hier bauen Fremde unglaubliche Dinge und"
+    },
+    {
+      "start": 5.179,
+      "duration": 3.821,
+      "text": "verschenken sie dann kostenlos. Das ist"
+    },
+    {
+      "start": 7.495,
+      "duration": 2.865,
+      "text": "Open Source. Und wenn man darüber"
+    },
+    {
+      "start": 9.0,
+      "duration": 2.819,
+      "text": "nachdenkt, ist es ziemlich verrückt."
+    },
+    {
+      "start": 10.36,
+      "duration": 2.957,
+      "text": "Jemand hat Monate damit verbracht, ein"
+    },
+    {
+      "start": 11.819,
+      "duration": 3.361,
+      "text": "Tool zu bauen, und du kannst es benutzen"
+    },
+    {
+      "start": 13.317,
+      "duration": 3.391,
+      "text": ", bevor dein Kaffee kalt wird."
+    },
+    {
+      "start": 15.18,
+      "duration": 2.9,
+      "text": "Das Problem ist, dass GitHub etwa eine"
+    },
+    {
+      "start": 16.708,
+      "duration": 2.861,
+      "text": "Milliarde Repos hat, von denen die"
+    },
+    {
+      "start": 18.08,
+      "duration": 3.556,
+      "text": "meisten verlassene To-Do-Apps oder „"
+    },
+    {
+      "start": 19.569,
+      "duration": 3.709,
+      "text": "meine erste Website“-Projekte sind."
+    },
+    {
+      "start": 21.636,
+      "duration": 4.211,
+      "text": "Hier sind also 10, die deine Zeit"
+    },
+    {
+      "start": 23.278,
+      "duration": 4.232,
+      "text": "wirklich wert sind. Erstens: LLM Lingua"
+    },
+    {
+      "start": 25.847,
+      "duration": 3.368,
+      "text": ". Fangen wir mit dem Geld an, denn"
+    },
+    {
+      "start": 27.51,
+      "duration": 3.537,
+      "text": "Tokens sind nicht kostenlos und deine"
+    },
+    {
+      "start": 29.215,
+      "duration": 4.259,
+      "text": "Prompts sind voller Füllwörter. LLM"
+    },
+    {
+      "start": 31.047,
+      "duration": 4.094,
+      "text": "Lingua ist ein Prompt-Kompressor. Es"
+    },
+    {
+      "start": 33.474,
+      "duration": 3.334,
+      "text": "analysiert deinen Text, erkennt, welche"
+    },
+    {
+      "start": 35.141,
+      "duration": 3.47,
+      "text": "Wörter das Modell nicht benötigt, und"
+    },
+    {
+      "start": 36.808,
+      "duration": 3.383,
+      "text": "entfernt sie. Das Ergebnis ist ein viel"
+    },
+    {
+      "start": 38.611,
+      "duration": 3.68,
+      "text": "kürzerer Prompt mit etwa derselben"
+    },
+    {
+      "start": 40.191,
+      "duration": 3.928,
+      "text": "Bedeutung. Es ist am nützlichsten, wenn"
+    },
+    {
+      "start": 42.291,
+      "duration": 3.814,
+      "text": "du lange Dokumente in ein Modell stopfst"
+    },
+    {
+      "start": 44.119,
+      "duration": 3.611,
+      "text": ", wie bei RAG-Setups. Weniger Tokens"
+    },
+    {
+      "start": 46.105,
+      "duration": 3.488,
+      "text": "bedeuten eine geringere Rechnung,"
+    },
+    {
+      "start": 47.73,
+      "duration": 3.567,
+      "text": "schnellere Antworten und mehr Platz im"
+    },
+    {
+      "start": 49.593,
+      "duration": 3.231,
+      "text": "Kontextfenster. Man verliert ein wenig"
+    },
+    {
+      "start": 51.297,
+      "duration": 3.083,
+      "text": "Detailgenauigkeit, teste es also zuerst"
+    },
+    {
+      "start": 52.824,
+      "duration": 3.609,
+      "text": "mit deinen eigenen Daten. Aber bei"
+    },
+    {
+      "start": 54.38,
+      "duration": 4.331,
+      "text": "langem Kontext können die Einsparungen"
+    },
+    {
+      "start": 56.433,
+      "duration": 4.399,
+      "text": "groß sein. Wenn du jedes Mal riesige"
+    },
+    {
+      "start": 58.711,
+      "duration": 4.243,
+      "text": "Prompt-Blöcke einfügst, nutze dies und"
+    },
+    {
+      "start": 60.832,
+      "duration": 4.339,
+      "text": "gönn deinem KI-Coding-Agenten eine Pause"
+    },
+    {
+      "start": 62.954,
+      "duration": 4.211,
+      "text": ". Zweitens: RepoMix. Hier ist ein"
+    },
+    {
+      "start": 65.171,
+      "duration": 4.065,
+      "text": "Problem. Du willst, dass eine KI deine"
+    },
+    {
+      "start": 67.165,
+      "duration": 4.554,
+      "text": "Codebasis versteht, aber du fügst nicht"
+    },
+    {
+      "start": 69.236,
+      "duration": 4.595,
+      "text": "200 Dateien einzeln ein. So dumm bist du"
+    },
+    {
+      "start": 71.719,
+      "duration": 3.969,
+      "text": "doch nicht, oder? Nun, RepoMix packt"
+    },
+    {
+      "start": 73.831,
+      "duration": 3.343,
+      "text": "dein gesamtes Repo in eine einzige Datei"
+    },
+    {
+      "start": 75.688,
+      "duration": 3.428,
+      "text": ", die bereit ist, in einen Chat"
+    },
+    {
+      "start": 77.174,
+      "duration": 3.964,
+      "text": "eingefügt zu werden. Es zeigt die"
+    },
+    {
+      "start": 79.116,
+      "duration": 3.612,
+      "text": "Token-Anzahl für jede Datei an, damit du"
+    },
+    {
+      "start": 81.138,
+      "duration": 3.149,
+      "text": "genau siehst, welche dein Budget"
+    },
+    {
+      "start": 82.728,
+      "duration": 3.014,
+      "text": "auffrisst. Es gibt auch einen"
+    },
+    {
+      "start": 84.287,
+      "duration": 2.757,
+      "text": "Komprimierungsmodus, der die Struktur"
+    },
+    {
+      "start": 85.742,
+      "duration": 3.291,
+      "text": "deines Codes beibehält, aber die"
+    },
+    {
+      "start": 87.044,
+      "duration": 3.925,
+      "text": "Funktionsrümpfe entfernt. Die KI erhält"
+    },
+    {
+      "start": 89.033,
+      "duration": 3.285,
+      "text": "die Landkarte ohne die gesamte Reise."
+    },
+    {
+      "start": 90.969,
+      "duration": 2.657,
+      "text": "Und du kannst eine Ignore-Datei"
+    },
+    {
+      "start": 92.318,
+      "duration": 2.995,
+      "text": "hinzufügen, um Lock-Files und"
+    },
+    {
+      "start": 93.626,
+      "duration": 3.367,
+      "text": "Build-Outputs zu überspringen, die nur"
+    },
+    {
+      "start": 95.313,
+      "duration": 3.748,
+      "text": "Rauschen sind. Ein Befehl und dein"
+    },
+    {
+      "start": 96.993,
+      "duration": 3.771,
+      "text": "Projekt ist verpackt und einsatzbereit."
+    },
+    {
+      "start": 99.061,
+      "duration": 3.653,
+      "text": "Drittens: Market Down. PDFs,"
+    },
+    {
+      "start": 100.764,
+      "duration": 4.387,
+      "text": "Word-Dokumente, Excel-Tabellen,"
+    },
+    {
+      "start": 102.714,
+      "duration": 5.075,
+      "text": "PowerPoints–Menschen tolerieren diese"
+    },
+    {
+      "start": 105.151,
+      "duration": 4.412,
+      "text": "Formate. LLMs tolerieren sie weniger."
+    },
+    {
+      "start": 107.789,
+      "duration": 3.682,
+      "text": "Market Down nimmt all diese und wandelt"
+    },
+    {
+      "start": 109.563,
+      "duration": 3.15,
+      "text": "sie in sauberes Markdown um–das bedeutet"
+    },
+    {
+      "start": 111.471,
+      "duration": 2.662,
+      "text": "sauberere Eingaben, weniger"
+    },
+    {
+      "start": 112.713,
+      "duration": 3.027,
+      "text": "verschwendete Tokens und keinen"
+    },
+    {
+      "start": 114.133,
+      "duration": 2.981,
+      "text": "kryptischen Formatierungsmüll. Du"
+    },
+    {
+      "start": 115.74,
+      "duration": 2.872,
+      "text": "würdest es verwenden, um ein 60-"
+    },
+    {
+      "start": 117.114,
+      "duration": 3.038,
+      "text": "seitiges PDF zusammenzufassen, ohne"
+    },
+    {
+      "start": 118.612,
+      "duration": 3.247,
+      "text": "wirren Text einzufügen, oder um ein"
+    },
+    {
+      "start": 120.152,
+      "duration": 3.58,
+      "text": "unübersichtliches Foliendeck in lesbare"
+    },
+    {
+      "start": 121.859,
+      "duration": 3.571,
+      "text": "Notizen zu verwandeln. Es eignet sich"
+    },
+    {
+      "start": 123.732,
+      "duration": 3.486,
+      "text": "auch gut, um Tabellen und Berichte in"
+    },
+    {
+      "start": 125.43,
+      "duration": 3.62,
+      "text": "eine KI-Pipeline einzuspeisen oder eine"
+    },
+    {
+      "start": 127.218,
+      "duration": 3.664,
+      "text": "durchsuchbare Wissensdatenbank aus einem"
+    },
+    {
+      "start": 129.05,
+      "duration": 3.534,
+      "text": "Ordner alter Dokumente zu erstellen, die"
+    },
+    {
+      "start": 130.882,
+      "duration": 2.941,
+      "text": "niemand öffnen will. Und wo wir gerade"
+    },
+    {
+      "start": 132.584,
+      "duration": 2.578,
+      "text": "beim Sparen von Tokens sind: Es gibt"
+    },
+    {
+      "start": 133.823,
+      "duration": 2.577,
+      "text": "noch eine weitere Sache, die du bei der"
+    },
+    {
+      "start": 135.162,
+      "duration": 2.15,
+      "text": "Erstellung von KI-Agenten optimieren"
+    },
+    {
+      "start": 136.4,
+      "duration": 2.727,
+      "text": "solltest."
+    },
+    {
+      "start": 137.312,
+      "duration": 3.176,
+      "text": "Wie sie tatsächlich Informationen aus"
+    },
+    {
+      "start": 139.127,
+      "duration": 3.638,
+      "text": "dem Web abrufen."
+    },
+    {
+      "start": 140.488,
+      "duration": 4.384,
+      "text": "Denn welchen Sinn hat ein intelligenter"
+    },
+    {
+      "start": 142.765,
+      "duration": 4.214,
+      "text": "KI-Agent, wenn er eine ganze Website"
+    },
+    {
+      "start": 144.872,
+      "duration": 4.271,
+      "text": "durchsuchen und Tausende Zeilen HTML"
+    },
+    {
+      "start": 146.979,
+      "duration": 4.103,
+      "text": "verarbeiten muss, nur um eine einzige"
+    },
+    {
+      "start": 149.143,
+      "duration": 3.745,
+      "text": "Information zu finden?"
+    },
+    {
+      "start": 151.082,
+      "duration": 3.665,
+      "text": "Das ist genau eines der Probleme, die"
+    },
+    {
+      "start": 152.888,
+      "duration": 3.703,
+      "text": "Serp API löst. Serp API liefert"
+    },
+    {
+      "start": 154.747,
+      "duration": 4.003,
+      "text": "KI-taugliche Webdaten, sodass Ihre"
+    },
+    {
+      "start": 156.591,
+      "duration": 4.319,
+      "text": "Agenten das Internet über eine einfache"
+    },
+    {
+      "start": 158.75,
+      "duration": 3.642,
+      "text": "API durchsuchen, extrahieren und crawlen"
+    },
+    {
+      "start": 160.91,
+      "duration": 2.765,
+      "text": "können."
+    },
+    {
+      "start": 162.392,
+      "duration": 3.059,
+      "text": "Sie können strukturierte"
+    },
+    {
+      "start": 163.675,
+      "duration": 3.75,
+      "text": "Echtzeit-Suchergebnisse von Google,"
+    },
+    {
+      "start": 165.451,
+      "duration": 3.356,
+      "text": "YouTube, Google News und mehr direkt im"
+    },
+    {
+      "start": 167.425,
+      "duration": 3.507,
+      "text": "JSON-oder token-effizienten"
+    },
+    {
+      "start": 168.807,
+      "duration": 3.78,
+      "text": "Markdown-Format abrufen."
+    },
+    {
+      "start": 170.932,
+      "duration": 3.553,
+      "text": "Dies ist besonders nützlich für"
+    },
+    {
+      "start": 172.587,
+      "duration": 3.602,
+      "text": "agentenbasiertes Programmieren, da Sie"
+    },
+    {
+      "start": 174.485,
+      "duration": 3.505,
+      "text": "Ihrem LLM keine riesigen Mengen an"
+    },
+    {
+      "start": 176.189,
+      "duration": 3.31,
+      "text": "unnötigem Website-Content füttern,"
+    },
+    {
+      "start": 177.99,
+      "duration": 4.482,
+      "text": "sondern ihm saubere, relevante"
+    },
+    {
+      "start": 179.499,
+      "duration": 4.344,
+      "text": "Informationen bereitstellen können."
+    },
+    {
+      "start": 182.472,
+      "duration": 2.591,
+      "text": "Sie können es sogar mithilfe ihres"
+    },
+    {
+      "start": 183.843,
+      "duration": 2.516,
+      "text": "Open-Source-MCP-Servers und des"
+    },
+    {
+      "start": 185.063,
+      "duration": 3.459,
+      "text": "Claude-Desktop-Connectors in Ihre"
+    },
+    {
+      "start": 186.359,
+      "duration": 4.194,
+      "text": "KI-Workflows integrieren."
+    },
+    {
+      "start": 188.522,
+      "duration": 4.345,
+      "text": "Unternehmen wie NVIDIA, Samsung und"
+    },
+    {
+      "start": 190.553,
+      "duration": 4.402,
+      "text": "Salesforce vertrauen darauf, und über 2"
+    },
+    {
+      "start": 192.867,
+      "duration": 4.465,
+      "text": "Millionen Entwickler, Ingenieure und"
+    },
+    {
+      "start": 194.955,
+      "duration": 3.82,
+      "text": "Analysten nutzen ihre Plattform."
+    },
+    {
+      "start": 197.332,
+      "duration": 3.203,
+      "text": "Klicken Sie auf den Link in der"
+    },
+    {
+      "start": 198.775,
+      "duration": 3.339,
+      "text": "Videobeschreibung oder scannen Sie den"
+    },
+    {
+      "start": 200.535,
+      "duration": 3.113,
+      "text": "QR-Code auf dem Bildschirm, um Ihr"
+    },
+    {
+      "start": 202.114,
+      "duration": 2.843,
+      "text": "kostenloses Konto bei Serp API zu"
+    },
+    {
+      "start": 203.648,
+      "duration": 2.797,
+      "text": "erstellen und 250 kostenlose"
+    },
+    {
+      "start": 204.957,
+      "duration": 2.775,
+      "text": "Such-Credits ohne Kreditkarte zu"
+    },
+    {
+      "start": 206.445,
+      "duration": 3.229,
+      "text": "erhalten."
+    },
+    {
+      "start": 207.732,
+      "duration": 4.042,
+      "text": "Und als Bonus erhalten die ersten 50"
+    },
+    {
+      "start": 209.674,
+      "duration": 4.253,
+      "text": "meiner Zuschauer, die sich über meinen"
+    },
+    {
+      "start": 211.774,
+      "duration": 3.418,
+      "text": "Link anmelden, zusätzlich 1.000 Credits"
+    },
+    {
+      "start": 213.927,
+      "duration": 2.435,
+      "text": "kostenlos."
+    },
+    {
+      "start": 215.192,
+      "duration": 2.75,
+      "text": "Vielen Dank an Serp API für die"
+    },
+    {
+      "start": 216.362,
+      "duration": 3.328,
+      "text": "Unterstützung dieses Videos."
+    },
+    {
+      "start": 217.942,
+      "duration": 3.393,
+      "text": "Kommen wir nun zurück zur Optimierung"
+    },
+    {
+      "start": 219.69,
+      "duration": 4.012,
+      "text": "unserer KI-Agenten. Viertens:"
+    },
+    {
+      "start": 221.335,
+      "duration": 4.678,
+      "text": "Browser-Nutzung. Damit kann ein KI-Agent"
+    },
+    {
+      "start": 223.702,
+      "duration": 3.994,
+      "text": "einen echten Browser steuern. Er klickt"
+    },
+    {
+      "start": 226.013,
+      "duration": 3.511,
+      "text": "auf Buttons, füllt Formulare aus,"
+    },
+    {
+      "start": 227.696,
+      "duration": 3.56,
+      "text": "scrollt und liest Seiten wie ein sehr"
+    },
+    {
+      "start": 229.524,
+      "duration": 3.834,
+      "text": "geduldiger Praktikant, der nie nach"
+    },
+    {
+      "start": 231.256,
+      "duration": 3.487,
+      "text": "einer Gehaltserhöhung fragt. Sie sagen"
+    },
+    {
+      "start": 233.358,
+      "duration": 2.563,
+      "text": "ihm in einfacher Sprache, was Sie wollen"
+    },
+    {
+      "start": 234.743,
+      "duration": 2.882,
+      "text": ", und er findet heraus, worauf er"
+    },
+    {
+      "start": 235.921,
+      "duration": 3.152,
+      "text": "klicken muss. Sie können ihn nutzen, um"
+    },
+    {
+      "start": 237.625,
+      "duration": 2.826,
+      "text": "Preise auf fünf verschiedenen Seiten zu"
+    },
+    {
+      "start": 239.073,
+      "duration": 2.473,
+      "text": "vergleichen oder um lästige Formulare"
+    },
+    {
+      "start": 240.451,
+      "duration": 2.978,
+      "text": "auszufüllen, inklusive dieses"
+    },
+    {
+      "start": 241.546,
+      "duration": 3.442,
+      "text": "schrecklichen Behördenformulars. Es ist"
+    },
+    {
+      "start": 243.429,
+      "duration": 3.245,
+      "text": "auch großartig, um Daten von Seiten"
+    },
+    {
+      "start": 244.988,
+      "duration": 3.43,
+      "text": "abzurufen, die keine API haben, was auf"
+    },
+    {
+      "start": 246.674,
+      "duration": 3.256,
+      "text": "die meisten Seiten zutrifft. Und Sie"
+    },
+    {
+      "start": 248.418,
+      "duration": 2.897,
+      "text": "können ihn auf Ihre eigene Web-App"
+    },
+    {
+      "start": 249.93,
+      "duration": 3.106,
+      "text": "loslassen, damit er sich wie ein"
+    },
+    {
+      "start": 251.315,
+      "duration": 3.443,
+      "text": "verwirrter Erstnutzer durchklickt–eine"
+    },
+    {
+      "start": 253.036,
+      "duration": 4.093,
+      "text": "überraschend gute Methode, um Fehler zu"
+    },
+    {
+      "start": 254.758,
+      "duration": 3.95,
+      "text": "finden. Ist es perfekt? Nein. Websites"
+    },
+    {
+      "start": 257.129,
+      "duration": 3.202,
+      "text": "sind ein Chaos, und Agenten klicken"
+    },
+    {
+      "start": 258.708,
+      "duration": 3.246,
+      "text": "manchmal voller Überzeugung auf das"
+    },
+    {
+      "start": 260.331,
+      "duration": 3.123,
+      "text": "Falsche, was ehrlich gesagt ziemlich"
+    },
+    {
+      "start": 261.954,
+      "duration": 2.915,
+      "text": "nachvollziehbar ist. Aber wenn es"
+    },
+    {
+      "start": 263.454,
+      "duration": 3.17,
+      "text": "funktioniert, fühlt es sich an wie"
+    },
+    {
+      "start": 264.869,
+      "duration": 3.419,
+      "text": "Betrug. Ein Browser ist nur ein Werkzeug"
+    },
+    {
+      "start": 266.624,
+      "duration": 3.745,
+      "text": ", aber was wäre, wenn Ihre KI sich mit"
+    },
+    {
+      "start": 268.288,
+      "duration": 4.022,
+      "text": "fast allem verbinden könnte? Fünftens:"
+    },
+    {
+      "start": 270.369,
+      "duration": 3.417,
+      "text": "Großartige MCP-Server. Ein kurzer"
+    },
+    {
+      "start": 272.31,
+      "duration": 3.196,
+      "text": "Hintergrund, falls Sie nicht wissen, was"
+    },
+    {
+      "start": 273.786,
+      "duration": 3.4,
+      "text": "MCP ist. MCP ist ein Standard, der es"
+    },
+    {
+      "start": 275.506,
+      "duration": 3.144,
+      "text": "KI-Tools ermöglicht, sich mit anderen"
+    },
+    {
+      "start": 277.186,
+      "duration": 3.187,
+      "text": "Dingen wie Ihrer Datenbank, Ihren"
+    },
+    {
+      "start": 278.65,
+      "duration": 3.377,
+      "text": "Dateien oder Ihrem Kalender zu verbinden"
+    },
+    {
+      "start": 280.373,
+      "duration": 3.521,
+      "text": ". Jedes dieser Plugins wird als Server"
+    },
+    {
+      "start": 282.027,
+      "duration": 3.676,
+      "text": "bezeichnet. Dieses Repo ist eine riesige"
+    },
+    {
+      "start": 283.894,
+      "duration": 3.346,
+      "text": ", organisierte Liste davon. Es ist im"
+    },
+    {
+      "start": 285.703,
+      "duration": 3.03,
+      "text": "Grunde ein App Store, nur eben als"
+    },
+    {
+      "start": 287.24,
+      "duration": 3.272,
+      "text": "Readme-Datei und niemand nimmt 30%"
+    },
+    {
+      "start": 288.733,
+      "duration": 3.551,
+      "text": "Provision. Es ist auch der richtige Ort"
+    },
+    {
+      "start": 290.512,
+      "duration": 3.101,
+      "text": ", um Ihre KI mit Diensten zu verknüpfen"
+    },
+    {
+      "start": 292.284,
+      "duration": 2.98,
+      "text": ", die Sie bereits nutzen, wie"
+    },
+    {
+      "start": 293.613,
+      "duration": 2.873,
+      "text": "Repositories, Suche oder Messaging."
+    },
+    {
+      "start": 295.264,
+      "duration": 2.66,
+      "text": "Hauptsächlich dient es jedoch als"
+    },
+    {
+      "start": 296.486,
+      "duration": 2.958,
+      "text": "Ideenquelle. Wann immer Sie sich dabei"
+    },
+    {
+      "start": 297.924,
+      "duration": 3.075,
+      "text": "ertappen, dass Sie denken: „Ich wünschte"
+    },
+    {
+      "start": 299.444,
+      "duration": 3.307,
+      "text": ", meine KI könnte X“, schauen Sie zuerst"
+    },
+    {
+      "start": 300.999,
+      "duration": 3.002,
+      "text": "hier nach. Wahrscheinlich hat es bereits"
+    },
+    {
+      "start": 302.751,
+      "duration": 2.459,
+      "text": "jemand gebaut. Wo wir gerade von"
+    },
+    {
+      "start": 304.001,
+      "duration": 2.359,
+      "text": "kostenlosen Dingen sprechen, die andere"
+    },
+    {
+      "start": 305.21,
+      "duration": 2.359,
+      "text": "gebaut haben: Lassen Sie uns darüber"
+    },
+    {
+      "start": 306.36,
+      "duration": 3.612,
+      "text": "reden, wie man dem Abo-Wahnsinn entkommt"
+    },
+    {
+      "start": 307.569,
+      "duration": 4.302,
+      "text": ". Sechstens: Awesome-Self-Hosted. Seien"
+    },
+    {
+      "start": 309.972,
+      "duration": 4.002,
+      "text": "Sie ehrlich, für wie viele Abos zahlen"
+    },
+    {
+      "start": 311.871,
+      "duration": 4.259,
+      "text": "Sie momentan? Notizen, Fotos, Passwörter"
+    },
+    {
+      "start": 313.974,
+      "duration": 4.159,
+      "text": ", Analysen, Dateispeicher und etwas, für"
+    },
+    {
+      "start": 316.13,
+      "duration": 3.673,
+      "text": "das Sie sich einmal angemeldet und das"
+    },
+    {
+      "start": 318.133,
+      "duration": 3.222,
+      "text": "Sie vergessen haben. Dies ist eine"
+    },
+    {
+      "start": 319.803,
+      "duration": 3.066,
+      "text": "riesige Liste kostenloser Software, die"
+    },
+    {
+      "start": 321.355,
+      "duration": 3.05,
+      "text": "Sie auf Ihrem eigenen Server betreiben"
+    },
+    {
+      "start": 322.869,
+      "duration": 2.725,
+      "text": "können. Für fast jede kostenpflichtige"
+    },
+    {
+      "start": 324.405,
+      "duration": 2.587,
+      "text": "App gibt es eine selbst gehostete"
+    },
+    {
+      "start": 325.594,
+      "duration": 2.482,
+      "text": "Version, erstellt von jemandem, den sie"
+    },
+    {
+      "start": 326.992,
+      "duration": 2.857,
+      "text": "genervt hat und der sie selbst"
+    },
+    {
+      "start": 328.076,
+      "duration": 3.492,
+      "text": "verbessert hat. Sie können Ihre eigene"
+    },
+    {
+      "start": 329.849,
+      "duration": 3.574,
+      "text": "Alternative zu HootSuite hosten; wenn"
+    },
+    {
+      "start": 331.568,
+      "duration": 3.574,
+      "text": "Sie wie ich Content Creator sind, ist es"
+    },
+    {
+      "start": 333.423,
+      "duration": 3.574,
+      "text": "eine großartige Lösung, um Posts zu"
+    },
+    {
+      "start": 335.142,
+      "duration": 3.529,
+      "text": "planen, die Performance zu verfolgen und"
+    },
+    {
+      "start": 336.997,
+      "duration": 3.212,
+      "text": "alle sozialen Medien an einem Ort zu"
+    },
+    {
+      "start": 338.671,
+      "duration": 2.763,
+      "text": "verwalten. Oder nutzen Sie es, um einen"
+    },
+    {
+      "start": 340.209,
+      "duration": 2.517,
+      "text": "kostenpflichtigen Cloud-Dienst durch"
+    },
+    {
+      "start": 341.434,
+      "duration": 2.319,
+      "text": "einen kostenlosen zu ersetzen, den Sie"
+    },
+    {
+      "start": 342.726,
+      "duration": 2.285,
+      "text": "kontrollieren, wie eine eigene"
+    },
+    {
+      "start": 343.753,
+      "duration": 2.791,
+      "text": "Fotobibliothek, Dateisynchronisierung"
+    },
+    {
+      "start": 345.011,
+      "duration": 3.093,
+      "text": "oder einen Passwort-Manager. Es ist auch"
+    },
+    {
+      "start": 346.544,
+      "duration": 3.16,
+      "text": "eine großartige Möglichkeit, private"
+    },
+    {
+      "start": 348.104,
+      "duration": 3.12,
+      "text": "Analysen für Ihre Website zu betreiben"
+    },
+    {
+      "start": 349.704,
+      "duration": 3.26,
+      "text": "oder einen Heimserver aufzubauen, der"
+    },
+    {
+      "start": 351.224,
+      "duration": 3.06,
+      "text": "mehr tut, als nur teuer auszusehen. Aber"
+    },
+    {
+      "start": 352.964,
+      "duration": 3.047,
+      "text": "nur eine Warnung: Sie werden ein"
+    },
+    {
+      "start": 354.284,
+      "duration": 3.261,
+      "text": "Wochenende verlieren. Sie fangen mit „"
+    },
+    {
+      "start": 356.011,
+      "duration": 2.954,
+      "text": "Ich richte nur eine Sache ein“ an und"
+    },
+    {
+      "start": 357.545,
+      "duration": 3.174,
+      "text": "enden mit einem Heimserver und einer"
+    },
+    {
+      "start": 358.965,
+      "duration": 3.184,
+      "text": "ganz neuen Persönlichkeit. Dafür gehören"
+    },
+    {
+      "start": 360.719,
+      "duration": 2.935,
+      "text": "die Daten Ihnen und niemand kann die"
+    },
+    {
+      "start": 362.149,
+      "duration": 2.788,
+      "text": "Preise für Sie erhöhen. Und wenn Sie"
+    },
+    {
+      "start": 363.654,
+      "duration": 2.851,
+      "text": "schon Ihren eigenen Server betreiben,"
+    },
+    {
+      "start": 364.937,
+      "duration": 3.441,
+      "text": "warum bei Apps aufhören? Sie können auch"
+    },
+    {
+      "start": 366.505,
+      "duration": 4.135,
+      "text": "Ihre eigene KI betreiben. Siebtens:"
+    },
+    {
+      "start": 368.378,
+      "duration": 4.038,
+      "text": "llama.cpp. Was, wenn Sie ein KI-Modell"
+    },
+    {
+      "start": 370.64,
+      "duration": 3.738,
+      "text": "auf Ihrer eigenen Maschine ausführen"
+    },
+    {
+      "start": 372.416,
+      "duration": 4.823,
+      "text": "möchten, ohne API-Key, ohne Rechnung und"
+    },
+    {
+      "start": 374.378,
+      "duration": 5.031,
+      "text": "ohne Internet? Dafür gibt es llama.cpp."
+    },
+    {
+      "start": 377.239,
+      "duration": 4.503,
+      "text": "Es ist in C ++ geschrieben, unglaublich"
+    },
+    {
+      "start": 379.409,
+      "duration": 4.212,
+      "text": "effizient und läuft überraschend gut auf"
+    },
+    {
+      "start": 381.742,
+      "duration": 3.547,
+      "text": "normaler Hardware. Sie brauchen keine"
+    },
+    {
+      "start": 383.621,
+      "duration": 3.418,
+      "text": "GPU in der Größe eines Toasters. Es"
+    },
+    {
+      "start": 385.289,
+      "duration": 3.413,
+      "text": "unterstützt quantisierte Modelle, also"
+    },
+    {
+      "start": 387.039,
+      "duration": 3.501,
+      "text": "komprimierte Versionen, die ein wenig"
+    },
+    {
+      "start": 388.702,
+      "duration": 4.009,
+      "text": "Präzision gegen viel Geschwindigkeit und"
+    },
+    {
+      "start": 390.54,
+      "duration": 3.682,
+      "text": "Speicherplatz eintauschen. Sie können es"
+    },
+    {
+      "start": 392.711,
+      "duration": 3.111,
+      "text": "nutzen, um KI komplett offline zu"
+    },
+    {
+      "start": 394.222,
+      "duration": 3.467,
+      "text": "betreiben, etwa im Flugzeug oder in"
+    },
+    {
+      "start": 395.822,
+      "duration": 3.689,
+      "text": "einer Hütte mit schlechtem WLAN, oder um"
+    },
+    {
+      "start": 397.689,
+      "duration": 3.836,
+      "text": "sensible Daten auf Ihrem Gerät zu lassen"
+    },
+    {
+      "start": 399.511,
+      "duration": 4.046,
+      "text": ", statt sie an fremde Server zu senden."
+    },
+    {
+      "start": 401.525,
+      "duration": 4.016,
+      "text": "Es eignet sich auch perfekt für Entwürfe"
+    },
+    {
+      "start": 403.557,
+      "duration": 3.63,
+      "text": ", Zusammenfassungen und Experimente ohne"
+    },
+    {
+      "start": 405.541,
+      "duration": 3.436,
+      "text": "Token-Kosten sowie zum Entwickeln"
+    },
+    {
+      "start": 407.187,
+      "duration": 3.675,
+      "text": "eigener Apps auf Basis eines lokalen"
+    },
+    {
+      "start": 408.977,
+      "duration": 3.836,
+      "text": "Modells. Ein Großteil der lokalen"
+    },
+    {
+      "start": 410.862,
+      "duration": 3.6,
+      "text": "KI-Welt basiert darauf. Es ist also im"
+    },
+    {
+      "start": 412.813,
+      "duration": 3.607,
+      "text": "Grunde der Motor unter der Haube der"
+    },
+    {
+      "start": 414.462,
+      "duration": 3.63,
+      "text": "gesamten Bewegung. Okay, bisher drehte"
+    },
+    {
+      "start": 416.42,
+      "duration": 2.88,
+      "text": "sich alles um das Erstellen und"
+    },
+    {
+      "start": 418.092,
+      "duration": 3.158,
+      "text": "Speichern. Lass uns etwas"
+    },
+    {
+      "start": 419.3,
+      "duration": 4.761,
+      "text": "abenteuerlustiger werden. Achtens: REA,"
+    },
+    {
+      "start": 421.25,
+      "duration": 4.124,
+      "text": "also „Reverse Engineer Anything“. Als es"
+    },
+    {
+      "start": 424.061,
+      "duration": 2.975,
+      "text": "herauskam, hat es das Internet"
+    },
+    {
+      "start": 425.374,
+      "duration": 3.463,
+      "text": "erschüttert. Stell dir vor, du"
+    },
+    {
+      "start": 427.036,
+      "duration": 3.951,
+      "text": "analysierst Red Dead Redemption II und"
+    },
+    {
+      "start": 428.837,
+      "duration": 4.618,
+      "text": "baust Minecraft darauf auf. Es ist ein"
+    },
+    {
+      "start": 430.987,
+      "duration": 4.515,
+      "text": "CLI-und MCP-Server, der KI-Agenten echte"
+    },
+    {
+      "start": 433.455,
+      "duration": 3.853,
+      "text": "Werkzeuge zur Analyse von nativen"
+    },
+    {
+      "start": 435.502,
+      "duration": 4.033,
+      "text": "Binärdateien, Electron-Apps,"
+    },
+    {
+      "start": 437.308,
+      "duration": 4.575,
+      "text": ".NET-Assemblies, Android-Paketen und"
+    },
+    {
+      "start": 439.535,
+      "duration": 3.74,
+      "text": "Firmware bietet, inklusive dynamischem"
+    },
+    {
+      "start": 441.883,
+      "duration": 3.059,
+      "text": "Tracing."
+    },
+    {
+      "start": 443.275,
+      "duration": 3.017,
+      "text": "Einfach ausgedrückt: Dein Agent kann die"
+    },
+    {
+      "start": 444.942,
+      "duration": 2.74,
+      "text": "Box öffnen und herausfinden, wie"
+    },
+    {
+      "start": 446.292,
+      "duration": 3.513,
+      "text": "Software funktioniert, selbst ohne"
+    },
+    {
+      "start": 447.682,
+      "duration": 4.352,
+      "text": "Zugriff auf den Quellcode."
+    },
+    {
+      "start": 449.805,
+      "duration": 3.888,
+      "text": "Es ist nützlich für Sicherheitsforschung"
+    },
+    {
+      "start": 452.034,
+      "duration": 3.732,
+      "text": "an erlaubter Software und um zu"
+    },
+    {
+      "start": 453.693,
+      "duration": 4.449,
+      "text": "verstehen, wie alte Apps funktionieren,"
+    },
+    {
+      "start": 455.766,
+      "duration": 4.384,
+      "text": "wenn die Entwickler längst weg sind. Du"
+    },
+    {
+      "start": 458.142,
+      "duration": 3.777,
+      "text": "kannst es auch nutzen, um zu prüfen, was"
+    },
+    {
+      "start": 460.15,
+      "duration": 3.538,
+      "text": "ein Programm hinter dem freundlichen"
+    },
+    {
+      "start": 461.919,
+      "duration": 3.686,
+      "text": "Icon wirklich tut, oder um mit einem"
+    },
+    {
+      "start": 463.688,
+      "duration": 4.02,
+      "text": "Agenten Reverse Engineering zu lernen."
+    },
+    {
+      "start": 465.605,
+      "duration": 4.261,
+      "text": "Ein offensichtlicher Hinweis: Nutze es"
+    },
+    {
+      "start": 467.708,
+      "duration": 4.056,
+      "text": "nur für Software, die dir gehört oder"
+    },
+    {
+      "start": 469.866,
+      "duration": 3.662,
+      "text": "die du analysieren darfst. Sei dabei"
+    },
+    {
+      "start": 471.764,
+      "duration": 3.259,
+      "text": "nicht seltsam. Alles klar, das war ernst"
+    },
+    {
+      "start": 473.528,
+      "duration": 2.931,
+      "text": ". Zeit, die Stimmung mit der dümmsten"
+    },
+    {
+      "start": 475.023,
+      "duration": 4.131,
+      "text": "guten Idee auf dieser Liste aufzulockern"
+    },
+    {
+      "start": 476.459,
+      "duration": 5.566,
+      "text": ". Neuntens: Caveman. Das fing als Witz"
+    },
+    {
+      "start": 479.154,
+      "duration": 4.792,
+      "text": "an und wurde dann richtig beliebt. Es"
+    },
+    {
+      "start": 482.025,
+      "duration": 3.749,
+      "text": "ist eine Fähigkeit für Claude Code und"
+    },
+    {
+      "start": 483.946,
+      "duration": 3.632,
+      "text": "über 30 andere Agenten, die Antworten"
+    },
+    {
+      "start": 485.774,
+      "duration": 3.637,
+      "text": "kurz und direkt macht. Eine normale"
+    },
+    {
+      "start": 487.578,
+      "duration": 3.46,
+      "text": "Antwort besteht aus drei Absätzen à la „"
+    },
+    {
+      "start": 489.411,
+      "duration": 3.03,
+      "text": "Tolle Frage“. „Lass mich das kurz für"
+    },
+    {
+      "start": 491.038,
+      "duration": 2.803,
+      "text": "dich ansehen“ und dann wird eine Minute"
+    },
+    {
+      "start": 492.441,
+      "duration": 3.426,
+      "text": "lang weitergeplappert. Aber eine"
+    },
+    {
+      "start": 493.841,
+      "duration": 4.253,
+      "text": "Caveman-Antwort ist: „Neues Objekt-Ref"
+    },
+    {
+      "start": 495.867,
+      "duration": 4.117,
+      "text": "pro Render, in useMemo wrappen.“ Es hat"
+    },
+    {
+      "start": 498.094,
+      "duration": 3.933,
+      "text": "die gleiche Bedeutung, ist aber viel"
+    },
+    {
+      "start": 499.984,
+      "duration": 4.135,
+      "text": "simpler, kürzer und verbraucht weniger"
+    },
+    {
+      "start": 502.027,
+      "duration": 3.661,
+      "text": "Output-Token, was super ist. Du kannst"
+    },
+    {
+      "start": 504.119,
+      "duration": 3.097,
+      "text": "es für lange Coding-Sessions nutzen,"
+    },
+    {
+      "start": 505.688,
+      "duration": 2.891,
+      "text": "wenn du keine Textwüsten mehr sehen"
+    },
+    {
+      "start": 507.216,
+      "duration": 3.014,
+      "text": "willst oder schnellere Antworten"
+    },
+    {
+      "start": 508.579,
+      "duration": 3.692,
+      "text": "brauchst, da kürzere Antworten weniger"
+    },
+    {
+      "start": 510.23,
+      "duration": 3.689,
+      "text": "Zeit zur Generierung kosten. Das Repo"
+    },
+    {
+      "start": 512.271,
+      "duration": 3.557,
+      "text": "verspricht eine Reduzierung der"
+    },
+    {
+      "start": 513.919,
+      "duration": 3.868,
+      "text": "Output-Token um etwa 65%und enthält"
+    },
+    {
+      "start": 515.828,
+      "duration": 3.659,
+      "text": "einen Komprimierungsbefehl, der deine"
+    },
+    {
+      "start": 517.787,
+      "duration": 3.539,
+      "text": "Speicherdatei verkleinert und so"
+    },
+    {
+      "start": 519.487,
+      "duration": 3.305,
+      "text": "Token-Kosten pro Session senkt. Du"
+    },
+    {
+      "start": 521.326,
+      "duration": 2.674,
+      "text": "kannst es sogar mit Fähigkeiten wie „"
+    },
+    {
+      "start": 522.792,
+      "duration": 2.235,
+      "text": "Token Save“ kombinieren, einem"
+    },
+    {
+      "start": 524.0,
+      "duration": 2.761,
+      "text": "vorindizierten semantischen"
+    },
+    {
+      "start": 525.027,
+      "duration": 3.607,
+      "text": "Wissensgraphen. Einfach gesagt ist es"
+    },
+    {
+      "start": 526.761,
+      "duration": 3.699,
+      "text": "eine sehr nützliche Fähigkeit, mit der"
+    },
+    {
+      "start": 528.634,
+      "duration": 4.113,
+      "text": "dein KI-Agent Informationen effizienter"
+    },
+    {
+      "start": 530.46,
+      "duration": 4.384,
+      "text": "durchsuchen kann. Überraschenderweise"
+    },
+    {
+      "start": 532.747,
+      "duration": 4.141,
+      "text": "kann das viele Token sparen, denn ob du"
+    },
+    {
+      "start": 534.844,
+      "duration": 3.983,
+      "text": "es merkst oder nicht, deine KI-Agenten"
+    },
+    {
+      "start": 536.888,
+      "duration": 3.392,
+      "text": "durchsuchen und lesen ständig deine"
+    },
+    {
+      "start": 538.827,
+      "duration": 3.161,
+      "text": "Dateien. Token Save leistet"
+    },
+    {
+      "start": 540.28,
+      "duration": 3.577,
+      "text": "hervorragende Arbeit, um diesen Prozess"
+    },
+    {
+      "start": 541.988,
+      "duration": 3.6,
+      "text": "effizienter zu gestalten. Das war Nummer"
+    },
+    {
+      "start": 543.857,
+      "duration": 3.603,
+      "text": "neun, aber die letzte ist der Grund,"
+    },
+    {
+      "start": 545.588,
+      "duration": 4.119,
+      "text": "warum diese Liste niemals wirklich endet"
+    },
+    {
+      "start": 547.46,
+      "duration": 4.145,
+      "text": ". Zehntens: Awesome von Sindresorhus."
+    },
+    {
+      "start": 549.707,
+      "duration": 3.83,
+      "text": "Hier ist der Endgegner. Es ist eine"
+    },
+    {
+      "start": 551.605,
+      "duration": 3.136,
+      "text": "Liste von Listen. Zu jedem Thema, das du"
+    },
+    {
+      "start": 553.537,
+      "duration": 2.56,
+      "text": "dir vorstellen kannst, gibt es eine „"
+    },
+    {
+      "start": 554.741,
+      "duration": 3.236,
+      "text": "Awesome“-Liste. Python, Rust,"
+    },
+    {
+      "start": 556.097,
+      "duration": 3.861,
+      "text": "Spieleentwicklung, Machine Learning,"
+    },
+    {
+      "start": 557.977,
+      "duration": 3.963,
+      "text": "Design, Sicherheit und ein paar Dinge,"
+    },
+    {
+      "start": 559.958,
+      "duration": 3.853,
+      "text": "nach denen niemand gefragt hat, die es"
+    },
+    {
+      "start": 561.94,
+      "duration": 3.495,
+      "text": "aber trotzdem gibt. Dieses Repository"
+    },
+    {
+      "start": 563.811,
+      "duration": 3.542,
+      "text": "verlinkt auf sie alle. Es ist das"
+    },
+    {
+      "start": 565.435,
+      "duration": 3.172,
+      "text": "Eingangstor zum gesamten \"Awesome List\""
+    },
+    {
+      "start": 567.353,
+      "duration": 2.923,
+      "text": "-Universum."
+    },
+    {
+      "start": 568.607,
+      "duration": 2.921,
+      "text": "Wenn du eine neue Sprache oder ein Tool"
+    },
+    {
+      "start": 570.276,
+      "duration": 2.963,
+      "text": "lernst und eine handverlesene"
+    },
+    {
+      "start": 571.528,
+      "duration": 3.422,
+      "text": "Ressourcenliste suchst oder Bibliotheken"
+    },
+    {
+      "start": 573.239,
+      "duration": 3.339,
+      "text": "für ein Projekt brauchst und keine zehn"
+    },
+    {
+      "start": 574.95,
+      "duration": 3.088,
+      "text": "von Robotern geschriebenen SEO-Artikel"
+    },
+    {
+      "start": 576.578,
+      "duration": 3.171,
+      "text": "lesen willst; es ist auch toll, um"
+    },
+    {
+      "start": 578.038,
+      "duration": 3.256,
+      "text": "Themen zu entdecken, von denen du nichts"
+    },
+    {
+      "start": 579.749,
+      "duration": 3.018,
+      "text": "wusstest, und zum Aufschieben–aber"
+    },
+    {
+      "start": 581.294,
+      "duration": 3.03,
+      "text": "produktiv, zwinker."
+    },
+    {
+      "start": 582.767,
+      "duration": 3.337,
+      "text": "Leute, denen das Thema wirklich am"
+    },
+    {
+      "start": 584.324,
+      "duration": 3.538,
+      "text": "Herzen liegt, pflegen diese Listen, und"
+    },
+    {
+      "start": 586.104,
+      "duration": 3.532,
+      "text": "das merkt man. Nur eine Warnung: Du"
+    },
+    {
+      "start": 587.862,
+      "duration": 3.336,
+      "text": "öffnest es für fünf Minuten und kommst"
+    },
+    {
+      "start": 589.636,
+      "duration": 3.317,
+      "text": "zwei Stunden später mit 40 Tabs und"
+    },
+    {
+      "start": 591.198,
+      "duration": 3.572,
+      "text": "einem neuen Hobby zurück. Das ist kein"
+    },
+    {
+      "start": 592.953,
+      "duration": 3.7,
+      "text": "Fehler, das ist das Feature. Also, das"
+    },
+    {
+      "start": 594.77,
+      "duration": 3.536,
+      "text": "ist die Liste. Komprimiere deine Prompts"
+    },
+    {
+      "start": 596.653,
+      "duration": 3.307,
+      "text": ", packe deinen Code, konvertiere deine"
+    },
+    {
+      "start": 598.306,
+      "duration": 3.223,
+      "text": "Dokumente, automatisiere deinen Browser"
+    },
+    {
+      "start": 599.96,
+      "duration": 3.18,
+      "text": ", binde deine Tools ein, hoste deine"
+    },
+    {
+      "start": 601.529,
+      "duration": 3.307,
+      "text": "eigenen Sachen, lass KI lokal laufen,"
+    },
+    {
+      "start": 603.14,
+      "duration": 3.392,
+      "text": "analysiere Dinge verantwortungsbewusst,"
+    },
+    {
+      "start": 604.836,
+      "duration": 3.349,
+      "text": "sprich wie ein Höhlenmensch und tauche"
+    },
+    {
+      "start": 606.532,
+      "duration": 3.176,
+      "text": "dann in den fantastischen Kaninchenbau"
+    },
+    {
+      "start": 608.185,
+      "duration": 2.96,
+      "text": "ab. Das alles ist kostenlos und die"
+    },
+    {
+      "start": 609.708,
+      "duration": 3.097,
+      "text": "Leute, die es erstellt haben, werden"
+    },
+    {
+      "start": 611.145,
+      "duration": 3.141,
+      "text": "meistens in GitHub-Sternen bezahlt. Wenn"
+    },
+    {
+      "start": 612.805,
+      "duration": 2.848,
+      "text": "du also etwas benutzt, gib ihm einen"
+    },
+    {
+      "start": 614.286,
+      "duration": 2.693,
+      "text": "Stern. Es kostet dich nur einen Klick"
+    },
+    {
+      "start": 615.653,
+      "duration": 2.672,
+      "text": "und versüßt dem Maintainer den Tag."
+    },
+    {
+      "start": 616.979,
+      "duration": 2.723,
+      "text": "Jetzt geh los und bau etwas, oder mach"
+    },
+    {
+      "start": 618.325,
+      "duration": 3.298,
+      "text": "zumindest etwas Interessantes kaputt."
+    },
+    {
+      "start": 619.702,
+      "duration": 3.303,
+      "text": "Hier ist Jason. Abonniere für mehr"
+    },
+    {
+      "start": 621.623,
+      "duration": 3.841,
+      "text": "Videos wie dieses. Wir sehen uns im"
+    },
+    {
+      "start": 623.005,
+      "duration": 2.459,
+      "text": "nächsten Video."
+    }
+  ]
+}

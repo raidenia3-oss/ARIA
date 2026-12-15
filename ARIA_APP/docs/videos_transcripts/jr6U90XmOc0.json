@@ -1,0 +1,1579 @@
+{
+  "success": true,
+  "video_id": "jr6U90XmOc0",
+  "language": "es",
+  "auto_generated": true,
+  "segment_count": 314,
+  "segments": [
+    {
+      "start": 0.1,
+      "duration": 2.5,
+      "text": "Seguramente habrás visto millones de"
+    },
+    {
+      "start": 1.1,
+      "duration": 3.3,
+      "text": "oficinas de IA en internet, de todo"
+    },
+    {
+      "start": 2.6,
+      "duration": 3.2,
+      "text": "tipo. Oficinas en 3D, oficinas que"
+    },
+    {
+      "start": 4.4,
+      "duration": 3.1,
+      "text": "parecen de un juego de Pokémon, un"
+    },
+    {
+      "start": 5.8,
+      "duration": 3.2,
+      "text": "Jarvis a los que le puedes hablar. Pero"
+    },
+    {
+      "start": 7.5,
+      "duration": 3.3,
+      "text": "la pregunta de todo esto es, ¿es esto"
+    },
+    {
+      "start": 9.0,
+      "duration": 3.4,
+      "text": "útil realmente en una empresa? Aporta"
+    },
+    {
+      "start": 10.8,
+      "duration": 2.9,
+      "text": "algo de verdad? Aporta algo diferente a"
+    },
+    {
+      "start": 12.4,
+      "duration": 2.2,
+      "text": "lo que ya te hace Claude? Porque en"
+    },
+    {
+      "start": 13.7,
+      "duration": 2.3,
+      "text": "realidad esto es simplemente una"
+    },
+    {
+      "start": 14.6,
+      "duration": 2.7,
+      "text": "interfaz, es decir, una interfaz visual"
+    },
+    {
+      "start": 16.0,
+      "duration": 2.6,
+      "text": "en la que yo puedo verificar que están"
+    },
+    {
+      "start": 17.3,
+      "duration": 3.0,
+      "text": "haciendo mis agentes, en la que yo les"
+    },
+    {
+      "start": 18.6,
+      "duration": 3.0,
+      "text": "puedo mandar las tareas, ver en qué zona"
+    },
+    {
+      "start": 20.3,
+      "duration": 2.5,
+      "text": "están trabajando. Digamos que es la"
+    },
+    {
+      "start": 21.6,
+      "duration": 3.0,
+      "text": "parte bonita, ¿no? Pero claro,"
+    },
+    {
+      "start": 22.8,
+      "duration": 3.4,
+      "text": "necesitamos que por detrás esos agentes"
+    },
+    {
+      "start": 24.6,
+      "duration": 3.0,
+      "text": "estén funcionando correctamente, sepan"
+    },
+    {
+      "start": 26.2,
+      "duration": 2.6,
+      "text": "toda la operatividad de mi empresa, que"
+    },
+    {
+      "start": 27.6,
+      "duration": 2.7,
+      "text": "cada vez que yo los invoque con una"
+    },
+    {
+      "start": 28.8,
+      "duration": 3.2,
+      "text": "tarea sepa que van a hacer esa tarea"
+    },
+    {
+      "start": 30.3,
+      "duration": 3.4,
+      "text": "correctamente, que la información que"
+    },
+    {
+      "start": 32.0,
+      "duration": 3.3,
+      "text": "utilicen y la información que produzcan"
+    },
+    {
+      "start": 33.7,
+      "duration": 3.1,
+      "text": "luego sirva para otros agentes. Y esto"
+    },
+    {
+      "start": 35.3,
+      "duration": 2.8,
+      "text": "solamente lo vamos a lograr con un buen"
+    },
+    {
+      "start": 36.8,
+      "duration": 2.9,
+      "text": "backend y eso lo vamos a hacer con un"
+    },
+    {
+      "start": 38.1,
+      "duration": 3.2,
+      "text": "cerebro agéntico, que es lo que vas a"
+    },
+    {
+      "start": 39.7,
+      "duration": 2.8,
+      "text": "ver en este vídeo. Pero antes de nada"
+    },
+    {
+      "start": 41.3,
+      "duration": 2.4,
+      "text": "voy a poneros un poco en contexto de lo"
+    },
+    {
+      "start": 42.5,
+      "duration": 2.1,
+      "text": "que estoy haciendo. Mi idea es construir"
+    },
+    {
+      "start": 43.7,
+      "duration": 2.5,
+      "text": "un sistema desde el cual yo pueda"
+    },
+    {
+      "start": 44.6,
+      "duration": 3.5,
+      "text": "gestionar toda mi empresa, pueda"
+    },
+    {
+      "start": 46.2,
+      "duration": 3.8,
+      "text": "colaborar con los miembros de mi equipo"
+    },
+    {
+      "start": 48.1,
+      "duration": 4.1,
+      "text": "y podamos trabajar simultáneamente con"
+    },
+    {
+      "start": 50.0,
+      "duration": 3.6,
+      "text": "diferentes agentes de IA. Es decir, yo"
+    },
+    {
+      "start": 52.2,
+      "duration": 3.2,
+      "text": "tengo la capacidad de venirme aquí,"
+    },
+    {
+      "start": 53.6,
+      "duration": 3.0,
+      "text": "crear un agente y crearlo en diferentes"
+    },
+    {
+      "start": 55.4,
+      "duration": 2.8,
+      "text": "proveedores, ¿vale? Puedo poner a"
+    },
+    {
+      "start": 56.6,
+      "duration": 2.8,
+      "text": "Claude, puedo poner a Codex o lo puedo"
+    },
+    {
+      "start": 58.2,
+      "duration": 2.4,
+      "text": "seleccionar desde OpenRouter y poner un"
+    },
+    {
+      "start": 59.4,
+      "duration": 2.6,
+      "text": "modelo como DeepSeek, por ejemplo,"
+    },
+    {
+      "start": 60.6,
+      "duration": 2.8,
+      "text": "¿vale? Esto está muy bien para hacer una"
+    },
+    {
+      "start": 62.0,
+      "duration": 2.9,
+      "text": "especie de routing en el cual las tareas"
+    },
+    {
+      "start": 63.4,
+      "duration": 2.3,
+      "text": "que sean tareas de o tareas donde"
+    },
+    {
+      "start": 64.9,
+      "duration": 2.1,
+      "text": "no haya"
+    },
+    {
+      "start": 65.7,
+      "duration": 2.8,
+      "text": "donde no haga falta un razonamiento muy"
+    },
+    {
+      "start": 67.0,
+      "duration": 3.5,
+      "text": "avanzado, pues pueda poner otros modelos"
+    },
+    {
+      "start": 68.5,
+      "duration": 4.0,
+      "text": "que sean muchísimo más baratos, pero"
+    },
+    {
+      "start": 70.5,
+      "duration": 2.8,
+      "text": "cerca de lo que es la frontera de Opus o"
+    },
+    {
+      "start": 72.5,
+      "duration": 2.1,
+      "text": "de Sonnet, ¿vale? Cuando hablo de"
+    },
+    {
+      "start": 73.3,
+      "duration": 3.1,
+      "text": "frontera me refiero a la calidad."
+    },
+    {
+      "start": 74.6,
+      "duration": 3.1,
+      "text": "Entonces, por ejemplo, desde aquí, si yo"
+    },
+    {
+      "start": 76.4,
+      "duration": 2.9,
+      "text": "me vengo, yo le he pedido aquí una"
+    },
+    {
+      "start": 77.7,
+      "duration": 3.0,
+      "text": "imagen, ¿vale? Dibujé una imagen de tres"
+    },
+    {
+      "start": 79.3,
+      "duration": 3.2,
+      "text": "ratones peleándose por una fortuna."
+    },
+    {
+      "start": 80.7,
+      "duration": 3.3,
+      "text": "Claude, ¿vale? Que sería el agente de"
+    },
+    {
+      "start": 82.5,
+      "duration": 2.8,
+      "text": "esta sesión, pues dice, vale, ahora se"
+    },
+    {
+      "start": 84.0,
+      "duration": 2.2,
+      "text": "lo paso a Codex, tal tal y cual."
+    },
+    {
+      "start": 85.3,
+      "duration": 2.4,
+      "text": "Entonces me dice que ya lo ha hecho"
+    },
+    {
+      "start": 86.2,
+      "duration": 2.9,
+      "text": "directamente, ¿vale? Le digo, por favor,"
+    },
+    {
+      "start": 87.7,
+      "duration": 2.6,
+      "text": "que lo muestre aquí, tal tal tal y cual."
+    },
+    {
+      "start": 89.1,
+      "duration": 2.6,
+      "text": "Aquí se había equivocado, no me la había"
+    },
+    {
+      "start": 90.3,
+      "duration": 2.7,
+      "text": "hecho. De hecho este sistema está en la"
+    },
+    {
+      "start": 91.7,
+      "duration": 3.3,
+      "text": "versión 1, todavía no es completamente"
+    },
+    {
+      "start": 93.0,
+      "duration": 3.8,
+      "text": "funcional, pero la idea es que cuando tú"
+    },
+    {
+      "start": 95.0,
+      "duration": 3.0,
+      "text": "menciones a Claude directamente o tú le"
+    },
+    {
+      "start": 96.8,
+      "duration": 2.6,
+      "text": "pidas una tarea en la que Codex tiene"
+    },
+    {
+      "start": 98.0,
+      "duration": 2.8,
+      "text": "que intervenir, directamente él sea"
+    },
+    {
+      "start": 99.4,
+      "duration": 2.7,
+      "text": "capaz de invocar a Codex, que es lo que"
+    },
+    {
+      "start": 100.8,
+      "duration": 2.6,
+      "text": "sucede aquí abajo. Y entonces ya luego"
+    },
+    {
+      "start": 102.1,
+      "duration": 2.4,
+      "text": "Codex me envía la imagen y aquí bueno,"
+    },
+    {
+      "start": 103.4,
+      "duration": 2.4,
+      "text": "Claude pues me la ha vuelto a enviar,"
+    },
+    {
+      "start": 104.5,
+      "duration": 2.5,
+      "text": "¿vale? O sea, siempre hay Estoy en ese"
+    },
+    {
+      "start": 105.8,
+      "duration": 2.7,
+      "text": "proceso en el que estamos terminando de"
+    },
+    {
+      "start": 107.0,
+      "duration": 4.2,
+      "text": "mejorar todo el sistema. Pero la idea es"
+    },
+    {
+      "start": 108.5,
+      "duration": 3.9,
+      "text": "esa, tener un espacio donde yo pueda"
+    },
+    {
+      "start": 111.2,
+      "duration": 3.0,
+      "text": "poner a varios agentes de inteligencia"
+    },
+    {
+      "start": 112.4,
+      "duration": 3.5,
+      "text": "artificial, a colaborar entre ellos y a"
+    },
+    {
+      "start": 114.2,
+      "duration": 3.8,
+      "text": "desarrollar ciertas tareas. Esto lo"
+    },
+    {
+      "start": 115.9,
+      "duration": 3.4,
+      "text": "estoy basando en Header, una herramienta"
+    },
+    {
+      "start": 118.0,
+      "duration": 2.692,
+      "text": "que invoca terminales desde las cuales"
+    },
+    {
+      "start": 119.3,
+      "duration": 3.392,
+      "text": "puedes a diferentes agentes de"
+    },
+    {
+      "start": 120.692,
+      "duration": 3.4,
+      "text": "inteligencia artificial. Es cierto que"
+    },
+    {
+      "start": 122.692,
+      "duration": 2.8,
+      "text": "es un poquito más feo, ¿vale? Está"
+    },
+    {
+      "start": 124.092,
+      "duration": 3.2,
+      "text": "enfocado en desarrolladores, pero"
+    },
+    {
+      "start": 125.492,
+      "duration": 3.7,
+      "text": "realmente es la mejor forma porque así"
+    },
+    {
+      "start": 127.292,
+      "duration": 4.0,
+      "text": "abrir agentes de todo tipo, Claude,"
+    },
+    {
+      "start": 129.192,
+      "duration": 3.1,
+      "text": "Codex, DeepSeek y los puedes enlazar"
+    },
+    {
+      "start": 131.292,
+      "duration": 2.1,
+      "text": "para que las tareas de pues te"
+    },
+    {
+      "start": 132.292,
+      "duration": 2.5,
+      "text": "las haga DeepSeek y Claude no te esté"
+    },
+    {
+      "start": 133.392,
+      "duration": 2.8,
+      "text": "cobrando, ¿vale? Y lo mejor que tiene"
+    },
+    {
+      "start": 134.792,
+      "duration": 3.1,
+      "text": "todo esto es que lo puedes utilizar a"
+    },
+    {
+      "start": 136.192,
+      "duration": 3.3,
+      "text": "través de tus suscripciones, es decir,"
+    },
+    {
+      "start": 137.892,
+      "duration": 4.1,
+      "text": "no tienes que estar pagando tokens por"
+    },
+    {
+      "start": 139.492,
+      "duration": 3.7,
+      "text": "API, ¿vale? Que es la forma más cara. Y"
+    },
+    {
+      "start": 141.992,
+      "duration": 2.7,
+      "text": "eso sí suele pasar con otros programas"
+    },
+    {
+      "start": 143.192,
+      "duration": 2.9,
+      "text": "de este tipo, ¿vale? Lo único con lo que"
+    },
+    {
+      "start": 144.692,
+      "duration": 2.4,
+      "text": "sí pago tokens es a través de"
+    },
+    {
+      "start": 146.092,
+      "duration": 2.5,
+      "text": "OpenRouter, ¿vale? Porque ahí sí que no"
+    },
+    {
+      "start": 147.092,
+      "duration": 2.9,
+      "text": "hay tu tía, ¿vale? Pero directamente si"
+    },
+    {
+      "start": 148.592,
+      "duration": 2.9,
+      "text": "tú tienes una suscripción de 100 pagos"
+    },
+    {
+      "start": 149.992,
+      "duration": 3.0,
+      "text": "de Claude y tienes una de Codex de 20"
+    },
+    {
+      "start": 151.492,
+      "duration": 3.3,
+      "text": "euros al mes, tienes muchísimos más"
+    },
+    {
+      "start": 152.992,
+      "duration": 3.5,
+      "text": "tokens de lo que tú podrías sacar"
+    },
+    {
+      "start": 154.792,
+      "duration": 3.1,
+      "text": "pagándolos por API. Entonces el hecho de"
+    },
+    {
+      "start": 156.492,
+      "duration": 2.6,
+      "text": "que te permite utilizarlo directamente"
+    },
+    {
+      "start": 157.892,
+      "duration": 3.0,
+      "text": "con las suscripciones hace que sea"
+    },
+    {
+      "start": 159.092,
+      "duration": 3.2,
+      "text": "muchísimo más barato. Entonces lo que"
+    },
+    {
+      "start": 160.892,
+      "duration": 2.8,
+      "text": "estoy haciendo ahora es transicionar de"
+    },
+    {
+      "start": 162.292,
+      "duration": 3.2,
+      "text": "Herder a esta interfaz donde es"
+    },
+    {
+      "start": 163.692,
+      "duration": 3.4,
+      "text": "muchísimo más fácil visualizar qué cosas"
+    },
+    {
+      "start": 165.492,
+      "duration": 2.9,
+      "text": "están haciendo mis agentes de IA. Si yo"
+    },
+    {
+      "start": 167.092,
+      "duration": 3.0,
+      "text": "por ejemplo pincho en este agente de"
+    },
+    {
+      "start": 168.392,
+      "duration": 2.8,
+      "text": "aquí, automáticamente se me despliega el"
+    },
+    {
+      "start": 170.092,
+      "duration": 2.8,
+      "text": "chat y yo desde aquí pues puedo"
+    },
+    {
+      "start": 171.192,
+      "duration": 2.8,
+      "text": "escribirle directamente, le puedo enviar"
+    },
+    {
+      "start": 172.892,
+      "duration": 3.2,
+      "text": "un audio con la tarea que yo quiero que"
+    },
+    {
+      "start": 173.992,
+      "duration": 3.8,
+      "text": "realice y que sea muchísimo más fácil"
+    },
+    {
+      "start": 176.092,
+      "duration": 3.1,
+      "text": "visualizarlo todo, ¿vale? Que sea como"
+    },
+    {
+      "start": 177.792,
+      "duration": 2.5,
+      "text": "realmente tener tu equipo de agente y"
+    },
+    {
+      "start": 179.192,
+      "duration": 2.2,
+      "text": "esto lo puedes tener como en diferentes"
+    },
+    {
+      "start": 180.292,
+      "duration": 2.8,
+      "text": "áreas, ¿vale? Yo por ejemplo me tengo"
+    },
+    {
+      "start": 181.392,
+      "duration": 3.3,
+      "text": "ahí, puedo tener una área de operativa,"
+    },
+    {
+      "start": 183.092,
+      "duration": 4.6,
+      "text": "un área de finanzas, un área de lo que"
+    },
+    {
+      "start": 184.692,
+      "duration": 4.0,
+      "text": "vale. La cuestión es que esto es ehm"
+    },
+    {
+      "start": 187.692,
+      "duration": 2.4,
+      "text": "requiere de mucho tiempo y yo"
+    },
+    {
+      "start": 188.692,
+      "duration": 2.5,
+      "text": "actualmente pues estoy un poquito más"
+    },
+    {
+      "start": 190.092,
+      "duration": 2.6,
+      "text": "pillado. Entre el trabajo con los"
+    },
+    {
+      "start": 191.192,
+      "duration": 3.1,
+      "text": "clientes, crear contenido, llamadas de"
+    },
+    {
+      "start": 192.692,
+      "duration": 2.7,
+      "text": "venta, pues no tengo todo el tiempo que"
+    },
+    {
+      "start": 194.292,
+      "duration": 2.4,
+      "text": "me gustaría dedicarle y esto empezó"
+    },
+    {
+      "start": 195.392,
+      "duration": 2.5,
+      "text": "simplemente como un proyecto que empecé"
+    },
+    {
+      "start": 196.692,
+      "duration": 2.3,
+      "text": "a hacer por las noches, ¿vale? Por puro"
+    },
+    {
+      "start": 197.892,
+      "duration": 2.7,
+      "text": "hobby. Entonces lo que he hecho ha sido"
+    },
+    {
+      "start": 198.992,
+      "duration": 3.3,
+      "text": "poner a dos miembros de mi equipo a"
+    },
+    {
+      "start": 200.592,
+      "duration": 3.1,
+      "text": "desarrollarlo más en profundidad. De"
+    },
+    {
+      "start": 202.292,
+      "duration": 3.4,
+      "text": "hecho ellos ya están transicionando a la"
+    },
+    {
+      "start": 203.692,
+      "duration": 3.1,
+      "text": "V2 y ya tienen ciertas cosas que todavía"
+    },
+    {
+      "start": 205.692,
+      "duration": 2.7,
+      "text": "este software que yo te estoy enseñando"
+    },
+    {
+      "start": 206.792,
+      "duration": 2.6,
+      "text": "aquí no las tiene. Por eso mismo he"
+    },
+    {
+      "start": 208.392,
+      "duration": 3.0,
+      "text": "creado una serie en la que te voy a"
+    },
+    {
+      "start": 209.392,
+      "duration": 3.4,
+      "text": "enseñar cómo creamos todo este software"
+    },
+    {
+      "start": 211.392,
+      "duration": 2.7,
+      "text": "por completo. No te voy a enseñar"
+    },
+    {
+      "start": 212.792,
+      "duration": 2.4,
+      "text": "solamente la parte de frontend, que es"
+    },
+    {
+      "start": 214.092,
+      "duration": 3.3,
+      "text": "la parte bonita, sino te voy a enseñar"
+    },
+    {
+      "start": 215.192,
+      "duration": 3.8,
+      "text": "cómo realmente funciona por detrás, cómo"
+    },
+    {
+      "start": 217.392,
+      "duration": 3.0,
+      "text": "se instala tu propio cerebro agéntico,"
+    },
+    {
+      "start": 218.992,
+      "duration": 2.6,
+      "text": "cómo podemos cambiar las secciones para"
+    },
+    {
+      "start": 220.392,
+      "duration": 2.3,
+      "text": "que esté totalmente personalizado a"
+    },
+    {
+      "start": 221.592,
+      "duration": 2.9,
+      "text": "nuestro gusto y cómo hacemos para que"
+    },
+    {
+      "start": 222.692,
+      "duration": 3.2,
+      "text": "realmente sea funcional. Y de hecho"
+    },
+    {
+      "start": 224.492,
+      "duration": 3.1,
+      "text": "cuando acabe esto te voy a regalar el"
+    },
+    {
+      "start": 225.892,
+      "duration": 2.7,
+      "text": "repositorio de GitHub con la última"
+    },
+    {
+      "start": 227.592,
+      "duration": 2.5,
+      "text": "versión para que tú también puedas"
+    },
+    {
+      "start": 228.592,
+      "duration": 2.7,
+      "text": "utilizar. Entonces cada semana pues te"
+    },
+    {
+      "start": 230.092,
+      "duration": 2.3,
+      "text": "voy a traer una actualización de los"
+    },
+    {
+      "start": 231.292,
+      "duration": 2.8,
+      "text": "nuevos módulos que vamos a ir añadiendo."
+    },
+    {
+      "start": 232.392,
+      "duration": 3.2,
+      "text": "Entonces vamos al lío. Pues bueno, lo"
+    },
+    {
+      "start": 234.092,
+      "duration": 3.6,
+      "text": "que tenemos actualmente en esta primera"
+    },
+    {
+      "start": 235.592,
+      "duration": 3.4,
+      "text": "versión es una sección de chat, una"
+    },
+    {
+      "start": 237.692,
+      "duration": 2.5,
+      "text": "sección desde la cual tú puedes invocar"
+    },
+    {
+      "start": 238.992,
+      "duration": 3.1,
+      "text": "a los diferentes agentes y esto va a"
+    },
+    {
+      "start": 240.192,
+      "duration": 2.802,
+      "text": "quedarse ehm como un poco una memoria,"
+    },
+    {
+      "start": 242.092,
+      "duration": 1.702,
+      "text": "¿no? Y que tú puedas tener como tus"
+    },
+    {
+      "start": 242.994,
+      "duration": 2.5,
+      "text": "diferentes chats con [música] tus"
+    },
+    {
+      "start": 243.794,
+      "duration": 3.1,
+      "text": "diferentes sesiones, que tengas aquí un"
+    },
+    {
+      "start": 245.494,
+      "duration": 2.9,
+      "text": "control de logs, vale, con todo lo que"
+    },
+    {
+      "start": 246.894,
+      "duration": 3.2,
+      "text": "está sucediendo, que tengas la memoria"
+    },
+    {
+      "start": 248.394,
+      "duration": 2.7,
+      "text": "con toda la información que tratando,"
+    },
+    {
+      "start": 250.094,
+      "duration": 3.0,
+      "text": "que puedas incluso tener aquí una"
+    },
+    {
+      "start": 251.094,
+      "duration": 3.4,
+      "text": "sección de navegador, vale, al igual que"
+    },
+    {
+      "start": 253.094,
+      "duration": 2.8,
+      "text": "pasa en Claude. Y luego aquí en esta"
+    },
+    {
+      "start": 254.494,
+      "duration": 3.6,
+      "text": "parte de aquí pues tú tienes toda la"
+    },
+    {
+      "start": 255.894,
+      "duration": 3.6,
+      "text": "parte de tus agentes y tú eh puedes ir"
+    },
+    {
+      "start": 258.094,
+      "duration": 2.5,
+      "text": "invocando diferentes agentes"
+    },
+    {
+      "start": 259.494,
+      "duration": 2.6,
+      "text": "directamente como hemos visto"
+    },
+    {
+      "start": 260.594,
+      "duration": 2.5,
+      "text": "anteriormente, ¿vale? Otra de las cosas"
+    },
+    {
+      "start": 262.094,
+      "duration": 2.5,
+      "text": "que tengo, que ahora te la explicaré un"
+    },
+    {
+      "start": 263.094,
+      "duration": 3.6,
+      "text": "poco más a fondo, es la parte de tener"
+    },
+    {
+      "start": 264.594,
+      "duration": 3.6,
+      "text": "un chat sobre la que trabajar con los"
+    },
+    {
+      "start": 266.694,
+      "duration": 2.7,
+      "text": "diferentes Esto a nivel de responsive"
+    },
+    {
+      "start": 268.194,
+      "duration": 2.9,
+      "text": "tampoco está muy currado, lo voy a poner"
+    },
+    {
+      "start": 269.394,
+      "duration": 2.9,
+      "text": "en grande. La idea es que desde aquí tú"
+    },
+    {
+      "start": 271.094,
+      "duration": 3.0,
+      "text": "puedas trabajar con los diferentes"
+    },
+    {
+      "start": 272.294,
+      "duration": 3.3,
+      "text": "sistemas que tú tengas puesto en dentro"
+    },
+    {
+      "start": 274.094,
+      "duration": 2.7,
+      "text": "de tu empresa, ¿vale? Al final pues te"
+    },
+    {
+      "start": 275.594,
+      "duration": 2.3,
+      "text": "puedes construir tu propio CRM, te"
+    },
+    {
+      "start": 276.794,
+      "duration": 2.4,
+      "text": "puedes construir tu propio ERP, te"
+    },
+    {
+      "start": 277.894,
+      "duration": 2.8,
+      "text": "puedes construir tu propio dashboard de"
+    },
+    {
+      "start": 279.194,
+      "duration": 2.8,
+      "text": "lo que tú quieras. Entonces mi idea es"
+    },
+    {
+      "start": 280.694,
+      "duration": 3.6,
+      "text": "que desde aquí pues tú puedas visualizar"
+    },
+    {
+      "start": 281.994,
+      "duration": 4.2,
+      "text": "esa información y puedas escribirle"
+    },
+    {
+      "start": 284.294,
+      "duration": 3.3,
+      "text": "directamente aquí para pues yo qué sé,"
+    },
+    {
+      "start": 286.194,
+      "duration": 2.7,
+      "text": "consultar algún dato en específico,"
+    },
+    {
+      "start": 287.594,
+      "duration": 3.0,
+      "text": "verificar alguna métrica o lo que sea"
+    },
+    {
+      "start": 288.894,
+      "duration": 3.2,
+      "text": "que necesites, ¿vale? Más allá de esto,"
+    },
+    {
+      "start": 290.594,
+      "duration": 3.0,
+      "text": "aquí también tenemos otra cosa, ¿vale?"
+    },
+    {
+      "start": 292.094,
+      "duration": 2.7,
+      "text": "Que es este apartado de ahí. Desde ahí"
+    },
+    {
+      "start": 293.594,
+      "duration": 3.1,
+      "text": "tú puedes verificar diferentes cosas,"
+    },
+    {
+      "start": 294.794,
+      "duration": 3.5,
+      "text": "como por ejemplo las conexiones, ¿vale?"
+    },
+    {
+      "start": 296.694,
+      "duration": 3.3,
+      "text": "Tu cerebro agéntico tiene que conectarse"
+    },
+    {
+      "start": 298.294,
+      "duration": 2.9,
+      "text": "a diferentes eh herramientas que tú"
+    },
+    {
+      "start": 299.994,
+      "duration": 2.7,
+      "text": "utilices en tu día a día para que"
+    },
+    {
+      "start": 301.194,
+      "duration": 2.9,
+      "text": "realmente conozcas toda la operativa de"
+    },
+    {
+      "start": 302.694,
+      "duration": 3.1,
+      "text": "tu empresa. ¿De qué te sirve tener una"
+    },
+    {
+      "start": 304.094,
+      "duration": 3.1,
+      "text": "IA si tú no la puedes conectar a tu ERP"
+    },
+    {
+      "start": 305.794,
+      "duration": 2.7,
+      "text": "donde tienes toda la información de tu"
+    },
+    {
+      "start": 307.194,
+      "duration": 2.9,
+      "text": "tienda online? Vale, o sea, eso es"
+    },
+    {
+      "start": 308.494,
+      "duration": 2.7,
+      "text": "superimportante. Entonces desde aquí"
+    },
+    {
+      "start": 310.094,
+      "duration": 3.2,
+      "text": "pues tú puedes ver las diferentes"
+    },
+    {
+      "start": 311.194,
+      "duration": 3.4,
+      "text": "conexiones, vale, yo tengo aquí unas 42"
+    },
+    {
+      "start": 313.294,
+      "duration": 2.3,
+      "text": "que yo tengo hechas con las diferentes"
+    },
+    {
+      "start": 314.594,
+      "duration": 3.4,
+      "text": "herramientas que yo utilizo. Puedo"
+    },
+    {
+      "start": 315.594,
+      "duration": 3.4,
+      "text": "verlas por MCPs, por CLIs o por API,"
+    },
+    {
+      "start": 317.994,
+      "duration": 2.1,
+      "text": "vale, y esto depende del protocolo de"
+    },
+    {
+      "start": 318.994,
+      "duration": 2.7,
+      "text": "comunicación que tú quieras utilizar."
+    },
+    {
+      "start": 320.094,
+      "duration": 3.2,
+      "text": "Aquí tengo la parte de la información en"
+    },
+    {
+      "start": 321.694,
+      "duration": 3.0,
+      "text": "la cual puedo gestionar la calidad de mi"
+    },
+    {
+      "start": 323.294,
+      "duration": 2.9,
+      "text": "cerebro, ¿vale? Si no sabes cómo es un"
+    },
+    {
+      "start": 324.694,
+      "duration": 2.7,
+      "text": "cerebro te voy a dejar un link aquí"
+    },
+    {
+      "start": 326.194,
+      "duration": 2.3,
+      "text": "abajo para que puedas ver un vídeo en el"
+    },
+    {
+      "start": 327.394,
+      "duration": 2.3,
+      "text": "que explico más a detalle en qué"
+    },
+    {
+      "start": 328.494,
+      "duration": 2.2,
+      "text": "consiste un cerebro agéntico, ¿vale?"
+    },
+    {
+      "start": 329.694,
+      "duration": 2.5,
+      "text": "Pero desde aquí yo tengo todas las"
+    },
+    {
+      "start": 330.694,
+      "duration": 3.4,
+      "text": "carpetas de mi cerebro, todos los"
+    },
+    {
+      "start": 332.194,
+      "duration": 3.1,
+      "text": "diferentes documentos que componen mi"
+    },
+    {
+      "start": 334.094,
+      "duration": 2.8,
+      "text": "cerebro y aquí me salen un poco los"
+    },
+    {
+      "start": 335.294,
+      "duration": 3.1,
+      "text": "principales, ¿no? Es de los cuales pues"
+    },
+    {
+      "start": 336.894,
+      "duration": 2.6,
+      "text": "se definen la lógica de actuación del"
+    },
+    {
+      "start": 338.394,
+      "duration": 2.6,
+      "text": "cerebro. Entonces si yo por ejemplo me"
+    },
+    {
+      "start": 339.494,
+      "duration": 3.3,
+      "text": "vengo aquí a reglas del cerebro se me"
+    },
+    {
+      "start": 340.994,
+      "duration": 3.3,
+      "text": "despliega este archivo .md para"
+    },
+    {
+      "start": 342.794,
+      "duration": 3.3,
+      "text": "verificar todas las reglas que yo tengo"
+    },
+    {
+      "start": 344.294,
+      "duration": 3.4,
+      "text": "definidas en mi cerebro, ¿vale? Si yo"
+    },
+    {
+      "start": 346.094,
+      "duration": 2.9,
+      "text": "por ejemplo me quiero venir a las"
+    },
+    {
+      "start": 347.694,
+      "duration": 2.7,
+      "text": "conexiones existentes pues lo puedo ver,"
+    },
+    {
+      "start": 348.994,
+      "duration": 2.6,
+      "text": "los registros de proyectos, o sea, aquí"
+    },
+    {
+      "start": 350.394,
+      "duration": 2.7,
+      "text": "tengo todo, ¿vale? Incluso los"
+    },
+    {
+      "start": 351.594,
+      "duration": 3.2,
+      "text": "inventarios de habilidades para ver las"
+    },
+    {
+      "start": 353.094,
+      "duration": 3.0,
+      "text": "diferentes skills que yo tengo. Otra de"
+    },
+    {
+      "start": 354.794,
+      "duration": 3.2,
+      "text": "las secciones del menú que tengo aquí en"
+    },
+    {
+      "start": 356.094,
+      "duration": 3.7,
+      "text": "la izquierda es el apartado de apps y"
+    },
+    {
+      "start": 357.994,
+      "duration": 2.8,
+      "text": "paneles, es decir, un poco los sistemas"
+    },
+    {
+      "start": 359.794,
+      "duration": 2.4,
+      "text": "que yo utilizo en mi empresa, ¿no? Por"
+    },
+    {
+      "start": 360.794,
+      "duration": 3.0,
+      "text": "ejemplo tengo este, la oficina núcleo"
+    },
+    {
+      "start": 362.194,
+      "duration": 2.801,
+      "text": "que sería todo esto. Tengo un aviso del"
+    },
+    {
+      "start": 363.794,
+      "duration": 3.101,
+      "text": "disco del UPS cuando se me llena el"
+    },
+    {
+      "start": 364.995,
+      "duration": 3.9,
+      "text": "servidor, tengo un plan de contenido,"
+    },
+    {
+      "start": 366.895,
+      "duration": 3.8,
+      "text": "tengo una especie de automatización para"
+    },
+    {
+      "start": 368.895,
+      "duration": 3.2,
+      "text": "construir reels desde un VPS, es decir,"
+    },
+    {
+      "start": 370.695,
+      "duration": 3.1,
+      "text": "desde un servidor, hay una serie de"
+    },
+    {
+      "start": 372.095,
+      "duration": 3.1,
+      "text": "sistemas que tengo aquí. Vale, pues todo"
+    },
+    {
+      "start": 373.795,
+      "duration": 2.7,
+      "text": "desde aquí lo puedo invocar, los puedo"
+    },
+    {
+      "start": 375.195,
+      "duration": 2.3,
+      "text": "ver y puedo hacer lo que quiera con él,"
+    },
+    {
+      "start": 376.495,
+      "duration": 2.2,
+      "text": "¿vale? Igual que también tengo aquí la"
+    },
+    {
+      "start": 377.495,
+      "duration": 3.0,
+      "text": "parte de operativa de las diferentes"
+    },
+    {
+      "start": 378.695,
+      "duration": 3.3,
+      "text": "cosas que tengo que ir haciendo. Y luego"
+    },
+    {
+      "start": 380.495,
+      "duration": 3.5,
+      "text": "tengo dos secciones más que son estas de"
+    },
+    {
+      "start": 381.995,
+      "duration": 3.2,
+      "text": "aquí de marketing y de finanzas, ¿vale?"
+    },
+    {
+      "start": 383.995,
+      "duration": 3.0,
+      "text": "Lo que pasa que no están todavía muy"
+    },
+    {
+      "start": 385.195,
+      "duration": 2.8,
+      "text": "trabajadas Y tengo una por aquí que es"
+    },
+    {
+      "start": 386.995,
+      "duration": 2.1,
+      "text": "muy curiosa que todavía no te la quiero"
+    },
+    {
+      "start": 387.995,
+      "duration": 2.6,
+      "text": "enseñar, te la quiero dejar para el"
+    },
+    {
+      "start": 389.095,
+      "duration": 3.6,
+      "text": "próximo vídeo, que es una sección de"
+    },
+    {
+      "start": 390.595,
+      "duration": 3.4,
+      "text": "gasto del cerebro, es decir, cuántos"
+    },
+    {
+      "start": 392.695,
+      "duration": 2.3,
+      "text": "tokens estás gastando en cada una de las"
+    },
+    {
+      "start": 393.995,
+      "duration": 2.9,
+      "text": "tareas que tú llevas a cabo. Por"
+    },
+    {
+      "start": 394.995,
+      "duration": 3.3,
+      "text": "ejemplo, si tú tienes skills específicas"
+    },
+    {
+      "start": 396.895,
+      "duration": 3.3,
+      "text": "en las que trabajas SEO, pues"
+    },
+    {
+      "start": 398.295,
+      "duration": 3.8,
+      "text": "directamente que esas skills, ¿no? O"
+    },
+    {
+      "start": 400.195,
+      "duration": 3.7,
+      "text": "sea, eso ese esa automatización que tú"
+    },
+    {
+      "start": 402.095,
+      "duration": 3.2,
+      "text": "tienes puesta tú puedas trackear cuánto"
+    },
+    {
+      "start": 403.895,
+      "duration": 3.0,
+      "text": "se está gastando ahí. O, por ejemplo,"
+    },
+    {
+      "start": 405.295,
+      "duration": 2.8,
+      "text": "estás haciendo una skill eh bueno, una"
+    },
+    {
+      "start": 406.895,
+      "duration": 2.0,
+      "text": "skill no, sino que tú tienes un proceso"
+    },
+    {
+      "start": 408.095,
+      "duration": 2.2,
+      "text": "en el cual creas contenido en"
+    },
+    {
+      "start": 408.895,
+      "duration": 3.3,
+      "text": "automático, pues que tú tengas la"
+    },
+    {
+      "start": 410.295,
+      "duration": 3.6,
+      "text": "capacidad de ver directamente eh cuánto"
+    },
+    {
+      "start": 412.195,
+      "duration": 3.2,
+      "text": "se está gastando en crecer tu cuenta"
+    },
+    {
+      "start": 413.895,
+      "duration": 2.6,
+      "text": "orgánica o cuánto se está gastando en"
+    },
+    {
+      "start": 415.395,
+      "duration": 2.5,
+      "text": "crecer tu SEO [música]"
+    },
+    {
+      "start": 416.495,
+      "duration": 2.9,
+      "text": "o cuánto se está gastando a nivel de qué"
+    },
+    {
+      "start": 417.895,
+      "duration": 3.1,
+      "text": "coste tienen tus clientes. O sea, creo"
+    },
+    {
+      "start": 419.395,
+      "duration": 2.6,
+      "text": "que esto al final es fundamental para la"
+    },
+    {
+      "start": 420.995,
+      "duration": 2.3,
+      "text": "economía que se viene en el futuro,"
+    },
+    {
+      "start": 421.995,
+      "duration": 2.5,
+      "text": "cuando todas las empresas empiecen a"
+    },
+    {
+      "start": 423.295,
+      "duration": 2.7,
+      "text": "utilizar inteligencia artificial van a"
+    },
+    {
+      "start": 424.495,
+      "duration": 2.8,
+      "text": "tener que determinar hacia dónde va a ir"
+    },
+    {
+      "start": 425.995,
+      "duration": 3.6,
+      "text": "el gasto de los tokens. Entonces, tener"
+    },
+    {
+      "start": 427.295,
+      "duration": 4.1,
+      "text": "todo muy controlado, ¿vale? Eh te va a"
+    },
+    {
+      "start": 429.595,
+      "duration": 3.2,
+      "text": "permitir saber exactamente eh dónde"
+    },
+    {
+      "start": 431.395,
+      "duration": 2.8,
+      "text": "estás invirtiendo. Entonces, mi objetivo"
+    },
+    {
+      "start": 432.795,
+      "duration": 3.5,
+      "text": "con todo esto es, una vez que ya lo"
+    },
+    {
+      "start": 434.195,
+      "duration": 3.4,
+      "text": "tenga bien productizado y ya bien hecho,"
+    },
+    {
+      "start": 436.295,
+      "duration": 2.9,
+      "text": "es regalarlo por completo, ¿vale?"
+    },
+    {
+      "start": 437.595,
+      "duration": 3.2,
+      "text": "Entonces, voy a ir documentando cómo es"
+    },
+    {
+      "start": 439.195,
+      "duration": 3.1,
+      "text": "todo ese proceso desde que yo construí"
+    },
+    {
+      "start": 440.795,
+      "duration": 2.9,
+      "text": "este primer MVP que tú estás viendo aquí"
+    },
+    {
+      "start": 442.295,
+      "duration": 3.3,
+      "text": "en pantalla, ¿vale? Que no es del todo"
+    },
+    {
+      "start": 443.695,
+      "duration": 3.7,
+      "text": "funcional, tiene muchos fallos, a cómo"
+    },
+    {
+      "start": 445.595,
+      "duration": 3.9,
+      "text": "se lleva hacia un software agéntico que"
+    },
+    {
+      "start": 447.395,
+      "duration": 3.6,
+      "text": "de verdad pueda suplantar un claude o un"
+    },
+    {
+      "start": 449.495,
+      "duration": 3.0,
+      "text": "code, ¿vale? No"
+    },
+    {
+      "start": 450.995,
+      "duration": 3.1,
+      "text": "ni de lejos competir con ellos, pero sí"
+    },
+    {
+      "start": 452.495,
+      "duration": 3.5,
+      "text": "que me gustaría hacer un poco mi propia"
+    },
+    {
+      "start": 454.095,
+      "duration": 3.0,
+      "text": "versión 100% adaptada a mí y que"
+    },
+    {
+      "start": 455.995,
+      "duration": 2.8,
+      "text": "replique un poco el sistema que tiene"
+    },
+    {
+      "start": 457.095,
+      "duration": 2.9,
+      "text": "Herder, ¿vale? Entonces, eh cada semana"
+    },
+    {
+      "start": 458.795,
+      "duration": 2.6,
+      "text": "voy a traer un videito y te voy a ir"
+    },
+    {
+      "start": 459.995,
+      "duration": 3.3,
+      "text": "comentando cómo lo voy haciendo, lo voy"
+    },
+    {
+      "start": 461.395,
+      "duration": 3.3,
+      "text": "actualizando y nada, cuando lo tenga te"
+    },
+    {
+      "start": 463.295,
+      "duration": 3.0,
+      "text": "lo voy a regalar. Así que nada, ahora"
+    },
+    {
+      "start": 464.695,
+      "duration": 4.8,
+      "text": "que ya conocéis de qué va el proyecto,"
+    },
+    {
+      "start": 466.295,
+      "duration": 3.2,
+      "text": "nos vemos en el próximo vídeo."
+    }
+  ]
+}

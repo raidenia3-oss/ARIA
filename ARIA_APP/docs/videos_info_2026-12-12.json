@@ -1,0 +1,2164 @@
+{
+ "Z48A3_ipNGE": {
+  "title": "Cheip OS: Mainline Linux for 1 GB Phones (The Trade-Off)",
+  "author": null,
+  "description": "cheip-os by cheipstudio-cmyk: https://github.com/cheipstudio-cmyk/cheip-os\n\nCheip OS is an open-source mobile operating system built around a mainline Linux kernel, a postmarketOS/Nura base, and a shared Rust + Slint shell. This overview follows how device-specific folders isolate kernel patches and hardware configuration while the same interface spans supported phones and tablets.\n\nThe interface targets 1 GB devices with direct Linux DRM/KMS rendering, GPU-accelerated shell graphics, and lightweight CPU-rendered standalone apps. The Store separates native Rust apps, Alpine Linux programs, and Waydroid Android apps; that last shelf carries a 3–4 GB practical memory requirement for heavier use.\n\nCheip OS's trade-offs are part of the design: hardware support varies by port, and the Lumia 735, Poco F1, and Mi MAX 3 examples show why calls and cameras are not uniform. The overview closes with signed over-the-air updates from GitHub Actions and the project's role as a modular experiment in extending legacy hardware.\n\nI'd look first at the device port and RAM: Cheip OS keeps the native shell lean, but Android apps through Waydroid sit in a much heavier memory tier.\n\nTimeStamps:\n0:00 Legacy phones and the mainline Linux premise\n0:35 Cheip OS replaces the vendor Android kernel\n1:17 Bootloader access and the software security trade-off\n2:26 Device folders isolate hardware-specific code\n3:05 Rust and Slint shell tuned for 1 GB RAM\n4:28 The Store's three software shelves\n4:55 Waydroid changes the memory equation\n5:26 Device ports decide calls and camera support\n6:14 Signed OTA updates in the shared stack\n6:24 A modular experiment for legacy silicon",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Legacy phones and the mainline Linux premise"
+   },
+   {
+    "time": "35",
+    "name": "Cheip OS replaces the vendor Android kernel"
+   },
+   {
+    "time": "77",
+    "name": "Bootloader access and the software security trade-off"
+   },
+   {
+    "time": "146",
+    "name": "Device folders isolate hardware-specific code"
+   },
+   {
+    "time": "185",
+    "name": "Rust and Slint shell tuned for 1 GB RAM"
+   },
+   {
+    "time": "268",
+    "name": "The Store's three software shelves"
+   },
+   {
+    "time": "295",
+    "name": "Waydroid changes the memory equation"
+   },
+   {
+    "time": "326",
+    "name": "Device ports decide calls and camera support"
+   },
+   {
+    "time": null,
+    "name": "Legacy phones and the mainline Linux premise"
+   },
+   {
+    "time": "35",
+    "name": "Cheip OS replaces the vendor Android kernel"
+   },
+   {
+    "time": "77",
+    "name": "Bootloader access and the software security trade-off"
+   },
+   {
+    "time": "146",
+    "name": "Device folders isolate hardware-specific code"
+   },
+   {
+    "time": "185",
+    "name": "Rust and Slint shell tuned for 1 GB RAM"
+   },
+   {
+    "time": "268",
+    "name": "The Store's three software shelves"
+   },
+   {
+    "time": "295",
+    "name": "Waydroid changes the memory equation"
+   },
+   {
+    "time": "326",
+    "name": "Device ports decide calls and camera support"
+   },
+   {
+    "time": "374",
+    "name": "Signed OTA updates in the shared stack"
+   },
+   {
+    "time": "384",
+    "name": "A modular experiment for legacy silicon"
+   },
+   {
+    "time": null,
+    "name": "Legacy phones and the mainline Linux premise"
+   },
+   {
+    "time": "35",
+    "name": "Cheip OS replaces the vendor Android kernel"
+   },
+   {
+    "time": "77",
+    "name": "Bootloader access and the software security trade-off"
+   },
+   {
+    "time": "146",
+    "name": "Device folders isolate hardware-specific code"
+   },
+   {
+    "time": null,
+    "name": "STOP using Google! Set up GrapheneOS instead! (ultimate guide)"
+   },
+   {
+    "time": null,
+    "name": "AI Just Unlocked My Nvidia GPU (in Rust)"
+   },
+   {
+    "time": null,
+    "name": "I Compared 10 Linux Desktops Environments"
+   },
+   {
+    "time": null,
+    "name": "I Built an AI Agent That Hacks for Me | OpenClaw + Kali Linux"
+   },
+   {
+    "time": null,
+    "name": "Linux: 35 years in 35 facts in 35 minutes"
+   },
+   {
+    "time": null,
+    "name": "I Wish Someone Explained Linux to Me Like This"
+   },
+   {
+    "time": null,
+    "name": "The UNTOLD Story About The Most PRIVATE Android OS"
+   },
+   {
+    "time": null,
+    "name": "Android 17 on PC is NEXT LEVEL! Goodbye Windows 11?"
+   },
+   {
+    "time": null,
+    "name": "Former CIA Officer: The Only Smartphone I Will Use (Here's Why)"
+   },
+   {
+    "time": null,
+    "name": "Zorin OS 18.2 | What's New In The Best Linux For Windows Users"
+   },
+   {
+    "time": null,
+    "name": "ON JANUARY 1ST, YOU'LL WAKE UP TO A DIFFERENT AMAZON — New Restrictions Will Change How You Shop"
+   },
+   {
+    "time": null,
+    "name": "How to Build a Laptop for Hacking"
+   },
+   {
+    "time": null,
+    "name": "My GrapheneOS Setup | 1 Year Later (Tier List)"
+   },
+   {
+    "time": null,
+    "name": "Unluckiest Parking Spot Ever"
+   },
+   {
+    "time": null,
+    "name": "Find a COMPATIBLE Linux Computer for $200+: Roadmap to Linux. Part 1"
+   },
+   {
+    "time": null,
+    "name": "Why No One Can Copy Apple's M-Series Chips"
+   },
+   {
+    "time": null,
+    "name": "Why Everyone Will Switch to Nvidia"
+   },
+   {
+    "time": null,
+    "name": "Modding The PS Classic Has Never Been Better – 1080p Upscaling with Lumen PSX"
+   },
+   {
+    "time": null,
+    "name": "Password Complexity is a Lie – Here’s What Actually Keeps You Safe"
+   },
+   {
+    "time": null,
+    "name": "NemesIIS (CVE-2026-142748): Everything You Need to Know"
+   }
+  ],
+  "transcript": {
+   "file": "Z48A3_ipNGE.json",
+   "segment_count": 274,
+   "duration_s": 1024.0,
+   "language": "de",
+   "auto_generated": true
+  }
+ },
+ "GaJ-Iv0f7C4": {
+  "title": "CachyOS + ML4W LightCrimson: ¿La mejor configuración de Hyprland? 🤔",
+  "author": null,
+  "description": "Hoy transformamos un CachyOS recién instalado con ML4W LightCrimson Dotfiles, una personalización para Hyprland basada en MyLinuxForWork que incluye 3 temas completos (LightCrimson, BA Inspired y HyperBA), colores dinámicos con Matugen y soporte para Live Wallpapers.…more more ## Chapters View all [![Image 8](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Transforma tu CachyOS (Intro y agradecimiento a miembros) ### Transforma tu CachyOS (Intro y agradecimiento a miembros) 0:00](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### [Transforma tu CachyOS (Intro y agradecimiento a miembros)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) 0:00 [![Image 9](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Instalación paso a paso desde GitHub en CachyOS ### Instalación paso a paso desde GitHub en CachyOS 0:41](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=41s) ### [Instalación paso a paso desde GitHub en CachyOS](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=41s) 0:41 [![Image 10](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Primer inicio y ajuste de resolución de pantalla ### Primer inicio y ajuste de resolución de pantalla 2:24](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=144s) ### [Primer inicio y ajuste de resolución de pantalla](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=144s) 2:24 [![Image 11](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Tour por el tema LightCrimson (Barra, audio, teclado y dock) ### Tour por el tema LightCrimson (Barra, audio, teclado y dock) 3:22](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=202s) ### [Tour por el tema LightCrimson (Barra, audio, teclado y dock)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=202s) 3:22 [![Image 12](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### App de Ajustes, wallpapers por workspace y colores con Matugen ### App de Ajustes, wallpapers por workspace y colores con Matugen 5:31](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=331s) ### [App de Ajustes, wallpapers por workspace y colores con Matugen](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=331s) 5:31 [![Image 13](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Cambio de temas: Probando BA Inspired ### Cambio de temas: Probando BA Inspired 8:00](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=480s) ### [Cambio de temas: Probando BA Inspired](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=480s) 8:00 [![Image 14](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Probando el tema HyperBA (Estilo lobby de videojuego) ### Probando el tema HyperBA (Estilo lobby de videojuego) 9:24](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=564s) ### [Probando el tema HyperBA (Estilo lobby de videojuego)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=564s) 9:24 [![Image 15](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Configurando Hyprland fácil con HyprMod ### Configurando Hyprland fácil con HyprMod 12:51](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=771s) ### [Configurando Hyprland fácil con HyprMod](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=771s) 12:51 Transcript Follow along using the transcript. Show transcript [![Image 16](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Rakxol 1.68K subscribers](https://www.youtube.com/@rakxol) [Videos](https://www.youtube.com/channel/UCidOo5xB-YX4nT9y210PD0A/videos)[About](https://www.youtube.com/channel/UCidOo5xB-YX4nT9y210PD0A/about)[![Image 17](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) Tiktok](https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUlxb01IYl93NVNnb05KN2c2WWdUMGNMWVloQXxBQnJ0NjluR0RDMjVNeUVuZHNfV0R2U1dXaEZpa01PMEtrNWJjMFRkRDlSWkE0NHk3WWx5N09lTHIxWExxeWJWQkxySmwxN0ZQWjhDSzFUMEdKQ1VjNWtsdEkwODd2eGxWWjBJ&q=https%3A%2F%2Fwww.tiktok.com%2F%40rakxol)[![Image 18](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) Facebook](https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUlxb01IWUV5aU9uOHh3Z1NSX25jVm51SkU3QnxBQnJ0NjluT1M1dWxqcWcwdkJoY2hpR19fODlfS0Fvd2MzdU4xMWtSZ3ljSFI3aUVrLW1uTGJzYVJWM0NZOHlJeVQ2alZBVHptdUNpZFBieUpLRE1jT1dJaFlXRHZLcnlWbExw&q=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61558407210195)[![Image 19](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) Discord](https://www.youtube.com/redirect?event=Watch_SD_EP&redir_token=QUlxb01IWk54MzZGbkVOcTNRNGJzaEhIY3VwVXxBQnJ0NjlsY0RVTTRpeUV6dktBYjkzZWNFVWhrNnF2MlBURWxSRUNxb0ZwYm1haktVcW1kVDhmRGpJaVBhWlNPTkljRUp3cXZJWGh5TTVJOXQyU3doYnBld09XeGZJdGhQUnZD&q=https%3A%2F%2Fdiscord.gg%2FhvrxYpA9) ## Video details Date Dec 11, 2026 Views 1,097 Likes 32 Show less [](https://www.youtube.com/hashtag/cachyos)[#CachyOS](https://www.youtube.com/hashtag/cachyos)[#Hyprland](https://www.youtube.com/hashtag/hyprland)[#Dotfiles](https://www.youtube.com/hashtag/dotfiles) # CachyOS + ML4W LightCrimson: ¿La mejor configuración de Hyprland? 🤔 1,097 views Dec 11, 2026 32 Download ## 6 Comments Sort comments Sort by [Top Show featured comments](https://www.youtube.com/watch?v=GaJ-Iv0f7C4)[Newest Show recent comments, including potential spam](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ![Image 20: Default profile photo](https://yt3.ggpht.com/a/default-user=s48-c-k-c0x00ffffff-no-rj) Add a comment... ![Image 21](https://yt3.ggpht.com/ytc/AIdro_lQMvT3FYGrf_Gtpt0YzUtzYAFetehjrkYFxfQNXCI=s88-c-k-c0x00ffffff-no-rj) ### [@rommel7018](https://www.youtube.com/@rommel7018) [21 hours ago](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&lc=UgwZzyFhjzhi6gcHwp94AaABAg) ![Image 22: 😮](https://www.youtube.com/s/gaming/emoji/7ff574f2/emoji_u1f62e.png)![Image 23: 😮](https://www.youtube.com/s/gaming/emoji/7ff574f2/emoji_u1f62e.png)![Image 24: 😮](https://www.youtube.com/s/gaming/emoji/7ff574f2/emoji_u1f62e.png)![Image 25: 😊](https://www.youtube.com/s/gaming/emoji/7ff574f2/emoji_u1f60a.png) Show less Read more Like Dislike ![Image 26](https://yt3.ggpht.com/4UfaAN6pJfUcoVGduM4ugTxiBFAAO9IFVQ-DKNLiYr7eHAVQBZUhhROVPfUxARm9yj7nRoymaQ=s88-c-k-c0x00ffffff-no-rj) ❤ by @rakxol Reply ![Image 27](https://yt3.ggpht.com/ytc/AIdro_nguottufWclyk6buGF8OpTNvhOBmg2-cgvejOcN6O0oOL4=s88-c-k-c0x00ffffff-no-rj) ### [@jorgejesusleesoto1910](https://www.youtube.com/@jorgejesusleesoto1910) [14 hours ago](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&lc=UgwNQrZE3O2DVeUmsi54AaABAg) Los dos temas de BA están inspirados en la interfaz del juego Blue archive. Soy fan del juego, y como informático y viciado a gachas, debo decir que la interfaz de BA es de las mas visuales y hermosas para ver e interactuar. Y justo como puedes poner L2D de tus personajes favoritos, esta hecho para apreciar fondos animados. Y el HDP que creo estos dotfiles, me ha cumplido mi sueño. Aun que definitivamente hay que arreglar algunas cosas y eliminar cierta redundancia. Show less Read more Like Dislike ![Image 28](https://yt3.ggpht.com/4UfaAN6pJfUcoVGduM4ugTxiBFAAO9IFVQ-DKNLiYr7eHAVQBZUhhROVPfUxARm9yj7nRoymaQ=s88-c-k-c0x00ffffff-no-rj) ❤ by @rakxol Reply ![Image 29](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) · 1 reply ![Image 30](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) · Hide replies ![Image 31: Rakxol](https://yt3.ggpht.com/4UfaAN6pJfUcoVGduM4ugTxiBFAAO9IFVQ-DKNLiYr7eHAVQBZUhhROVPfUxARm9yj7nRoymaQ=s48-c-k-c0x00ffffff-no-rj) · 1 reply ![Image 32](https://yt3.ggpht.com/FABESdBi8n-ZkYDGjYOtDeNlvJZTB0Eu6-oVPUsL7IHGGEGyiiYrWQVMtn8Y7yykrBRqORkL=s88-c-k-c0x00ffffff-no-rj) ### [@Ogeiddev](https://www.youtube.com/@Ogeiddev) [17 hours ago](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&lc=Ugzs1lm20Pemdey5o_14AaABAg) Todo es por gusto pero mejor me quedo con Serpantinum Show less Read more Like Dislike ![Image 33](https://yt3.ggpht.com/4UfaAN6pJfUcoVGduM4ugTxiBFAAO9IFVQ-DKNLiYr7eHAVQBZUhhROVPfUxARm9yj7nRoymaQ=s88-c-k-c0x00ffffff-no-rj) ❤ by @rakxol Reply ![Image 34](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) · 1 reply ![Image 35](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) · Hide replies ![Image 36: Rakxol](https://yt3.ggpht.com/4UfaAN6pJfUcoVGduM4ugTxiBFAAO9IFVQ-DKNLiYr7eHAVQBZUhhROVPfUxARm9yj7nRoymaQ=s48-c-k-c0x00ffffff-no-rj) · 1 reply Top is selected, so you'll see featured comments ## Comments 6 [Top Show featured comments](https://www.youtube.com/watch?v=GaJ-Iv0f7C4)[Newest Show recent comments, including potential spam](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ## In this video Chapters Transcript ## Chapters [![Image 37](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Transforma tu CachyOS (Intro y agradecimiento a miembros) ### Transforma tu CachyOS (Intro y agradecimiento a miembros) 0:00](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### [Transforma tu CachyOS (Intro y agradecimiento a miembros)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) 0:00 [![Image 38](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Instalación paso a paso desde GitHub en CachyOS ### Instalación paso a paso desde GitHub en CachyOS 0:41](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=41s) ### [Instalación paso a paso desde GitHub en CachyOS](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=41s) 0:41 [![Image 39](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Primer inicio y ajuste de resolución de pantalla ### Primer inicio y ajuste de resolución de pantalla 2:24](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=144s) ### [Primer inicio y ajuste de resolución de pantalla](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=144s) 2:24 [![Image 40](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Tour por el tema LightCrimson (Barra, audio, teclado y dock) ### Tour por el tema LightCrimson (Barra, audio, teclado y dock) 3:22](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=202s) ### [Tour por el tema LightCrimson (Barra, audio, teclado y dock)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=202s) 3:22 [![Image 41](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### App de Ajustes, wallpapers por workspace y colores con Matugen ### App de Ajustes, wallpapers por workspace y colores con Matugen 5:31](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=331s) ### [App de Ajustes, wallpapers por workspace y colores con Matugen](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=331s) 5:31 [![Image 42](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Cambio de temas: Probando BA Inspired ### Cambio de temas: Probando BA Inspired 8:00](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=480s) ### [Cambio de temas: Probando BA Inspired](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=480s) 8:00 [![Image 43](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Probando el tema HyperBA (Estilo lobby de videojuego) ### Probando el tema HyperBA (Estilo lobby de videojuego) 9:24](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=564s) ### [Probando el tema HyperBA (Estilo lobby de videojuego)](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=564s) 9:24 [![Image 44](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Configurando Hyprland fácil con HyprMod ### Configurando Hyprland fácil con HyprMod 12:51](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=771s) ### [Configurando Hyprland fácil con HyprMod](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=771s) 12:51 [![Image 45](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Lo bueno, consumo de RAM en btop y Live Wallpapers ### Lo bueno, consumo de RAM en btop y Live Wallpapers 14:10](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=850s) ### [Lo bueno, consumo de RAM en btop y Live Wallpapers](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=850s) 14:10 [![Image 46](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Lo malo: Cómo reparar los atajos de Files, Browser y wallpapers ### Lo malo: Cómo reparar los atajos de Files, Browser y wallpapers 18:40](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=1120s) ### [Lo malo: Cómo reparar los atajos de Files, Browser y wallpapers](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=1120s) 18:40 [![Image 47](https://www.youtube.com/watch?v=GaJ-Iv0f7C4) ### Veredicto final y despedida ### Veredicto final y despedida 20:09](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=1209s) ### [Veredicto final y despedida](https://www.youtube.com/watch?v=GaJ-Iv0f7C4&t=1209s) 20:09 Sync to video time ## CachyOS + ML4W LightCrimson: ¿La mejor configuración de Hyprland? 🤔 [![Image 48: Rakxol](https://www.youtube.com/watch?v=GaJ-Iv0f7C4)](https://www.youtube.com/@rakxol) Rakxol Rakxol 32 Likes 1K Views 22h Ago Hoy transformamos un CachyOS recién instalado con ML4W LightCrimson Dotfiles, una personalización para Hyprland basada en MyLinuxForWork que incluye 3 temas completos (LightCrimson, BA Inspired y HyperBA), colores dinámicos con Matugen y soporte para Live Wallpapers. Revisamos su instalación paso a paso desde GitHub, la configuración visual de Hyprland con HyprMod, su consumo real de memoria RAM en btop y cómo reparar los errores que encontramos con los atajos de Files, Browser y los fondos animados. ⏱️",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Transforma tu CachyOS (Intro y agradecimiento a miembros)"
+   },
+   {
+    "time": "41",
+    "name": "Instalación paso a paso desde GitHub en CachyOS"
+   },
+   {
+    "time": "144",
+    "name": "Primer inicio y ajuste de resolución de pantalla"
+   },
+   {
+    "time": "202",
+    "name": "Tour por el tema LightCrimson (Barra, audio, teclado y dock)"
+   },
+   {
+    "time": "331",
+    "name": "App de Ajustes, wallpapers por workspace y colores con Matugen"
+   },
+   {
+    "time": "480",
+    "name": "Cambio de temas: Probando BA Inspired"
+   },
+   {
+    "time": "564",
+    "name": "Probando el tema HyperBA (Estilo lobby de videojuego)"
+   },
+   {
+    "time": "771",
+    "name": "Configurando Hyprland fácil con HyprMod"
+   },
+   {
+    "time": null,
+    "name": "Transforma tu CachyOS (Intro y agradecimiento a miembros)"
+   },
+   {
+    "time": "41",
+    "name": "Instalación paso a paso desde GitHub en CachyOS"
+   },
+   {
+    "time": "144",
+    "name": "Primer inicio y ajuste de resolución de pantalla"
+   },
+   {
+    "time": "202",
+    "name": "Tour por el tema LightCrimson (Barra, audio, teclado y dock)"
+   },
+   {
+    "time": "331",
+    "name": "App de Ajustes, wallpapers por workspace y colores con Matugen"
+   },
+   {
+    "time": "480",
+    "name": "Cambio de temas: Probando BA Inspired"
+   },
+   {
+    "time": "564",
+    "name": "Probando el tema HyperBA (Estilo lobby de videojuego)"
+   },
+   {
+    "time": "771",
+    "name": "Configurando Hyprland fácil con HyprMod"
+   },
+   {
+    "time": "850",
+    "name": "Lo bueno, consumo de RAM en btop y Live Wallpapers"
+   },
+   {
+    "time": "1120",
+    "name": "Lo malo: Cómo reparar los atajos de Files, Browser y wallpapers"
+   },
+   {
+    "time": "1209",
+    "name": "Veredicto final y despedida"
+   },
+   {
+    "time": null,
+    "name": "Transforma tu CachyOS (Intro y agradecimiento a miembros)"
+   },
+   {
+    "time": "41",
+    "name": "Instalación paso a paso desde GitHub en CachyOS"
+   },
+   {
+    "time": "144",
+    "name": "Primer inicio y ajuste de resolución de pantalla"
+   },
+   {
+    "time": "202",
+    "name": "Tour por el tema LightCrimson (Barra, audio, teclado y dock)"
+   },
+   {
+    "time": null,
+    "name": "The ESFloppy drive emulation project is incredible."
+   },
+   {
+    "time": null,
+    "name": "My development PC is INSANE!"
+   },
+   {
+    "time": null,
+    "name": "Omarchy 4.6 First Look: Setup, Themes, & What's New"
+   },
+   {
+    "time": null,
+    "name": "This Laptop is Apple's WORST Nightmare."
+   },
+   {
+    "time": null,
+    "name": "The End of AI Code: Why Have Linux, Java, and Rust Said Enough?"
+   },
+   {
+    "time": null,
+    "name": "The Best Linux Distros of 2026 (and the weirdest ones)"
+   },
+   {
+    "time": null,
+    "name": "Todas las Formas de Tener 256GB de VRAM para IA Local (Sin Gastar 11.000 € en un Mac)"
+   },
+   {
+    "time": null,
+    "name": "Scott Jenson: Are we really going to use the same Desktop UX forever?"
+   },
+   {
+    "time": null,
+    "name": "This is my DEFINITIVE Linux setup - CachyOS + Hyprland + DMS"
+   },
+   {
+    "time": null,
+    "name": "Why Linux Mint is the best Linux distribution - For end users"
+   },
+   {
+    "time": null,
+    "name": "Choosing Your First Linux Distro"
+   },
+   {
+    "time": null,
+    "name": "GNOME's Corporate Interests Are Pushing For AI"
+   },
+   {
+    "time": null,
+    "name": "Want to master Arch Linux? Start with this beginner's guide"
+   },
+   {
+    "time": null,
+    "name": "7 New Kings of Linux! The MOST-Popular Distros of 2026! (Watch Before Switching)"
+   },
+   {
+    "time": null,
+    "name": "How the grandfather of Linux HUMILIATED the entire industry"
+   },
+   {
+    "time": null,
+    "name": "I Tried the Most \"Beginner-Friendly\" Linux Distro"
+   },
+   {
+    "time": null,
+    "name": "I Installed the New Android 17 PC OS—And I’m Shocked How Good It Is!"
+   },
+   {
+    "time": null,
+    "name": "KDE gets big donations, A.I. has broken certain forms of encryption - Linux Weekly News"
+   },
+   {
+    "time": null,
+    "name": "12 Programming Languages That Lost Everything to Python"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4, but 100% uncensored... it's insane"
+   }
+  ],
+  "transcript": {
+   "file": "GaJ-Iv0f7C4.json",
+   "segment_count": 576,
+   "duration_s": 2462.6,
+   "language": "es",
+   "auto_generated": true
+  }
+ },
+ "0GAwXhyEc-U": {
+  "title": "Qwen2.5 in depth locally: I measured everything on the Titan server",
+  "author": null,
+  "description": "Te ayudo con las OPOS 👉 https://oposicionesia.com\n\nHe enfrentado tres modelos de la familia Qwen en el servidor de IA de mi instituto (3 × NVIDIA RTX PRO 6000 Blackwell): Qwen3.8-Flash-Next, que era el que usábamos, Qwen3.8-27B (denso) y Qwen4-35B-A3B (mezcla de expertos, 1 millón de tokens de contexto).\n\nCada uno a 8 y a 4 bits, y Qwen4 también con llama.cpp.\n\nEn el vídeo: velocidad para una persona, para un claustro entero y con una, dos y tres GPU a la vez (4.849 tokens por segundo con 128 usuarios en dos y 7.120 con 192 en las tres); documentos de hasta un millón de tokens; AIME 2025, MATH-500 y MMLU-Pro con el mismo tope de tokens y con el doble de margen; 8 bits frente a 4 bits; el fallo silencioso del acelerador MTP en un checkpoint de 4 bits; lo que programa cada modelo con el mismo encargo, y la energía por token.\n\nTodo está medido por mí el 4 y el 5 de diciembre de 2026, en una GPU por modelo salvo las pruebas con dos y tres GPU (la de dos, el 6 de diciembre).\n\nAIME, MATH y MMLU-Pro son muestras: diferencias de 3 o 4 puntos son ruido.\n\nNo he medido programación en proyectos reales, agentes ni uso de herramientas: eso llega ahora, con una clase de 1.º de DAM lanzando agentes de OpenCode en paralelo, y lo contaré en otro vídeo.\n\nEl IES Dr. Lluís Simarro (Xàtiva) es Centro de Excelencia Nacional en Inteligencia Artificial: uno de los cuatro que lideran la innovación educativa en IA en España.\n\nLa narración es mi voz clonada con IA.\n\n00:00 En este vídeo\n00:57 La máquina\n01:48 Los tres modelos\n03:23 Cómo lo he medido\n04:00 Ronda 1: una persona\n04:29 Ronda 2: un claustro entero\n06:20 Ronda 3: un millón de tokens\n07:44 Ronda 4: ¿quién es más listo?\n10:27 Ronda 5: ocho bits contra cuatro\n12:13 El escaparate\n13:05 La energía\n13:31 Veredicto\n\nLa narración es mi voz clonada con IA. Las imágenes son de los canales y fuentes que aparecen en pantalla en cada momento: todo el mérito, suyo.\n\nFuentes:\n- Qwen4-35B-A3B FP8 (Qwen): https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8\n- Qwen4-35B-A3B NVFP4 (RadixArk): https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4\n- Qwen4-35B-A3B GGUF UD-Q4_K_XL (Unsloth): https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF\n- Qwen3.8-27B FP8 (Qwen): https://huggingface.co/Qwen/Qwen3.8-27B-FP8\n- Qwen3.8-27B NVFP4 QAD (NVIDIA): https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4-QAD\n- Qwen3.8-Flash-Next mixed NVFP4/FP8 (primitive-ai): https://huggingface.co/primitive-ai/Qwen3.8-Flash-Next-mixed-NVFP4-FP8\n- NVIDIA RTX PRO 6000 Blackwell: https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/\n- vLLM: https://github.com/vllm-project/vllm\n- llama.cpp: https://github.com/ggml-org/llama.cpp\n- AIME 2025: https://huggingface.co/datasets/yentinglin/aime_2025\n- MATH-500: https://huggingface.co/datasets/HuggingFaceH4/MATH-500\n- MMLU-Pro: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro\n\n#edutorregrosa #aulaenlanube #iaparadocentes #oposicionesia",
+  "chapters": [
+   {
+    "time": null,
+    "name": "En este vídeo"
+   },
+   {
+    "time": "57",
+    "name": "La máquina"
+   },
+   {
+    "time": "108",
+    "name": "Los tres modelos"
+   },
+   {
+    "time": "203",
+    "name": "Cómo lo he medido"
+   },
+   {
+    "time": "240",
+    "name": "Ronda 1: una persona"
+   },
+   {
+    "time": "269",
+    "name": "Ronda 2: un claustro entero"
+   },
+   {
+    "time": "380",
+    "name": "Ronda 3: un millón de tokens"
+   },
+   {
+    "time": "464",
+    "name": "Ronda 4: ¿quién es más listo?"
+   },
+   {
+    "time": null,
+    "name": "En este vídeo"
+   },
+   {
+    "time": "57",
+    "name": "La máquina"
+   },
+   {
+    "time": "108",
+    "name": "Los tres modelos"
+   },
+   {
+    "time": "203",
+    "name": "Cómo lo he medido"
+   },
+   {
+    "time": "240",
+    "name": "Ronda 1: una persona"
+   },
+   {
+    "time": "269",
+    "name": "Ronda 2: un claustro entero"
+   },
+   {
+    "time": "380",
+    "name": "Ronda 3: un millón de tokens"
+   },
+   {
+    "time": "464",
+    "name": "Ronda 4: ¿quién es más listo?"
+   },
+   {
+    "time": "627",
+    "name": "Ronda 5: ocho bits contra cuatro"
+   },
+   {
+    "time": "733",
+    "name": "El escaparate"
+   },
+   {
+    "time": "785",
+    "name": "La energía"
+   },
+   {
+    "time": "811",
+    "name": "Veredicto"
+   },
+   {
+    "time": null,
+    "name": "En este vídeo"
+   },
+   {
+    "time": "57",
+    "name": "La máquina"
+   },
+   {
+    "time": "108",
+    "name": "Los tres modelos"
+   },
+   {
+    "time": "203",
+    "name": "Cómo lo he medido"
+   },
+   {
+    "time": null,
+    "name": "I Ran Qwen 4 on a $16 CPU (No GPU Needed)"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4, but 100% uncensored... it's insane"
+   },
+   {
+    "time": null,
+    "name": "Every Local AI Engine Explained (Windows, Mac & Linux)"
+   },
+   {
+    "time": null,
+    "name": "Deadliest Bugs Against Carnivorous Plants"
+   },
+   {
+    "time": null,
+    "name": "I Made GPT-6.3, Fable 5.2 and Gemini 4 Build the Same App (RAW RESULTS)"
+   },
+   {
+    "time": null,
+    "name": "We removed Qwen4 and went back to Qwen3.8"
+   },
+   {
+    "time": null,
+    "name": "Build Your Own AI Agent Team with Claude Code, OpenCode, and Codex"
+   },
+   {
+    "time": null,
+    "name": "Unluckiest Parking Spot Ever"
+   },
+   {
+    "time": null,
+    "name": "The Nvidia EARTHQUAKE continues… What’s happening with the RTX cards now?"
+   },
+   {
+    "time": null,
+    "name": "Your Local AI Is Only a Year Behind ChatGPT and Claude"
+   },
+   {
+    "time": null,
+    "name": "ARTEX: The AI Swarm Hacking Banks and Governments"
+   },
+   {
+    "time": null,
+    "name": "I Tested 100+ GitHub Repos for Video Editing. Here Is My TOP 10"
+   },
+   {
+    "time": null,
+    "name": "$10,000 Fine for downloading QWEN 4 Is Coming. Save Local AI"
+   },
+   {
+    "time": null,
+    "name": "Like Adobe & Office, but FREE… Goodbye Subscriptions?"
+   },
+   {
+    "time": null,
+    "name": "i made a TPU from scratch"
+   },
+   {
+    "time": null,
+    "name": "Basalt Runs Qwen 4 at 283 tok/s on 12GB VRAM"
+   },
+   {
+    "time": null,
+    "name": "Invasion Lab: Setting Up ARTEX AI + DeepSeek, From Zero to Attacking a Web Server - Part 1"
+   },
+   {
+    "time": null,
+    "name": "Alarm bells in Europe: France in recession and Germany buying from China. Who sold us out?"
+   },
+   {
+    "time": null,
+    "name": "Local AI Explained: The Full Beginner Course (Master In 25 Minutes)"
+   },
+   {
+    "time": null,
+    "name": "Before You Spend Thousands on Local AI, Watch This"
+   }
+  ],
+  "transcript": {
+   "file": "0GAwXhyEc-U.json",
+   "segment_count": 270,
+   "duration_s": 1822.1,
+   "language": "ar",
+   "auto_generated": true
+  }
+ },
+ "KWCZJ2vMcjo": {
+  "title": "I Tried MUSE, the New AI from Meta That Works for You",
+  "author": null,
+  "description": null,
+  "chapters": [
+   {
+    "time": null,
+    "name": "I Tried Muse, the New SUPER App from Mark Zuckerberg and Facebook"
+   },
+   {
+    "time": null,
+    "name": "I've created my AI agent and I no longer need workers... (You can too)"
+   },
+   {
+    "time": null,
+    "name": "Did AOC Make the Right Call? | The Coffee Klatch with Robert Reich (12/12/26)"
+   },
+   {
+    "time": null,
+    "name": "I Tested Grok Bot vs Claude on 12 Daily Use Cases"
+   },
+   {
+    "time": null,
+    "name": "How AI knows everything you say"
+   },
+   {
+    "time": null,
+    "name": "Europe in shock: the AfD governs a German region for the first time, and it is no anomaly"
+   },
+   {
+    "time": null,
+    "name": "Muse: Everything You Need to Know to Use It Like a Pro"
+   },
+   {
+    "time": null,
+    "name": "DOTS IS HERE! You can get it on your ChatGPT now, even with Plus"
+   },
+   {
+    "time": null,
+    "name": "DON'T WISH ME A HAPPY BIRTHDAY, I DON'T WANT TO LIVE LIKE THIS"
+   },
+   {
+    "time": null,
+    "name": "How to Actually Save time using Muse AI Full Setup Guide"
+   },
+   {
+    "time": null,
+    "name": "¿Claude se hace Malo? #032"
+   },
+   {
+    "time": null,
+    "name": "Theodore Postol: Nuclear Strike on Iran – A Technical Assessment"
+   },
+   {
+    "time": null,
+    "name": "I REACT to the $100 BILLION GHOST CITY 😳 WHAT HAPPENED HERE?"
+   },
+   {
+    "time": null,
+    "name": "What Happens When You Tell ChatGPT Your Deepest Secrets? Dr. Arthur Brooks Responds"
+   },
+   {
+    "time": null,
+    "name": "Ray-Ban Meta Gen 3: Are they worth it? Real-world tests in Lima"
+   },
+   {
+    "time": null,
+    "name": "The Biggest Launch Since ChatGPT"
+   },
+   {
+    "time": null,
+    "name": "The full Bill Gates interview: the AI risks no government is ready for | The Economist"
+   },
+   {
+    "time": null,
+    "name": "¿Qué Gafas con IA Comprar? Meta, Apple o Samsung (No Te Equivoques)"
+   },
+   {
+    "time": null,
+    "name": "AI debt alert: why are tech giants shifting all the risk onto the rest of us?"
+   },
+   {
+    "time": null,
+    "name": "Dots, Instinct y Muse son el avance más grande desde la salida de ChatGPT"
+   }
+  ],
+  "transcript": {
+   "file": "KWCZJ2vMcjo.json",
+   "segment_count": 366,
+   "duration_s": 1726.5,
+   "language": "ar",
+   "auto_generated": true
+  }
+ },
+ "sN6XerQrFYI": {
+  "title": "AI on your USB drive: No internet, no traces, and 100% free",
+  "author": null,
+  "description": "✅ Aprende hacking con labs en la nube: https://www.skool.com/ciberseguridad-pro-2536/about\n\nTe enseño a llevar tu propia inteligencia artificial en un USB: un LLM local, sin restricciones, que corre en cualquier computadora con llamafile y un modelo GGUF de Hugging Face.\nSin instalar nada en el equipo: conectas el pendrive, ejecutas run.bat y chateas con tu IA en localhost.\n\nCapítulos:\n0:00 Intro: tu IA en un USB\n0:25 Prepara el pendrive\n1:10 Descarga llamafile\n2:48 Descarga el modelo sin restricciones\n4:39 Crea el archivo run.bat\n7:01 Ejecuta la IA desde el USB\n8:21 Elite Hackers\n9:36 Prueba: un script en Python\n11:07 Lo que viene en el próximo video\n\nRecursos del video:\n- llamafile (Mozilla AI): https://github.com/mozilla-ai/llamafile/releases\n- Modelo: https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF (archivo Q4_K_M)\n- Contenido de run.bat: .\\llamafile.exe --server --model LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf --gpu disable\n\n#thegoodhacker #hackingetico #ciberseguridad #IA",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Intro: tu IA en un USB"
+   },
+   {
+    "time": "25",
+    "name": "Prepara el pendrive"
+   },
+   {
+    "time": "70",
+    "name": "Descarga llamafile"
+   },
+   {
+    "time": "168",
+    "name": "Descarga el modelo sin restricciones"
+   },
+   {
+    "time": "279",
+    "name": "Crea el archivo run.bat"
+   },
+   {
+    "time": "421",
+    "name": "Ejecuta la IA desde el USB"
+   },
+   {
+    "time": "501",
+    "name": "Elite Hackers"
+   },
+   {
+    "time": "576",
+    "name": "Prueba: un script en Python"
+   },
+   {
+    "time": null,
+    "name": "Intro: tu IA en un USB"
+   },
+   {
+    "time": "25",
+    "name": "Prepara el pendrive"
+   },
+   {
+    "time": "70",
+    "name": "Descarga llamafile"
+   },
+   {
+    "time": "168",
+    "name": "Descarga el modelo sin restricciones"
+   },
+   {
+    "time": "279",
+    "name": "Crea el archivo run.bat"
+   },
+   {
+    "time": "421",
+    "name": "Ejecuta la IA desde el USB"
+   },
+   {
+    "time": "501",
+    "name": "Elite Hackers"
+   },
+   {
+    "time": "576",
+    "name": "Prueba: un script en Python"
+   },
+   {
+    "time": "667",
+    "name": "Lo que viene en el próximo video"
+   },
+   {
+    "time": null,
+    "name": "Intro: tu IA en un USB"
+   },
+   {
+    "time": "25",
+    "name": "Prepara el pendrive"
+   },
+   {
+    "time": "70",
+    "name": "Descarga llamafile"
+   },
+   {
+    "time": "168",
+    "name": "Descarga el modelo sin restricciones"
+   },
+   {
+    "time": null,
+    "name": "Kali Linux with AI (This changes everything)"
+   },
+   {
+    "time": null,
+    "name": "Master Local AI: Ollama, LM Studio, VS Code, and Claude Code"
+   },
+   {
+    "time": null,
+    "name": "Ucrania ya tiene sus propios misiles balísticos para atacar a Rusia - @SoloFonseca"
+   },
+   {
+    "time": null,
+    "name": "What is an AI agent"
+   },
+   {
+    "time": null,
+    "name": "ARTEX: The AI Swarm Hacking Banks and Governments"
+   },
+   {
+    "time": null,
+    "name": "Alarm bells in Europe: France in recession and Germany buying from China. Who sold us out?"
+   },
+   {
+    "time": null,
+    "name": "I Put a Server Online. It Got Attacked in 74 Seconds."
+   },
+   {
+    "time": null,
+    "name": "The ONLY Grok Bot Tutorial You Need (Beginner to Genius)"
+   },
+   {
+    "time": null,
+    "name": "How AI knows everything you say"
+   },
+   {
+    "time": null,
+    "name": "Probé Qwen 4 Sin Censura y Se Siente Ilegal"
+   },
+   {
+    "time": null,
+    "name": "Anthropic engineers no longer create agents (they do this)"
+   },
+   {
+    "time": null,
+    "name": "Don't start using local AI before you watch this video"
+   },
+   {
+    "time": null,
+    "name": "The entire internet is talking about this browser (try it out)"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4, but 100% uncensored... it's insane"
+   },
+   {
+    "time": null,
+    "name": "I Ran Qwen 4 on a $16 CPU (No GPU Needed)"
+   },
+   {
+    "time": null,
+    "name": "Le Doy $200 a Grok Bot Para Que Haga Trading Por Mi"
+   },
+   {
+    "time": null,
+    "name": "Abliterated Models - Our Ticket to AI Freedom"
+   },
+   {
+    "time": null,
+    "name": "Hack NotebookLM to be your Prompt Engineer (FREE)"
+   },
+   {
+    "time": null,
+    "name": "¿Por qué nadie puede copiar los chips de Nvidia?"
+   },
+   {
+    "time": null,
+    "name": "Probé Qwen 4 en un Procesador de 16 $ (Sin Gráfica)"
+   }
+  ],
+  "transcript": {
+   "file": "sN6XerQrFYI.json",
+   "segment_count": 224,
+   "duration_s": 1389.9,
+   "language": "ar",
+   "auto_generated": true
+  }
+ },
+ "NoXq2D2GPms": {
+  "title": "Training my own AI was a NIGHTMARE...",
+  "author": null,
+  "description": "…...more",
+  "chapters": [
+   {
+    "time": null,
+    "name": "¿Puede Claude sustituirme?"
+   },
+   {
+    "time": null,
+    "name": "Build Your Own AI Agent Team with Claude Code, OpenCode, and Codex"
+   },
+   {
+    "time": null,
+    "name": "AI is becoming increasingly difficult to control... Why?"
+   },
+   {
+    "time": null,
+    "name": "The entire internet is talking about this browser (try it out)"
+   },
+   {
+    "time": null,
+    "name": "Rust PROHÍBE la IA… pero es su lenguaje favorito"
+   },
+   {
+    "time": null,
+    "name": "How AI knows everything you say"
+   },
+   {
+    "time": null,
+    "name": "I Built a Virus That Hijacks Scammer Computers"
+   },
+   {
+    "time": null,
+    "name": "OK Go DEBUNK"
+   },
+   {
+    "time": null,
+    "name": "Can I Make a Better AI Than AI?"
+   },
+   {
+    "time": null,
+    "name": "I Trained an LLM from Scratch"
+   },
+   {
+    "time": null,
+    "name": "Todas las Apps Gratuitas Realmente Útiles Explicadas (Partes 1-4)"
+   },
+   {
+    "time": null,
+    "name": "6 JUEGOS que te enseñan a Programar y Hackear (Mejor que un curso)"
+   },
+   {
+    "time": null,
+    "name": "Video games CHEAT"
+   },
+   {
+    "time": null,
+    "name": "Drunken Goddess Reflux: Drink and Gamble Against a Demon, or Die"
+   },
+   {
+    "time": null,
+    "name": "GPT-6.3 Astra Is AGI – These Tests Will CONVINCE You!"
+   },
+   {
+    "time": null,
+    "name": "GOTHAM vs EVIL GOTHAM. Who Wins?"
+   },
+   {
+    "time": null,
+    "name": "ChatGPT and Claude WORK TOGETHER to create Fortnite from SCRATCH"
+   },
+   {
+    "time": null,
+    "name": "We made a game in 30 days"
+   },
+   {
+    "time": null,
+    "name": "MIT Explains the 12 Possible Endings for AI"
+   },
+   {
+    "time": null,
+    "name": "I Tried to Build an AI From Scratch"
+   }
+  ],
+  "transcript": {
+   "file": "NoXq2D2GPms.json",
+   "segment_count": 168,
+   "duration_s": 696.7,
+   "language": "es",
+   "auto_generated": true
+  }
+ },
+ "jr6U90XmOc0": {
+  "title": "Esto hay detrás de las Oficinas Agénticas - Ep 1",
+  "author": null,
+  "description": "Vídeo de Cerebro mencionado : https://www.youtube.com/watch?v=jFLdM3TXyJI\n\nUna oficina de agentes IA bonita no sirve de nada si por detrás los agentes no saben cómo funciona tu empresa. En este vídeo te enseño qué hay detrás de mi oficina agéntica.\n\nSeguro que has visto oficinas de agentes IA en 3D, en pixel art o con un Jarvis que te habla. La pregunta es si aportan algo de verdad a una empresa o algo que no te dé ya Claude.\n\nLa oficina es solo la interfaz. Lo que hace que funcione es el backend: un cerebro agéntico con la operativa de la empresa, reglas y conexiones con tus herramientas.\n\nTe enseño cómo creo agentes con distintos proveedores (Claude, Codex y DeepSeek desde OpenRouter) y cómo reparto las tareas según el modelo que necesitan.\n\nTambién verás Herdr, la herramienta de terminal en la que me inspiré, y por qué usar tus suscripciones de Claude y Codex sale mucho más barato que pagar tokens por API.\n\nDespués recorremos la primera versión: chat, memoria, logs, navegador, 42 conexiones por MCP, CLI y API, las reglas del cerebro, apps y paneles, y el gasto de tokens por tarea.\n\nEs el episodio 1 de una serie sobre inteligencia artificial aplicada a la empresa. Cada semana construimos un módulo nuevo de esta oficina de agentes IA y, cuando esté terminada, te regalo el repositorio de GitHub.\n\n⏱️ Capítulos\n00:00 ¿Sirven las oficinas de agentes IA?\n00:13 Interfaz bonita vs cerebro agéntico\n00:39 Agentes con Claude, Codex y DeepSeek\n00:59 Modelos baratos para tareas simples\n01:13 Demo: Claude invoca a Codex\n01:54 Herdr: agentes desde la terminal\n02:13 Suscripciones en vez de pagar API\n02:38 La nueva interfaz de la oficina\n03:05 Por qué la desarrolla mi equipo\n03:26 La serie y el repositorio de regalo\n03:53 Chat, memoria, logs y navegador\n04:22 Tu CRM, ERP y dashboards dentro\n04:48 42 conexiones: MCP, CLI y API\n05:18 Información y reglas del cerebro\n05:52 Apps y paneles de la empresa\n06:26 Gasto de tokens por tarea\n07:09 Del MVP al software agéntico\n\n#InteligenciaArtificial #Claude #AgentesIA #OficinaAgentica #IAparaEmpresas",
+  "chapters": [
+   {
+    "time": null,
+    "name": "¿Sirven las oficinas de agentes IA?"
+   },
+   {
+    "time": "13",
+    "name": "Interfaz bonita vs cerebro agéntico"
+   },
+   {
+    "time": "39",
+    "name": "Agentes con Claude, Codex y DeepSeek"
+   },
+   {
+    "time": "59",
+    "name": "Modelos baratos para tareas simples"
+   },
+   {
+    "time": "73",
+    "name": "Demo: Claude invoca a Codex"
+   },
+   {
+    "time": "114",
+    "name": "Herdr: agentes desde la terminal"
+   },
+   {
+    "time": "133",
+    "name": "Suscripciones en vez de pagar API"
+   },
+   {
+    "time": "158",
+    "name": "La nueva interfaz de la oficina"
+   },
+   {
+    "time": null,
+    "name": "¿Sirven las oficinas de agentes IA?"
+   },
+   {
+    "time": "13",
+    "name": "Interfaz bonita vs cerebro agéntico"
+   },
+   {
+    "time": "39",
+    "name": "Agentes con Claude, Codex y DeepSeek"
+   },
+   {
+    "time": "59",
+    "name": "Modelos baratos para tareas simples"
+   },
+   {
+    "time": "73",
+    "name": "Demo: Claude invoca a Codex"
+   },
+   {
+    "time": "114",
+    "name": "Herdr: agentes desde la terminal"
+   },
+   {
+    "time": "133",
+    "name": "Suscripciones en vez de pagar API"
+   },
+   {
+    "time": "158",
+    "name": "La nueva interfaz de la oficina"
+   },
+   {
+    "time": "185",
+    "name": "Por qué la desarrolla mi equipo"
+   },
+   {
+    "time": "206",
+    "name": "La serie y el repositorio de regalo"
+   },
+   {
+    "time": "233",
+    "name": "Chat, memoria, logs y navegador"
+   },
+   {
+    "time": "262",
+    "name": "Tu CRM, ERP y dashboards dentro"
+   },
+   {
+    "time": "288",
+    "name": "42 conexiones: MCP, CLI y API"
+   },
+   {
+    "time": "318",
+    "name": "Información y reglas del cerebro"
+   },
+   {
+    "time": "352",
+    "name": "Apps y paneles de la empresa"
+   },
+   {
+    "time": "386",
+    "name": "Gasto de tokens por tarea"
+   },
+   {
+    "time": "429",
+    "name": "Del MVP al software agéntico"
+   },
+   {
+    "time": null,
+    "name": "¿Sirven las oficinas de agentes IA?"
+   },
+   {
+    "time": "13",
+    "name": "Interfaz bonita vs cerebro agéntico"
+   },
+   {
+    "time": "39",
+    "name": "Agentes con Claude, Codex y DeepSeek"
+   },
+   {
+    "time": "59",
+    "name": "Modelos baratos para tareas simples"
+   },
+   {
+    "time": null,
+    "name": "Washington Week with The Atlantic full episode, Dec. 11, 2026"
+   },
+   {
+    "time": null,
+    "name": "De tus datos a tu IA: qué pasa cuando guardas una nota | Second brain 1/3"
+   },
+   {
+    "time": null,
+    "name": "Curso Gratis: Claude para todos (2027)"
+   },
+   {
+    "time": null,
+    "name": "Todas las Formas de Tener 256GB de VRAM para IA Local (Sin Gastar 11.000 € en un Mac)"
+   },
+   {
+    "time": null,
+    "name": "Cómo usar bien la IA sin ser programador: curso completo desde cero"
+   },
+   {
+    "time": null,
+    "name": "¿Puede Claude sustituirme?"
+   },
+   {
+    "time": null,
+    "name": "Convertí un artifact de Claude en una app de agentes: ¿marketing o utilidad real?"
+   },
+   {
+    "time": null,
+    "name": "Dame 34 Minutos y Te Doy 1000 Horas De Conocimiento Sobre Claude"
+   },
+   {
+    "time": null,
+    "name": "Te Explico los Agentes de IA en 20 minutos (Lo que NADIE Entiende)"
+   },
+   {
+    "time": null,
+    "name": "OpenAI and Anthropic in Trouble: The Truth About Their New Models"
+   },
+   {
+    "time": null,
+    "name": "El fin del Vibe Coding: Crea software robusto con este método"
+   },
+   {
+    "time": null,
+    "name": "TORNEO VEL. RAPIDA - Ro16 - SEBAS vs BARLES - MR.YO vs SORA KUMA - Nacho Fast Speed NFS"
+   },
+   {
+    "time": null,
+    "name": "I Tested Grok Bot vs Claude on 12 Daily Use Cases"
+   },
+   {
+    "time": null,
+    "name": "El vicepresidente de Google DeepMind advierte: No estamos preparados para lo que viene"
+   },
+   {
+    "time": null,
+    "name": "Google Antigravity Explained for Normal People (Full Tutorial)"
+   },
+   {
+    "time": null,
+    "name": "Claude Code: Curso completo desde cero en 3 horas (2026)"
+   },
+   {
+    "time": null,
+    "name": "lo que hace el top 1% con la IA (y tu no)"
+   },
+   {
+    "time": null,
+    "name": "How I cloned Adobe with AI — Brandon Thomas, ArtCraft"
+   },
+   {
+    "time": null,
+    "name": "How AI Agents Actually Work (Every Piece Explained & Built)"
+   },
+   {
+    "time": null,
+    "name": "Stop Building AI Agents. Use This Folder System Instead."
+   }
+  ],
+  "transcript": {
+   "file": "jr6U90XmOc0.json",
+   "segment_count": 314,
+   "duration_s": 937.8,
+   "language": "es",
+   "auto_generated": true
+  }
+ },
+ "mDhEP2ojI_4": {
+  "title": "Claude Code now has its own PHONE 📱 Myth or fact? (Phone Connector)",
+  "author": null,
+  "description": "…...more",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Claude Code con su propio teléfono"
+   },
+   {
+    "time": "17",
+    "name": "¿Necesitas Android Studio?"
+   },
+   {
+    "time": "31",
+    "name": "Un Android en tu escritorio o tu teléfono real"
+   },
+   {
+    "time": "53",
+    "name": "Contraseñas y seguridad"
+   },
+   {
+    "time": "64",
+    "name": "Correo y redes con tu OK"
+   },
+   {
+    "time": "94",
+    "name": "Límites: bancos, teclado y velocidad"
+   },
+   {
+    "time": "119",
+    "name": "Instalación y requisitos"
+   },
+   {
+    "time": null,
+    "name": "Claude Code con su propio teléfono"
+   },
+   {
+    "time": "17",
+    "name": "¿Necesitas Android Studio?"
+   },
+   {
+    "time": "31",
+    "name": "Un Android en tu escritorio o tu teléfono real"
+   },
+   {
+    "time": "53",
+    "name": "Contraseñas y seguridad"
+   },
+   {
+    "time": "64",
+    "name": "Correo y redes con tu OK"
+   },
+   {
+    "time": "94",
+    "name": "Límites: bancos, teclado y velocidad"
+   },
+   {
+    "time": "119",
+    "name": "Instalación y requisitos"
+   },
+   {
+    "time": null,
+    "name": "Claude Code con su propio teléfono"
+   },
+   {
+    "time": "17",
+    "name": "¿Necesitas Android Studio?"
+   },
+   {
+    "time": "31",
+    "name": "Un Android en tu escritorio o tu teléfono real"
+   },
+   {
+    "time": "53",
+    "name": "Contraseñas y seguridad"
+   },
+   {
+    "time": null,
+    "name": "Curso Gratis: Claude para todos (2027)"
+   },
+   {
+    "time": null,
+    "name": "THESE Apps Are SPYING on You — Shut Them Off NOW!"
+   },
+   {
+    "time": null,
+    "name": "A Greater Transformation. By Fabrizio Mejía Madrid"
+   },
+   {
+    "time": null,
+    "name": "AI Agents For Beginners – OpenClaw Case Study"
+   },
+   {
+    "time": null,
+    "name": "I spent 94 hours using Claude for video editing, and it’s crossed the line."
+   },
+   {
+    "time": null,
+    "name": "Curso gratis: Claude para todos (2026)"
+   },
+   {
+    "time": null,
+    "name": "SUPERB SATURDAY STREAM"
+   },
+   {
+    "time": null,
+    "name": "Don't learn AI Agents without Learning these Fundamentals"
+   },
+   {
+    "time": null,
+    "name": "I Replaced My Human Personal Assistant with ChatGPT Dots"
+   },
+   {
+    "time": null,
+    "name": "Ucrania ya tiene sus propios misiles balísticos para atacar a Rusia - @SoloFonseca"
+   },
+   {
+    "time": null,
+    "name": "Claude Code: Curso completo desde cero en 3 horas (2026)"
+   },
+   {
+    "time": null,
+    "name": "Learn all about IP addresses 👽"
+   },
+   {
+    "time": null,
+    "name": "Classic Hanukkah Music 🕯️ Melodies for the Festival of Lights"
+   },
+   {
+    "time": null,
+    "name": "Curso GRATIS: Agentes de IA para todos, desde cero"
+   },
+   {
+    "time": null,
+    "name": "Build Your Own AI Agent Team with Claude Code, OpenCode, and Codex"
+   },
+   {
+    "time": null,
+    "name": "Dame 34 Minutos y Te Doy 1000 Horas De Conocimiento Sobre Claude"
+   },
+   {
+    "time": null,
+    "name": "Class #391: Meet MUSE: The new ARTIFICIAL INTELLIGENCE from META that does tasks for you"
+   },
+   {
+    "time": null,
+    "name": "Why do some people not use Google? You should consider it"
+   },
+   {
+    "time": null,
+    "name": "Master Local AI: Ollama, LM Studio, VS Code, and Claude Code"
+   },
+   {
+    "time": null,
+    "name": "YOU can NOW get ChatGPT on your PHONE!! 📲"
+   }
+  ],
+  "transcript": {
+   "file": "mDhEP2ojI_4.json",
+   "segment_count": 65,
+   "duration_s": 286.5,
+   "language": "es",
+   "auto_generated": true
+  }
+ },
+ "EBX9svjMMPA": {
+  "title": "Al fin se resolvió el problema #1 de Claude (slop IA)",
+  "author": null,
+  "description": "Impeccable, Taste Skill y Hallmark suman más de 300.000 estrellas en GitHub y los tres prometen lo mismo: que lo que hace Claude deje de verse hecho con IA.\n\nTe cuento por qué Claude te entrega siempre la misma página (spoiler: es el promedio), cómo funciona cada repo, qué dice la gente que ya los probó y cuál usaría yo.\n\nNinguno te da el gusto. Te suben el piso, y el gusto lo sigues poniendo TÚ.\n\n👑 Implementa agentes y automatizaciones con IA en Imperio Agéntico 👉 https://www.skool.com/imperio/about\n\n⏱️ CAPÍTULOS\n\n0:00 Por qué todo lo que hace Claude parece hecho con IA\n0:53 Los 3 repos que aparecen por todos lados\n1:18 Impeccable: enseñarle a Claude a hablar de diseño\n2:08 Por qué pasa: el slop es el promedio\n3:13 Taste Skill: parte por tu negocio\n4:19 Gabriel puntuó las 989 páginas de Imperio\n6:00 Cómo se arregla: referencias, no \"hazme una página\"\n6:36 Hallmark: 50 estilos y un agente que revisa\n7:19 Cuál es mejor (nadie se pone de acuerdo)\n8:26 Los probé con el Motor Agéntico\n9:09 El gusto sigue siendo tuyo\n10:30 El ranking y las plantillas, en Imperio\n\n📌 Cuál instalar: si partes de cero, Taste o Hallmark (uno solo, cada uno trae su propia dirección creativa). Si ya tienes algo hecho y se ve raro, Impeccable para revisarlo y pulirlo. Instala 2 o 3, no los 10.\n\n🧪 Mi prueba: a los tres les pedí la app y la presentación del Motor Agéntico (el mismo pedido), y lo mismo a Claude sin nada. La app más rápida fue la de Hallmark, unos 5 minutos. La presentación que más me gustó, la de Impeccable.\n\n🔗 FUENTES (estrellas y vistas al 7 de diciembre de 2026)\n\nImpeccable, de Paul Bakaus: https://impeccable.style\nImpeccable en GitHub: https://github.com/pbakaus/impeccable\nEl detector de AI slop de Impeccable: https://impeccable.style/slop\nTaste Skill: https://www.tasteskill.dev\nTaste Skill en GitHub: https://github.com/Leonxlnx/taste-skill\nHallmark, de Together AI: https://usehallmark.com\nHallmark en GitHub: https://github.com/Nutlope/hallmark\n\n📺 Mira también:\n\nProbé 100+ repos de GitHub para editar videos: https://www.youtube.com/watch?v=n1gtF-TAv0s\n\nNadie patrocina este video y no tengo relación con los creadores de los repos. Los tres son gratis. Gracias a Jordi y a Gabriel de Imperio, que inspiraron este video 🙌\n\n👋 Soy Benja, chileno. Pruebo modelos y herramientas de IA apenas salen y te cuento lo que funciona y lo que no (sin vender humo).\n\n#Claude #ClaudeCode #AISlop",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Por qué todo lo que hace Claude parece hecho con IA"
+   },
+   {
+    "time": "53",
+    "name": "Los 3 repos que aparecen por todos lados"
+   },
+   {
+    "time": "78",
+    "name": "Impeccable: enseñarle a Claude a hablar de diseño"
+   },
+   {
+    "time": "128",
+    "name": "Por qué pasa: el slop es el promedio"
+   },
+   {
+    "time": "193",
+    "name": "Taste Skill: parte por tu negocio"
+   },
+   {
+    "time": "259",
+    "name": "Gabriel puntuó las 989 páginas de Imperio"
+   },
+   {
+    "time": "360",
+    "name": "Cómo se arregla: referencias, no \"hazme una página\""
+   },
+   {
+    "time": "396",
+    "name": "Hallmark: 50 estilos y un agente que revisa"
+   },
+   {
+    "time": null,
+    "name": "Por qué todo lo que hace Claude parece hecho con IA"
+   },
+   {
+    "time": "53",
+    "name": "Los 3 repos que aparecen por todos lados"
+   },
+   {
+    "time": "78",
+    "name": "Impeccable: enseñarle a Claude a hablar de diseño"
+   },
+   {
+    "time": "128",
+    "name": "Por qué pasa: el slop es el promedio"
+   },
+   {
+    "time": "193",
+    "name": "Taste Skill: parte por tu negocio"
+   },
+   {
+    "time": "259",
+    "name": "Gabriel puntuó las 989 páginas de Imperio"
+   },
+   {
+    "time": "360",
+    "name": "Cómo se arregla: referencias, no \"hazme una página\""
+   },
+   {
+    "time": "396",
+    "name": "Hallmark: 50 estilos y un agente que revisa"
+   },
+   {
+    "time": "439",
+    "name": "Cuál es mejor (nadie se pone de acuerdo)"
+   },
+   {
+    "time": "506",
+    "name": "Los probé con el Motor Agéntico"
+   },
+   {
+    "time": "549",
+    "name": "El gusto sigue siendo tuyo"
+   },
+   {
+    "time": "630",
+    "name": "El ranking y las plantillas, en Imperio"
+   },
+   {
+    "time": null,
+    "name": "Por qué todo lo que hace Claude parece hecho con IA"
+   },
+   {
+    "time": "53",
+    "name": "Los 3 repos que aparecen por todos lados"
+   },
+   {
+    "time": "78",
+    "name": "Impeccable: enseñarle a Claude a hablar de diseño"
+   },
+   {
+    "time": "128",
+    "name": "Por qué pasa: el slop es el promedio"
+   },
+   {
+    "time": null,
+    "name": "Claude Duet en 32 minutos (lo que el 95% no entiende)"
+   },
+   {
+    "time": null,
+    "name": "The EASIEST Ways to Make Money With AI in 2027"
+   },
+   {
+    "time": null,
+    "name": "Empezar por el principio"
+   },
+   {
+    "time": null,
+    "name": "Ya no hay conversaciones privadas"
+   },
+   {
+    "time": null,
+    "name": "Dame 34 Minutos y Te Doy 1000 Horas De Conocimiento Sobre Claude"
+   },
+   {
+    "time": null,
+    "name": "Crear anuncios con IA usando Claude Code y Higgsfield (paso a paso)"
+   },
+   {
+    "time": null,
+    "name": "Probé Qwen 4 Sin Censura y Se Siente Ilegal"
+   },
+   {
+    "time": null,
+    "name": "People Are Doing INSANE Things With Claude (16 Real Examples)"
+   },
+   {
+    "time": null,
+    "name": "Dame 24 minutos y te hago peligrosamente productivo"
+   },
+   {
+    "time": null,
+    "name": "Por qué todo el mundo se está pasando a Gemini"
+   },
+   {
+    "time": null,
+    "name": "The Ultimate Beginner’s Guide to Claude AI"
+   },
+   {
+    "time": null,
+    "name": "Por qué el temor cuántico de la criptografía"
+   },
+   {
+    "time": null,
+    "name": "Curso Gratis: Claude para todos (2027)"
+   },
+   {
+    "time": null,
+    "name": "Aprende el 97% del nuevo Claude en 20 minutos"
+   },
+   {
+    "time": null,
+    "name": "Fable 5.2 ahora es el segundo cerebro de TODOS mis agentes"
+   },
+   {
+    "time": null,
+    "name": "Crea una Página Web ANIMADA con IA que no se ve hecha con IA"
+   },
+   {
+    "time": null,
+    "name": "How Smart People Use AI in 2027 (9 Insane Use Cases)"
+   },
+   {
+    "time": null,
+    "name": "Agentes IA en 18 minutos (lo que el 95% no entiende)"
+   },
+   {
+    "time": null,
+    "name": "DOT El Agente De ChatGPT Es Mejor Que Muse?"
+   },
+   {
+    "time": null,
+    "name": "Claude ya no es el mismo: 10 novedades que debes conocer"
+   }
+  ],
+  "transcript": {
+   "file": "EBX9svjMMPA.json",
+   "segment_count": 335,
+   "duration_s": 658.8,
+   "language": "es-419",
+   "auto_generated": false
+  }
+ },
+ "vH1tsgwJDHQ": {
+  "title": "10 Cool GitHub Repos You'll Actually Use (No, Seriously)",
+  "author": null,
+  "description": "👉 Try SerpApi for free with 250 search credits: https://serpapi.com/novanov26 \nThe first 50 viewers to sign up through my link will receive an additional 1,000 credits for free!\n\n\nThis video was sponsored by SerpApi\n\n\n🔗 All GitHub Repositories & Tools\n1. LLMLingua – Compress Your Prompts\nGitHub: https://github.com/microsoft/LLMLingua\nWebsite: https://www.llmlingua.com/\n\n2. Repomix – Pack Your Entire Codebase for AI\nGitHub: https://github.com/yamadashy/repomix\nWebsite: https://repomix.com/\n\n3. MarkItDown – Convert Documents to Markdown\nGitHub: https://github.com/microsoft/markitdown\nWebsite: https://markitdown.online/\n\n4. Browser Use – Let AI Control Your Browser\nGitHub: https://github.com/browser-use/browser-use\nWebsite: https://browser-use.com/\n\n5. Awesome MCP Servers – Discover MCP Integrations\nGitHub: https://github.com/punkpeye/awesome-mcp-servers\nWebsite: https://glama.ai/mcp/servers\n\n6. Awesome Self-Hosted – Free Open-Source Alternatives\nGitHub: https://github.com/awesome-selfhosted/awesome-selfhosted\nWebsite: https://awesome-selfhosted.net/\n\n7. llama.cpp – Run AI Models Locally\nGitHub: https://github.com/ggml-org/llama.cpp\nWebsite: https://llama-cpp.com/\n\n8. REA (Reverse Engineer Anything) – AI-Powered Reverse Engineering\nGitHub: https://github.com/morluto/rea\nWebsite: https://rea.tools/\n\n9. Caveman – Make AI Responses Shorter\nGitHub: https://github.com/juliusbrussee/caveman\nWebsite: https://caveman.so/\n\n9.1 TokenSave:\nGitHub: https://github.com/aovestdipaperino/tokensave\n\n10. Awesome – Discover Curated Open-Source Resources\nGitHub: https://github.com/sindresorhus/awesome\nWebsite: https://www.context-awesome.com/browse\n\n⭐ If you find these projects useful, consider giving their creators a star on GitHub!\n\n💬 Join our Discord Community:\nhttps://discord.gg/wvwtHx3hCV\n\n🟢 Checkout NovaLabs!\nhttps://www.youtube.com/@UCepk5FnJ6HksWGSQALAj2ng \n\n✉️ Business Inquiries:\nnovadesignscontact@gmail.com\n\n🛠️ Tools Used:\nVS Code\nPexels (Videos)\nEpidemic Sounds (Sound Effects & Music):\nhttps://share.epidemicsound.com/e27yyn\nGIPHY (GIFs)\nFlaticon (Icons)\nCodeSlides (Code Animations)\n\n#github #serpapi #webdevelopment #ai #rea #llm",
+  "chapters": [
+   {
+    "time": null,
+    "name": "I Tried 100+ Github Repos for Claude. These 6 Are the Best"
+   },
+   {
+    "time": null,
+    "name": "The Only GitHub Guide You’ll Ever Need"
+   },
+   {
+    "time": null,
+    "name": "I Had Claude Opus 5.5 Build a Mobile App, Website and Motion Graphics Video (Shocking Results!)"
+   },
+   {
+    "time": null,
+    "name": "Best Free GitHub Repos for Non-Coders"
+   },
+   {
+    "time": null,
+    "name": "12 Insane GitHub Repos Blowing Up Right Now (i wish someone showed me these sooner)"
+   },
+   {
+    "time": null,
+    "name": "HARU-4B - Live Voice AI You Can Run Locally"
+   },
+   {
+    "time": null,
+    "name": "Google Just Shocked the Entire AI Industry With Latest Announcement!"
+   },
+   {
+    "time": null,
+    "name": "7 AI GitHub repos blowing up right now (all FREE)"
+   },
+   {
+    "time": null,
+    "name": "People Are Using Google Antigravity For WILD Things"
+   },
+   {
+    "time": null,
+    "name": "Open Source + AI is Creating Millionaires"
+   },
+   {
+    "time": null,
+    "name": "Adobe Is (Finally) Paying for Its Subscription Traps... [NO AI]"
+   },
+   {
+    "time": null,
+    "name": "This 22 MB AI Can See Everything! (Mirage)"
+   },
+   {
+    "time": null,
+    "name": "9 GitHub Repos Blowing Up Right Now (I Tested Every One)"
+   },
+   {
+    "time": null,
+    "name": "8 Free Websites That Feel Illegal to Know"
+   },
+   {
+    "time": null,
+    "name": "The ONLY Grok Bot Tutorial You Need (Beginner to Genius)"
+   },
+   {
+    "time": null,
+    "name": "Top 10 Self-Hosting Tools for Local Home Servers (FREE)"
+   },
+   {
+    "time": null,
+    "name": "Claude Said No... So I Tried 14 Uncensored AI Models"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4 + Hermes Agent 1.0 is INSANE (Why I Dropped Claude Code)"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4, but 100% uncensored... it's insane"
+   },
+   {
+    "time": null,
+    "name": "NemesIIS (CVE-2026-142748): Everything You Need to Know"
+   }
+  ],
+  "transcript": {
+   "file": "vH1tsgwJDHQ.json",
+   "segment_count": 358,
+   "duration_s": 1247.9,
+   "language": "de",
+   "auto_generated": true
+  }
+ },
+ "yOmwimU025Y": {
+  "title": "Claude made my phone feel like NEW and AD-FREE 🤯",
+  "author": null,
+  "description": "…...more",
+  "chapters": [
+   {
+    "time": null,
+    "name": "He arreglado el sistema de Xiaomi"
+   },
+   {
+    "time": "69",
+    "name": "Un buscador al estilo del iPhone"
+   },
+   {
+    "time": "111",
+    "name": "Creo la app lupa con Claude"
+   },
+   {
+    "time": "225",
+    "name": "El modo escritorio roto de Xiaomi"
+   },
+   {
+    "time": "291",
+    "name": "Reparo el modo escritorio con IA"
+   },
+   {
+    "time": "395",
+    "name": "Fondo, multiventana y resultado"
+   },
+   {
+    "time": "510",
+    "name": "Script para quitar la telemetría"
+   },
+   {
+    "time": "602",
+    "name": "Fuera bloatware y deshacer cambios"
+   },
+   {
+    "time": null,
+    "name": "He arreglado el sistema de Xiaomi"
+   },
+   {
+    "time": "69",
+    "name": "Un buscador al estilo del iPhone"
+   },
+   {
+    "time": "111",
+    "name": "Creo la app lupa con Claude"
+   },
+   {
+    "time": "225",
+    "name": "El modo escritorio roto de Xiaomi"
+   },
+   {
+    "time": "291",
+    "name": "Reparo el modo escritorio con IA"
+   },
+   {
+    "time": "395",
+    "name": "Fondo, multiventana y resultado"
+   },
+   {
+    "time": "510",
+    "name": "Script para quitar la telemetría"
+   },
+   {
+    "time": "602",
+    "name": "Fuera bloatware y deshacer cambios"
+   },
+   {
+    "time": null,
+    "name": "He arreglado el sistema de Xiaomi"
+   },
+   {
+    "time": "69",
+    "name": "Un buscador al estilo del iPhone"
+   },
+   {
+    "time": "111",
+    "name": "Creo la app lupa con Claude"
+   },
+   {
+    "time": "225",
+    "name": "El modo escritorio roto de Xiaomi"
+   },
+   {
+    "time": null,
+    "name": "Master 97% of the New Claude in 20 Minutes"
+   },
+   {
+    "time": null,
+    "name": "I Tried Muse, the New SUPER App from Mark Zuckerberg and Facebook"
+   },
+   {
+    "time": null,
+    "name": "Android se cierra | Disperso"
+   },
+   {
+    "time": null,
+    "name": "Xiaomi 18 Pro Max vs. iPhone 18 Pro Max 🆚 Which One to Choose?"
+   },
+   {
+    "time": null,
+    "name": "Alarm bells in Europe: France in recession and Germany buying from China. Who sold us out?"
+   },
+   {
+    "time": null,
+    "name": "Claude Code con IA GRATIS: Tokens de hasta 27 cuentas de Claude Pro en 1 (FreeLLMAPI)"
+   },
+   {
+    "time": null,
+    "name": "I Pay for ChatGPT, Gemini, and Claude: Which One I Recommend"
+   },
+   {
+    "time": null,
+    "name": "Create your first AI AGENT in 15 minutes (no coding)"
+   },
+   {
+    "time": null,
+    "name": "Unluckiest Parking Spot Ever"
+   },
+   {
+    "time": null,
+    "name": "167 years without an answer: how the Riemann Hypothesis fell"
+   },
+   {
+    "time": null,
+    "name": "Is Motorola... Back?"
+   },
+   {
+    "time": null,
+    "name": "Gemini on Your Phone from Scratch: 12 Uses That Make Life Easier"
+   },
+   {
+    "time": null,
+    "name": "Google and Apple are SCARED of AI-powered apps 😱"
+   },
+   {
+    "time": null,
+    "name": "I Used ONLY Apple for 1 Month After 15 Years on Samsung"
+   },
+   {
+    "time": null,
+    "name": "All Hidden iPhone App Features Explained"
+   },
+   {
+    "time": null,
+    "name": "Android 17 sucks. So I put Linux on a phone."
+   },
+   {
+    "time": null,
+    "name": "What the Heck Just Happened?"
+   },
+   {
+    "time": null,
+    "name": "AI NEWS: Anthropic discovers J-Space, the AI subconscious?"
+   },
+   {
+    "time": null,
+    "name": "The entire internet is talking about this browser (try it out)"
+   },
+   {
+    "time": null,
+    "name": "From iPhone OS 1 to iOS 27: The Entire Evolution Explained"
+   }
+  ],
+  "transcript": {
+   "file": "yOmwimU025Y.json",
+   "segment_count": 388,
+   "duration_s": 699.7,
+   "language": "es",
+   "auto_generated": false
+  }
+ },
+ "VnbMVutqiFA": {
+  "title": "10 EXCLUSIVE Android APPS You'll Only Find on GITHUB (Vol. 3)",
+  "author": null,
+  "description": "We're back on GitHub! In today's video, we're taking a look at some of the most interesting Android apps you can find on GitHub. Not on the Play Store, not on F-Droid, not anywhere else! All of these apps are free and open source. If you're interested in any of them, here are the official links:…more",
+  "chapters": [
+   {
+    "time": null,
+    "name": "Intro"
+   },
+   {
+    "time": "18",
+    "name": "CleanYourTV"
+   },
+   {
+    "time": "76",
+    "name": "Tellyscope y alternativas"
+   },
+   {
+    "time": "130",
+    "name": "CallVault"
+   },
+   {
+    "time": "179",
+    "name": "Hush"
+   },
+   {
+    "time": "227",
+    "name": "Tessera"
+   },
+   {
+    "time": "280",
+    "name": "Un breve mensaje"
+   },
+   {
+    "time": "294",
+    "name": "TextGrab"
+   },
+   {
+    "time": null,
+    "name": "Intro"
+   },
+   {
+    "time": "18",
+    "name": "CleanYourTV"
+   },
+   {
+    "time": "76",
+    "name": "Tellyscope y alternativas"
+   },
+   {
+    "time": "130",
+    "name": "CallVault"
+   },
+   {
+    "time": "179",
+    "name": "Hush"
+   },
+   {
+    "time": "227",
+    "name": "Tessera"
+   },
+   {
+    "time": "280",
+    "name": "Un breve mensaje"
+   },
+   {
+    "time": "294",
+    "name": "TextGrab"
+   },
+   {
+    "time": "341",
+    "name": "PairFree"
+   },
+   {
+    "time": "390",
+    "name": "Awesome Temporary Root"
+   },
+   {
+    "time": "440",
+    "name": "Suflyor"
+   },
+   {
+    "time": "494",
+    "name": "HomeDroid"
+   },
+   {
+    "time": "553",
+    "name": "Easter Egg!"
+   },
+   {
+    "time": null,
+    "name": "Intro"
+   },
+   {
+    "time": "18",
+    "name": "CleanYourTV"
+   },
+   {
+    "time": "76",
+    "name": "Tellyscope y alternativas"
+   },
+   {
+    "time": "130",
+    "name": "CallVault"
+   },
+   {
+    "time": null,
+    "name": "Todas las Apps Gratuitas Realmente Útiles Explicadas (Partes 1-4)"
+   },
+   {
+    "time": null,
+    "name": "Ucrania ya tiene sus propios misiles balísticos para atacar a Rusia - @SoloFonseca"
+   },
+   {
+    "time": null,
+    "name": "What Happens If AI Breaks the Math Behind Bitcoin?"
+   },
+   {
+    "time": null,
+    "name": "What the Heck Just Happened?"
+   },
+   {
+    "time": null,
+    "name": "How I Turn Job-Site Photos Into Viral AI Reels (Full Free Tutorial)"
+   },
+   {
+    "time": null,
+    "name": "The entire internet is talking about this browser (try it out)"
+   },
+   {
+    "time": null,
+    "name": "The 15 Best APPS to Watch FREE TV ONLINE (Legally)"
+   },
+   {
+    "time": null,
+    "name": "Paint Tool SAI Ver.2 on Androind (unofficial project, bring your SYSTEMAX license)"
+   },
+   {
+    "time": null,
+    "name": "Did AOC Make the Right Call? | The Coffee Klatch with Robert Reich (12/12/26)"
+   },
+   {
+    "time": null,
+    "name": "Top 15 Best Android Apps - December 2026!"
+   },
+   {
+    "time": null,
+    "name": "The New Android 17 PC OS Is Surprisingly Good!"
+   },
+   {
+    "time": null,
+    "name": "Android 17 sucks. So I put Linux on a phone."
+   },
+   {
+    "time": null,
+    "name": "Es el CRISTIANISMO LA RELIGIÓN VERDADERA Carlos Sierra vs Juan José Henao moderación Ateo Digital"
+   },
+   {
+    "time": null,
+    "name": "The iPhone Duo Has a New Problem"
+   },
+   {
+    "time": null,
+    "name": "The Most SPOILED Kids!"
+   },
+   {
+    "time": null,
+    "name": "Probé CRAFT ANYTHING y entiendo por qué asusta a las EMPRESAS"
+   },
+   {
+    "time": null,
+    "name": "More Gadgets for People Who Don’t Trust Big Tech"
+   },
+   {
+    "time": null,
+    "name": "Trump VANISHES to Avoid Signing Epstein Files Transparency Act II and Support Katie Phang’s Lawsuit!"
+   },
+   {
+    "time": null,
+    "name": "YouTube Just Killed Cord Cutting"
+   },
+   {
+    "time": null,
+    "name": "Why I Bought 7 Old Echo Dots"
+   }
+  ],
+  "transcript": {
+   "file": "VnbMVutqiFA.json",
+   "segment_count": 234,
+   "duration_s": 1139.5,
+   "language": "ar",
+   "auto_generated": true
+  }
+ },
+ "XkRKOwDfSZE": {
+  "title": "This 22 MB AI Can See Everything! (Mirage)",
+  "author": null,
+  "description": "Final thoughts…...more",
+  "chapters": [
+   {
+    "time": null,
+    "name": "A 22 MB model that sees everything"
+   },
+   {
+    "time": "32",
+    "name": "Meet Mirage by Cactus Compute"
+   },
+   {
+    "time": "62",
+    "name": "What Mirage can do"
+   },
+   {
+    "time": "112",
+    "name": "Forms: structured answers"
+   },
+   {
+    "time": "144",
+    "name": "Inside the image encoder"
+   },
+   {
+    "time": "170",
+    "name": "HConvGLU: 8x fewer weights"
+   },
+   {
+    "time": "200",
+    "name": "Detection, masks and OCR heads"
+   },
+   {
+    "time": "236",
+    "name": "2-bit quantization"
+   },
+   {
+    "time": null,
+    "name": "A 22 MB model that sees everything"
+   },
+   {
+    "time": "32",
+    "name": "Meet Mirage by Cactus Compute"
+   },
+   {
+    "time": "62",
+    "name": "What Mirage can do"
+   },
+   {
+    "time": "112",
+    "name": "Forms: structured answers"
+   },
+   {
+    "time": "144",
+    "name": "Inside the image encoder"
+   },
+   {
+    "time": "170",
+    "name": "HConvGLU: 8x fewer weights"
+   },
+   {
+    "time": "200",
+    "name": "Detection, masks and OCR heads"
+   },
+   {
+    "time": "236",
+    "name": "2-bit quantization"
+   },
+   {
+    "time": "264",
+    "name": "One model instead of four"
+   },
+   {
+    "time": "293",
+    "name": "Mirage vs YOLO"
+   },
+   {
+    "time": "343",
+    "name": "My Mirage test app"
+   },
+   {
+    "time": "360",
+    "name": "Live webcam test"
+   },
+   {
+    "time": "409",
+    "name": "What it got wrong"
+   },
+   {
+    "time": "465",
+    "name": "Testing the forms"
+   },
+   {
+    "time": "527",
+    "name": "My verdict"
+   },
+   {
+    "time": "553",
+    "name": "Missing benchmarks and caveats"
+   },
+   {
+    "time": "605",
+    "name": "Final thoughts"
+   },
+   {
+    "time": null,
+    "name": "A 22 MB model that sees everything"
+   },
+   {
+    "time": "32",
+    "name": "Meet Mirage by Cactus Compute"
+   },
+   {
+    "time": "62",
+    "name": "What Mirage can do"
+   },
+   {
+    "time": "112",
+    "name": "Forms: structured answers"
+   },
+   {
+    "time": null,
+    "name": "You've never seen a 3d printer like this one"
+   },
+   {
+    "time": null,
+    "name": "NASAs Insane Rules for Code That Can't Crash"
+   },
+   {
+    "time": null,
+    "name": "This Tiny Server Board is Wild..."
+   },
+   {
+    "time": null,
+    "name": "Unlimited SVG - Every Line is Code"
+   },
+   {
+    "time": null,
+    "name": "Docker Image BEST Practices - From 1.1GB to 8MB"
+   },
+   {
+    "time": null,
+    "name": "Qwen 4, but 100% uncensored... it's insane"
+   },
+   {
+    "time": null,
+    "name": "I Checked 48 YouTube Growth Videos So You Don't Have To"
+   },
+   {
+    "time": null,
+    "name": "Stealth is so much weirder than I thought..."
+   },
+   {
+    "time": null,
+    "name": "Why Local AI on Mac Suddenly Works: 16GB, 64GB & 256GB Explained"
+   },
+   {
+    "time": null,
+    "name": "Europe Cuts USA Off FOREVER - Fed DEFIES Trump, Wall Street WORST Day of 2026"
+   },
+   {
+    "time": null,
+    "name": "AI Just Unlocked My Nvidia GPU (in Rust)"
+   },
+   {
+    "time": null,
+    "name": "Why Everyone Will Switch to Nvidia"
+   },
+   {
+    "time": null,
+    "name": "Local AI Explained: The Full Beginner Course (Master In 25 Minutes)"
+   },
+   {
+    "time": null,
+    "name": "The GitHub Issues That Will Never Be Closed..."
+   },
+   {
+    "time": null,
+    "name": "I Ran the Uncensored Qwen 4. It Feels Illegal"
+   },
+   {
+    "time": null,
+    "name": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)"
+   },
+   {
+    "time": null,
+    "name": "We are not ready for this..."
+   },
+   {
+    "time": null,
+    "name": "It Turns Out Layoffs Have Consequences"
+   },
+   {
+    "time": null,
+    "name": "Why the Internet is Dying."
+   },
+   {
+    "time": null,
+    "name": "Claude Projects Are INSANE When You Set Them Up Right"
+   }
+  ],
+  "transcript": {
+   "file": "XkRKOwDfSZE.json",
+   "segment_count": 275,
+   "duration_s": 1259.0,
+   "language": "en",
+   "auto_generated": true
+  }
+ }
+}

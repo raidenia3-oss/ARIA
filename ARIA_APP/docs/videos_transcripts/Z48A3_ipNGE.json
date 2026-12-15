@@ -1,0 +1,1379 @@
+{
+  "success": true,
+  "video_id": "Z48A3_ipNGE",
+  "language": "de",
+  "auto_generated": true,
+  "segment_count": 274,
+  "segments": [
+    {
+      "start": 0.412,
+      "duration": 3.607,
+      "text": "Jedes Jahr werden Millionen von"
+    },
+    {
+      "start": 1.993,
+      "duration": 3.753,
+      "text": "einwandfrei funktionierenden Smartphones"
+    },
+    {
+      "start": 4.019,
+      "duration": 3.554,
+      "text": "in die Obsoleszenz getrieben. Die"
+    },
+    {
+      "start": 5.746,
+      "duration": 4.049,
+      "text": "Hardware selbst ist in Ordnung. Die"
+    },
+    {
+      "start": 7.573,
+      "duration": 4.011,
+      "text": "Bildschirme sind scharf, die Prozessoren"
+    },
+    {
+      "start": 9.795,
+      "duration": 3.956,
+      "text": "leistungsfähig, aber sobald der"
+    },
+    {
+      "start": 11.584,
+      "duration": 4.173,
+      "text": "Hersteller keine Sicherheitspatches und"
+    },
+    {
+      "start": 13.751,
+      "duration": 5.459,
+      "text": "Betriebssystem-Updates mehr liefert,"
+    },
+    {
+      "start": 15.757,
+      "duration": 5.628,
+      "text": "wird die Nutzung des Geräts zum Risiko."
+    },
+    {
+      "start": 19.21,
+      "duration": 4.373,
+      "text": "Seit Jahren ist die Lösung der Community"
+    },
+    {
+      "start": 21.385,
+      "duration": 3.94,
+      "text": "dafür Custom-ROMs. Doch traditionell"
+    },
+    {
+      "start": 23.583,
+      "duration": 3.082,
+      "text": "legen diese Projekte einfach eine neue"
+    },
+    {
+      "start": 25.325,
+      "duration": 2.724,
+      "text": "Benutzeroberfläche über den"
+    },
+    {
+      "start": 26.665,
+      "duration": 4.054,
+      "text": "ursprünglichen, eingefrorenen"
+    },
+    {
+      "start": 28.049,
+      "duration": 4.519,
+      "text": "Android-Kernel des Telefons."
+    },
+    {
+      "start": 30.719,
+      "duration": 3.652,
+      "text": "Das lässt das Telefon zwar neu aussehen"
+    },
+    {
+      "start": 32.568,
+      "duration": 3.886,
+      "text": ", aber das zugrunde liegende Fundament"
+    },
+    {
+      "start": 34.371,
+      "duration": 3.774,
+      "text": "bleibt veraltet und anfällig. Cheap OS"
+    },
+    {
+      "start": 36.454,
+      "duration": 3.894,
+      "text": "verfolgt einen radikal anderen Ansatz,"
+    },
+    {
+      "start": 38.145,
+      "duration": 3.971,
+      "text": "um diese Geräte wiederzubeleben."
+    },
+    {
+      "start": 40.348,
+      "duration": 3.132,
+      "text": "Anstatt nur die Oberfläche neu zu"
+    },
+    {
+      "start": 42.116,
+      "duration": 3.385,
+      "text": "gestalten, verwirft dieses"
+    },
+    {
+      "start": 43.48,
+      "duration": 3.587,
+      "text": "Open-Source-Projekt den ursprünglichen"
+    },
+    {
+      "start": 45.501,
+      "duration": 3.652,
+      "text": "Android-Kernel des Herstellers"
+    },
+    {
+      "start": 47.067,
+      "duration": 4.081,
+      "text": "vollständig. Sehen Sie, wie der starre"
+    },
+    {
+      "start": 49.153,
+      "duration": 3.887,
+      "text": "Android-Kernel des Herstellers aus dem"
+    },
+    {
+      "start": 51.148,
+      "duration": 3.017,
+      "text": "System-Stack extrahiert und komplett"
+    },
+    {
+      "start": 53.04,
+      "duration": 3.937,
+      "text": "durch einen modularen"
+    },
+    {
+      "start": 54.165,
+      "duration": 4.483,
+      "text": "Mainline-Linux-Block ersetzt wird."
+    },
+    {
+      "start": 56.977,
+      "duration": 3.432,
+      "text": "Durch die Nutzung von Mainline-Linux"
+    },
+    {
+      "start": 58.648,
+      "duration": 3.658,
+      "text": "entkommt das Smartphone dem veralteten"
+    },
+    {
+      "start": 60.409,
+      "duration": 3.613,
+      "text": "Update-Zyklus des Herstellers und erhält"
+    },
+    {
+      "start": 62.306,
+      "duration": 3.568,
+      "text": "kontinuierliche System-Updates direkt"
+    },
+    {
+      "start": 64.022,
+      "duration": 3.877,
+      "text": "von der Open-Source-Community, genau wie"
+    },
+    {
+      "start": 65.874,
+      "duration": 3.77,
+      "text": "ein Desktop-Computer."
+    },
+    {
+      "start": 67.899,
+      "duration": 3.86,
+      "text": "Um eine echte Langlebigkeit für"
+    },
+    {
+      "start": 69.644,
+      "duration": 4.019,
+      "text": "aufgegebene Hardware zu erreichen, muss"
+    },
+    {
+      "start": 71.759,
+      "duration": 3.995,
+      "text": "man das Kernfundament freilegen und"
+    },
+    {
+      "start": 73.663,
+      "duration": 4.157,
+      "text": "ersetzen. Ein frischer Anstrich reicht"
+    },
+    {
+      "start": 75.754,
+      "duration": 3.535,
+      "text": "nicht aus, wenn die Dielen verrotten."
+    },
+    {
+      "start": 77.82,
+      "duration": 3.305,
+      "text": "Das Erreichen dieses Fundaments"
+    },
+    {
+      "start": 79.289,
+      "duration": 3.981,
+      "text": "erfordert jedoch die Überwindung einer"
+    },
+    {
+      "start": 81.125,
+      "duration": 3.701,
+      "text": "massiven Hürde."
+    },
+    {
+      "start": 83.27,
+      "duration": 3.501,
+      "text": "Das Erreichen dieses Fundaments"
+    },
+    {
+      "start": 84.826,
+      "duration": 4.118,
+      "text": "erfordert jedoch die Überwindung einer"
+    },
+    {
+      "start": 86.771,
+      "duration": 4.062,
+      "text": "massiven Hürde. Um diese experimentelle"
+    },
+    {
+      "start": 88.944,
+      "duration": 3.399,
+      "text": "Software zu installieren, muss der"
+    },
+    {
+      "start": 90.833,
+      "duration": 3.021,
+      "text": "Bootloader des Geräts, das"
+    },
+    {
+      "start": 92.343,
+      "duration": 3.507,
+      "text": "Low-Level-Programm, das das"
+    },
+    {
+      "start": 93.854,
+      "duration": 3.835,
+      "text": "Betriebssystem startet, vollständig"
+    },
+    {
+      "start": 95.85,
+      "duration": 3.589,
+      "text": "entsperrt werden."
+    },
+    {
+      "start": 97.689,
+      "duration": 3.4,
+      "text": "Das Öffnen des Bootloaders bricht"
+    },
+    {
+      "start": 99.439,
+      "duration": 3.6,
+      "text": "unwiderruflich den verifizierten"
+    },
+    {
+      "start": 101.089,
+      "duration": 3.95,
+      "text": "Bootvorgang des Herstellers und umgeht"
+    },
+    {
+      "start": 103.039,
+      "duration": 3.939,
+      "text": "dauerhaft die physische Sicherheitskette"
+    },
+    {
+      "start": 105.039,
+      "duration": 3.736,
+      "text": ". Da Mainline-Linux nicht auf ältere"
+    },
+    {
+      "start": 106.978,
+      "duration": 3.73,
+      "text": "Hardware-Sicherheitschips zugreifen kann"
+    },
+    {
+      "start": 108.775,
+      "duration": 3.686,
+      "text": ", verlässt sich Cheap OS vollständig auf"
+    },
+    {
+      "start": 110.708,
+      "duration": 3.371,
+      "text": "Schutzmaßnahmen auf Softwareebene und"
+    },
+    {
+      "start": 112.461,
+      "duration": 3.371,
+      "text": "ersetzt Hardwaresperren durch einen"
+    },
+    {
+      "start": 114.079,
+      "duration": 3.461,
+      "text": "verschlüsselten Berechtigungs-Tresor,"
+    },
+    {
+      "start": 115.832,
+      "duration": 3.263,
+      "text": "der durch eine digitale PIN gesichert"
+    },
+    {
+      "start": 117.54,
+      "duration": 3.718,
+      "text": "ist."
+    },
+    {
+      "start": 119.095,
+      "duration": 4.221,
+      "text": "Die Wiederbelebung dieser Geräte ist ein"
+    },
+    {
+      "start": 121.258,
+      "duration": 3.875,
+      "text": "kalkulierter Kompromiss. Sie tauschen"
+    },
+    {
+      "start": 123.316,
+      "duration": 3.901,
+      "text": "undurchdringliche, aber dauerhaft"
+    },
+    {
+      "start": 125.133,
+      "duration": 3.419,
+      "text": "veraltete Herstellersperren gegen eine"
+    },
+    {
+      "start": 127.217,
+      "duration": 4.035,
+      "text": "aktive, streng geprüfte"
+    },
+    {
+      "start": 128.552,
+      "duration": 4.565,
+      "text": "Software-Verteidigung ein."
+    },
+    {
+      "start": 131.252,
+      "duration": 3.3,
+      "text": "Sobald das Gerät entsperrt ist, steht"
+    },
+    {
+      "start": 133.117,
+      "duration": 3.497,
+      "text": "das Projekt vor einer enormen"
+    },
+    {
+      "start": 134.552,
+      "duration": 4.01,
+      "text": "technischen Herausforderung. Wie zwingt"
+    },
+    {
+      "start": 136.614,
+      "duration": 3.658,
+      "text": "man ein einziges modernes Betriebssystem"
+    },
+    {
+      "start": 138.562,
+      "duration": 3.515,
+      "text": "dazu, reibungslos auf Dutzenden von"
+    },
+    {
+      "start": 140.272,
+      "duration": 3.61,
+      "text": "völlig unterschiedlichen, zehn Jahre"
+    },
+    {
+      "start": 142.077,
+      "duration": 3.372,
+      "text": "alten Chipsätzen zu laufen, ohne den"
+    },
+    {
+      "start": 143.882,
+      "duration": 3.25,
+      "text": "Code in ein verworrenes Chaos zu"
+    },
+    {
+      "start": 145.449,
+      "duration": 3.518,
+      "text": "verwandeln?"
+    },
+    {
+      "start": 147.132,
+      "duration": 3.763,
+      "text": "Wenn man sich diese Verzeichnisstruktur"
+    },
+    {
+      "start": 148.967,
+      "duration": 4.107,
+      "text": "ansieht, erkennt man die Lösung für die"
+    },
+    {
+      "start": 150.895,
+      "duration": 3.683,
+      "text": "untere Ebene. Jeder Ordner fungiert als"
+    },
+    {
+      "start": 153.074,
+      "duration": 2.867,
+      "text": "isolierter Bereich, der nur die"
+    },
+    {
+      "start": 154.578,
+      "duration": 2.726,
+      "text": "spezifischen Kernel-Patches,"
+    },
+    {
+      "start": 155.941,
+      "duration": 3.196,
+      "text": "Hardware-Konfigurationen und"
+    },
+    {
+      "start": 157.304,
+      "duration": 3.713,
+      "text": "Audio-Routing-Daten enthält, die für"
+    },
+    {
+      "start": 159.137,
+      "duration": 3.335,
+      "text": "genau dieses Telefonmodell erforderlich"
+    },
+    {
+      "start": 161.017,
+      "duration": 3.04,
+      "text": "sind."
+    },
+    {
+      "start": 162.472,
+      "duration": 3.254,
+      "text": "Die absolute Regel dieser Architektur"
+    },
+    {
+      "start": 164.057,
+      "duration": 3.004,
+      "text": "ist, dass die Community-Maintainer zwar"
+    },
+    {
+      "start": 165.726,
+      "duration": 2.879,
+      "text": "die volle Kontrolle über ihren"
+    },
+    {
+      "start": 167.061,
+      "duration": 3.088,
+      "text": "spezifischen Geräteordner haben, es"
+    },
+    {
+      "start": 168.605,
+      "duration": 2.837,
+      "text": "ihnen aber streng untersagt ist, den"
+    },
+    {
+      "start": 170.149,
+      "duration": 3.783,
+      "text": "darüber liegenden gemeinsamen"
+    },
+    {
+      "start": 171.442,
+      "duration": 4.837,
+      "text": "Benutzeroberflächen-Code zu verändern."
+    },
+    {
+      "start": 173.932,
+      "duration": 5.0,
+      "text": "Diese bewusste Isolierung hält das"
+    },
+    {
+      "start": 176.279,
+      "duration": 4.507,
+      "text": "Kernbetriebssystem vollkommen sauber."
+    },
+    {
+      "start": 178.932,
+      "duration": 3.477,
+      "text": "Sie verhindert, dass das Projekt in den"
+    },
+    {
+      "start": 180.786,
+      "duration": 2.782,
+      "text": "fragmentierten Code abrutscht, der"
+    },
+    {
+      "start": 182.409,
+      "duration": 3.983,
+      "text": "letztendlich die meisten"
+    },
+    {
+      "start": 183.568,
+      "duration": 4.424,
+      "text": "Custom-ROM-Bemühungen erstickt."
+    },
+    {
+      "start": 186.392,
+      "duration": 3.36,
+      "text": "Völlig losgelöst von dieser"
+    },
+    {
+      "start": 187.992,
+      "duration": 4.186,
+      "text": "Hardware-Ebene befindet sich das"
+    },
+    {
+      "start": 189.752,
+      "duration": 4.388,
+      "text": "Nutzererlebnis. Chapic OS verwendet eine"
+    },
+    {
+      "start": 192.178,
+      "duration": 3.924,
+      "text": "einheitliche Shell, die komplett in der"
+    },
+    {
+      "start": 194.14,
+      "duration": 3.776,
+      "text": "Programmiersprache Rust neu geschrieben"
+    },
+    {
+      "start": 196.102,
+      "duration": 4.254,
+      "text": "wurde und das Slint-Toolkit für die"
+    },
+    {
+      "start": 197.916,
+      "duration": 4.262,
+      "text": "Benutzeroberfläche nutzt."
+    },
+    {
+      "start": 200.356,
+      "duration": 4.576,
+      "text": "Die Oberfläche ist als ruhige,"
+    },
+    {
+      "start": 202.178,
+      "duration": 4.689,
+      "text": "minimalistische Umgebung konzipiert."
+    },
+    {
+      "start": 204.932,
+      "duration": 3.672,
+      "text": "Sie bietet einen speziellen Detox-Modus"
+    },
+    {
+      "start": 206.867,
+      "duration": 3.771,
+      "text": ", der den Startbildschirm auf eine"
+    },
+    {
+      "start": 208.604,
+      "duration": 3.87,
+      "text": "einfache Uhr und einige zugelassene Apps"
+    },
+    {
+      "start": 210.638,
+      "duration": 3.771,
+      "text": "reduziert, ergänzt durch eine Suite"
+    },
+    {
+      "start": 212.474,
+      "duration": 4.518,
+      "text": "nativer Anwendungen wie Karten, E-Mail"
+    },
+    {
+      "start": 214.409,
+      "duration": 4.337,
+      "text": "und einen Webbrowser."
+    },
+    {
+      "start": 216.992,
+      "duration": 3.648,
+      "text": "Was diese Shell jedoch bemerkenswert"
+    },
+    {
+      "start": 218.746,
+      "duration": 4.174,
+      "text": "macht, ist ihr Speicherverbrauch. Sie"
+    },
+    {
+      "start": 220.64,
+      "duration": 4.674,
+      "text": "ist so konzipiert, dass sie einwandfrei"
+    },
+    {
+      "start": 222.92,
+      "duration": 4.027,
+      "text": "auf Geräten mit nur 1 Gigabyte RAM läuft"
+    },
+    {
+      "start": 225.314,
+      "duration": 2.759,
+      "text": ". Um das zu erreichen, haben die"
+    },
+    {
+      "start": 226.947,
+      "duration": 2.628,
+      "text": "Entwickler den externen"
+    },
+    {
+      "start": 228.073,
+      "duration": 3.779,
+      "text": "Desktop-Compositor vollständig"
+    },
+    {
+      "start": 229.575,
+      "duration": 4.084,
+      "text": "eliminiert."
+    },
+    {
+      "start": 231.852,
+      "duration": 3.66,
+      "text": "Beachten Sie, wie die Oberflächendaten"
+    },
+    {
+      "start": 233.659,
+      "duration": 3.616,
+      "text": "den speicherintensiven Compositor-Knoten"
+    },
+    {
+      "start": 235.512,
+      "duration": 3.844,
+      "text": "umgehen und direkt in den Linux Direct"
+    },
+    {
+      "start": 237.275,
+      "duration": 4.578,
+      "text": "Rendering Manager geleitet werden. Die"
+    },
+    {
+      "start": 239.356,
+      "duration": 3.978,
+      "text": "Pipeline teilt sich daraufhin auf."
+    },
+    {
+      "start": 241.853,
+      "duration": 3.626,
+      "text": "Ein breiter Datenstrom nutzt"
+    },
+    {
+      "start": 243.334,
+      "duration": 4.29,
+      "text": "hardwarebeschleunigtes GPU-Rendering für"
+    },
+    {
+      "start": 245.479,
+      "duration": 3.575,
+      "text": "flüssige Shell-Animationen, während ein"
+    },
+    {
+      "start": 247.624,
+      "duration": 2.655,
+      "text": "kleinerer, paralleler Strom"
+    },
+    {
+      "start": 249.054,
+      "duration": 2.962,
+      "text": "Hintergrund-Apps in das"
+    },
+    {
+      "start": 250.279,
+      "duration": 4.755,
+      "text": "CPU-Software-Rendering zwingt, um"
+    },
+    {
+      "start": 252.016,
+      "duration": 4.846,
+      "text": "wertvollen RAM zu sparen."
+    },
+    {
+      "start": 255.034,
+      "duration": 3.657,
+      "text": "Durch die direkte Kommunikation mit der"
+    },
+    {
+      "start": 256.862,
+      "duration": 3.612,
+      "text": "Hardware und die sorgfältige Steuerung"
+    },
+    {
+      "start": 258.691,
+      "duration": 3.063,
+      "text": "jedes gezeichneten Pixels erreicht das"
+    },
+    {
+      "start": 260.474,
+      "duration": 2.88,
+      "text": "Betriebssystem eine moderne"
+    },
+    {
+      "start": 261.754,
+      "duration": 3.154,
+      "text": "Reaktionsfähigkeit, die auf stark"
+    },
+    {
+      "start": 263.354,
+      "duration": 3.2,
+      "text": "eingeschränkter, jahrzehntealter"
+    },
+    {
+      "start": 264.908,
+      "duration": 3.486,
+      "text": "Hardware eigentlich unmöglich sein"
+    },
+    {
+      "start": 266.554,
+      "duration": 3.39,
+      "text": "sollte."
+    },
+    {
+      "start": 268.394,
+      "duration": 3.5,
+      "text": "Wenn Benutzer weitere Software"
+    },
+    {
+      "start": 269.944,
+      "duration": 3.521,
+      "text": "installieren möchten, öffnen sie den"
+    },
+    {
+      "start": 271.894,
+      "duration": 3.149,
+      "text": "CheepOS Store. Um die enormen"
+    },
+    {
+      "start": 273.465,
+      "duration": 3.155,
+      "text": "Hardwarebeschränkungen zu bewältigen,"
+    },
+    {
+      "start": 275.043,
+      "duration": 3.037,
+      "text": "organisiert dieser Store Anwendungen in"
+    },
+    {
+      "start": 276.62,
+      "duration": 3.114,
+      "text": "drei verschiedenen architektonischen"
+    },
+    {
+      "start": 278.08,
+      "duration": 3.552,
+      "text": "Kategorien."
+    },
+    {
+      "start": 279.734,
+      "duration": 3.85,
+      "text": "Die erste Kategorie enthält native"
+    },
+    {
+      "start": 281.632,
+      "duration": 4.362,
+      "text": "Rust-System-Apps, die zweite umfasst"
+    },
+    {
+      "start": 283.584,
+      "duration": 4.362,
+      "text": "standardmäßige Alpine Linux-Programme."
+    },
+    {
+      "start": 285.994,
+      "duration": 3.694,
+      "text": "Da beide Kategorien nativ kompiliert"
+    },
+    {
+      "start": 287.946,
+      "duration": 3.061,
+      "text": "sind, funktionieren sie mühelos"
+    },
+    {
+      "start": 289.688,
+      "duration": 3.386,
+      "text": "innerhalb der strengen 1-"
+    },
+    {
+      "start": 291.007,
+      "duration": 3.945,
+      "text": "Gigabyte-Speichergrenze."
+    },
+    {
+      "start": 293.074,
+      "duration": 3.464,
+      "text": "Die dritte Kategorie verkompliziert die"
+    },
+    {
+      "start": 294.952,
+      "duration": 3.439,
+      "text": "Sache. Dieses Diagramm vergleicht den"
+    },
+    {
+      "start": 296.538,
+      "duration": 3.712,
+      "text": "Speicherverbrauch. Während die Rust-und"
+    },
+    {
+      "start": 298.391,
+      "duration": 3.536,
+      "text": "Linux-Kategorien sicher unter 1 Gigabyte"
+    },
+    {
+      "start": 300.25,
+      "duration": 3.4,
+      "text": "bleiben, verursacht die Installation"
+    },
+    {
+      "start": 301.927,
+      "duration": 3.491,
+      "text": "containerisierter Android-Anwendungen"
+    },
+    {
+      "start": 303.65,
+      "duration": 3.343,
+      "text": "via Waydroid einen massiven Anstieg in"
+    },
+    {
+      "start": 305.418,
+      "duration": 2.874,
+      "text": "den roten Bereich."
+    },
+    {
+      "start": 306.993,
+      "duration": 2.859,
+      "text": "Um diesen Container effizient"
+    },
+    {
+      "start": 308.292,
+      "duration": 3.254,
+      "text": "auszuführen, sind 3 bis 4 Gigabyte"
+    },
+    {
+      "start": 309.852,
+      "duration": 3.817,
+      "text": "Systemspeicher erforderlich. Obwohl"
+    },
+    {
+      "start": 311.546,
+      "duration": 4.409,
+      "text": "Android-Kompatibilität also technisch"
+    },
+    {
+      "start": 313.669,
+      "duration": 3.81,
+      "text": "möglich ist, überfordern diese schweren"
+    },
+    {
+      "start": 315.955,
+      "duration": 4.179,
+      "text": "Anwendungen die Geräte der"
+    },
+    {
+      "start": 317.479,
+      "duration": 4.253,
+      "text": "Einstiegsklasse sofort."
+    },
+    {
+      "start": 320.134,
+      "duration": 3.055,
+      "text": "Die Nutzung der Android-Kategorie"
+    },
+    {
+      "start": 321.732,
+      "duration": 3.243,
+      "text": "verwandelt ein hocheffizientes"
+    },
+    {
+      "start": 323.189,
+      "duration": 3.165,
+      "text": "Wiederbelebungsprojekt wieder in eine"
+    },
+    {
+      "start": 324.975,
+      "duration": 2.998,
+      "text": "träge Belastung."
+    },
+    {
+      "start": 326.354,
+      "duration": 3.279,
+      "text": "Wir müssen uns auch dem unmittelbaren"
+    },
+    {
+      "start": 327.973,
+      "duration": 3.155,
+      "text": "praktischen Nachteil stellen, der durch"
+    },
+    {
+      "start": 329.633,
+      "duration": 3.521,
+      "text": "die Ablehnung des herstellereigenen"
+    },
+    {
+      "start": 331.128,
+      "duration": 3.925,
+      "text": "Kernels entsteht."
+    },
+    {
+      "start": 333.154,
+      "duration": 3.917,
+      "text": "Die Einbindung verschlüsselter"
+    },
+    {
+      "start": 335.053,
+      "duration": 4.035,
+      "text": "Mobilfunkmodems und proprietärer"
+    },
+    {
+      "start": 337.071,
+      "duration": 4.273,
+      "text": "Kamerasensoren in das Haupt-Linux"
+    },
+    {
+      "start": 339.088,
+      "duration": 3.739,
+      "text": "erfordert massives, mühsames Reverse"
+    },
+    {
+      "start": 341.344,
+      "duration": 3.976,
+      "text": "Engineering, wodurch die"
+    },
+    {
+      "start": 342.827,
+      "duration": 4.517,
+      "text": "Hardwarefähigkeiten je nach Gerät stark"
+    },
+    {
+      "start": 345.32,
+      "duration": 3.868,
+      "text": "variieren."
+    },
+    {
+      "start": 347.344,
+      "duration": 3.945,
+      "text": "Die funktionale Realität ist derzeit"
+    },
+    {
+      "start": 349.188,
+      "duration": 4.154,
+      "text": "strikt vom jeweiligen Port abhängig. Zum"
+    },
+    {
+      "start": 351.289,
+      "duration": 4.158,
+      "text": "Beispiel unterstützt der Port für das"
+    },
+    {
+      "start": 353.342,
+      "duration": 4.21,
+      "text": "Poco F1 erfolgreich Mobilfunkanrufe, und"
+    },
+    {
+      "start": 355.447,
+      "duration": 3.128,
+      "text": "der Mi Max 3-Port unterstützt die Kamera"
+    },
+    {
+      "start": 357.552,
+      "duration": 2.993,
+      "text": "."
+    },
+    {
+      "start": 358.575,
+      "duration": 3.94,
+      "text": "Aber auf dem ursprünglichen Gerät des"
+    },
+    {
+      "start": 360.545,
+      "duration": 3.841,
+      "text": "Projekts, dem Lumia 735, sind weder die"
+    },
+    {
+      "start": 362.515,
+      "duration": 4.055,
+      "text": "Kamera noch das SIM-Karten-Lesegerät"
+    },
+    {
+      "start": 364.386,
+      "duration": 3.761,
+      "text": "derzeit voll funktionsfähig. Trotz"
+    },
+    {
+      "start": 366.57,
+      "duration": 2.956,
+      "text": "dieser Hardware-Lücken ist der"
+    },
+    {
+      "start": 368.147,
+      "duration": 3.271,
+      "text": "Wartungszyklus vollständig"
+    },
+    {
+      "start": 369.526,
+      "duration": 3.499,
+      "text": "vereinheitlicht. Hier sehen wir den"
+    },
+    {
+      "start": 371.418,
+      "duration": 3.057,
+      "text": "vollständigen Architektur-Stack eines"
+    },
+    {
+      "start": 373.025,
+      "duration": 2.455,
+      "text": "Geräts."
+    },
+    {
+      "start": 374.475,
+      "duration": 2.834,
+      "text": "Über einen autonomen"
+    },
+    {
+      "start": 375.48,
+      "duration": 3.475,
+      "text": "Over-the-Air-Lebenszyklus beziehen alle"
+    },
+    {
+      "start": 377.309,
+      "duration": 3.474,
+      "text": "unterstützten Telefone und Tablets"
+    },
+    {
+      "start": 378.955,
+      "duration": 3.382,
+      "text": "kryptografisch signierte System-Updates"
+    },
+    {
+      "start": 380.783,
+      "duration": 3.962,
+      "text": "direkt aus einer zentralen GitHub"
+    },
+    {
+      "start": 382.337,
+      "duration": 4.387,
+      "text": "Actions-Pipeline."
+    },
+    {
+      "start": 384.745,
+      "duration": 4.063,
+      "text": "CalyxOS versucht nicht, ein perfektes"
+    },
+    {
+      "start": 386.724,
+      "duration": 4.71,
+      "text": "Konsumentenprodukt für den Massenmarkt"
+    },
+    {
+      "start": 388.808,
+      "duration": 4.151,
+      "text": "zu sein. Es ist ein hochtransparentes,"
+    },
+    {
+      "start": 391.434,
+      "duration": 3.695,
+      "text": "modulares Experiment, ein"
+    },
+    {
+      "start": 392.959,
+      "duration": 4.457,
+      "text": "Machbarkeitsnachweis dafür, wie man"
+    },
+    {
+      "start": 395.129,
+      "duration": 4.531,
+      "text": "veraltete Hardware über ihre geplante"
+    },
+    {
+      "start": 397.416,
+      "duration": 4.042,
+      "text": "Obsoleszenz hinaus nutzen kann."
+    },
+    {
+      "start": 399.66,
+      "duration": 3.596,
+      "text": "Bevor Sie starten, gibt es ein paar"
+    },
+    {
+      "start": 401.458,
+      "duration": 3.651,
+      "text": "Dinge zu prüfen, bevor Sie CalyxOS"
+    },
+    {
+      "start": 403.256,
+      "duration": 3.709,
+      "text": "selbst ausprobieren. Fangen Sie mit dem"
+    },
+    {
+      "start": 405.109,
+      "duration": 3.916,
+      "text": "Telefon an. CalyxOS läuft auf jedem"
+    },
+    {
+      "start": 406.965,
+      "duration": 4.419,
+      "text": "Telefon oder Tablet, dessen Bootloader"
+    },
+    {
+      "start": 409.025,
+      "duration": 4.537,
+      "text": "entsperrt werden kann. Wenn Ihrer sich"
+    },
+    {
+      "start": 411.384,
+      "duration": 4.16,
+      "text": "nicht entsperren lässt, hören Sie hier"
+    },
+    {
+      "start": 413.562,
+      "duration": 3.932,
+      "text": "auf. Schauen Sie als Nächstes auf die"
+    },
+    {
+      "start": 415.544,
+      "duration": 4.127,
+      "text": "Geräteliste. Ein Port wechselt von „in"
+    },
+    {
+      "start": 417.494,
+      "duration": 3.141,
+      "text": "Arbeit“ über „Testphase“ zu „offiziell“"
+    },
+    {
+      "start": 419.671,
+      "duration": 2.844,
+      "text": "."
+    },
+    {
+      "start": 420.635,
+      "duration": 3.94,
+      "text": "Er wird erst dann offiziell, wenn die"
+    },
+    {
+      "start": 422.515,
+      "duration": 4.42,
+      "text": "Installationsschritte getestet wurden."
+    },
+    {
+      "start": 424.575,
+      "duration": 3.869,
+      "text": "Überprüfen Sie dann Ihr exaktes Modell."
+    },
+    {
+      "start": 426.935,
+      "duration": 4.06,
+      "text": "Anrufe, SMS und mobile Daten"
+    },
+    {
+      "start": 428.444,
+      "duration": 4.874,
+      "text": "funktionieren noch nicht überall."
+    },
+    {
+      "start": 430.995,
+      "duration": 4.69,
+      "text": "Der Poco F1-Port unterstützt bereits"
+    },
+    {
+      "start": 433.318,
+      "duration": 4.388,
+      "text": "Anrufe und SMS. Beim Lumia 735 startet"
+    },
+    {
+      "start": 435.685,
+      "duration": 4.266,
+      "text": "das Modem und GPS funktioniert ohne"
+    },
+    {
+      "start": 437.706,
+      "duration": 4.419,
+      "text": "SIM-Karte, aber das Lesen der SIM-Karte"
+    },
+    {
+      "start": 439.951,
+      "duration": 4.703,
+      "text": "ist der nächste Schritt."
+    },
+    {
+      "start": 442.125,
+      "duration": 4.851,
+      "text": "Die Kamera funktioniert beim Mi Mix 3,"
+    },
+    {
+      "start": 444.654,
+      "duration": 4.166,
+      "text": "aber noch nicht beim Lumia. Für die"
+    },
+    {
+      "start": 446.976,
+      "duration": 3.227,
+      "text": "Einrichtung läuft der Installer in"
+    },
+    {
+      "start": 448.82,
+      "duration": 3.411,
+      "text": "Chrome oder Edge auf einem"
+    },
+    {
+      "start": 450.203,
+      "duration": 4.952,
+      "text": "Windows-Computer. Das Lumia benötigt"
+    },
+    {
+      "start": 452.231,
+      "duration": 4.872,
+      "text": "zudem ein Kabel und eine microSD-Karte."
+    },
+    {
+      "start": 455.155,
+      "duration": 4.31,
+      "text": "Danach werden signierte Updates"
+    },
+    {
+      "start": 457.103,
+      "duration": 4.483,
+      "text": "automatisch über WLAN installiert."
+    },
+    {
+      "start": 459.465,
+      "duration": 3.71,
+      "text": "Kommen wir zur ehrlichen Grenze. Das"
+    },
+    {
+      "start": 461.586,
+      "duration": 3.359,
+      "text": "Projekt bezeichnet sich selbst als"
+    },
+    {
+      "start": 463.175,
+      "duration": 3.64,
+      "text": "experimentelle Software, deren Nutzung"
+    },
+    {
+      "start": 464.945,
+      "duration": 4.016,
+      "text": "auf eigene Gefahr erfolgt."
+    },
+    {
+      "start": 466.815,
+      "duration": 3.934,
+      "text": "Also, für wen ist es geeignet? Es eignet"
+    },
+    {
+      "start": 468.961,
+      "duration": 3.396,
+      "text": "sich für jeden mit einem alten Telefon"
+    },
+    {
+      "start": 470.749,
+      "duration": 3.418,
+      "text": "oder Tablet, das keine Updates mehr"
+    },
+    {
+      "start": 472.357,
+      "duration": 3.491,
+      "text": "erhält. Es eignet sich für Bastler, die"
+    },
+    {
+      "start": 474.167,
+      "duration": 2.748,
+      "text": "ein echtes Linux auf dem Mainline-Kernel"
+    },
+    {
+      "start": 475.848,
+      "duration": 2.88,
+      "text": "wollen."
+    },
+    {
+      "start": 476.915,
+      "duration": 3.937,
+      "text": "Es eignet sich für Leute, die ein"
+    },
+    {
+      "start": 478.728,
+      "duration": 4.666,
+      "text": "ruhiges Telefon ohne Konto, ohne Werbung"
+    },
+    {
+      "start": 480.852,
+      "duration": 4.508,
+      "text": "und ohne Analysetools suchen. Es ist auf"
+    },
+    {
+      "start": 483.394,
+      "duration": 4.087,
+      "text": "Schnelligkeit bei 1 Gigabyte Speicher"
+    },
+    {
+      "start": 485.36,
+      "duration": 4.386,
+      "text": "ausgelegt, und Android-Apps laufen über"
+    },
+    {
+      "start": 487.481,
+      "duration": 4.106,
+      "text": "Waydroid neben Linux-Apps. Wer sollte"
+    },
+    {
+      "start": 489.746,
+      "duration": 3.419,
+      "text": "darauf verzichten? Lassen Sie es bleiben"
+    },
+    {
+      "start": 491.587,
+      "duration": 3.114,
+      "text": ", wenn Sie heute zuverlässige Anrufe"
+    },
+    {
+      "start": 493.165,
+      "duration": 3.032,
+      "text": "benötigen und Ihr Modell diese noch"
+    },
+    {
+      "start": 494.701,
+      "duration": 2.678,
+      "text": "nicht beherrscht. Verzichten Sie darauf"
+    },
+    {
+      "start": 496.197,
+      "duration": 2.6,
+      "text": ", wenn Sie nicht bereit sind, einen"
+    },
+    {
+      "start": 497.379,
+      "duration": 3.28,
+      "text": "Bootloader zu entsperren."
+    },
+    {
+      "start": 498.797,
+      "duration": 4.04,
+      "text": "Wenn Ihr Telefon fehlt, können Sie"
+    },
+    {
+      "start": 500.659,
+      "duration": 4.114,
+      "text": "danach fragen oder es selbst portieren."
+    },
+    {
+      "start": 502.837,
+      "duration": 3.727,
+      "text": "Wenn Ihr altes Telefon entsperrt werden"
+    },
+    {
+      "start": 504.773,
+      "duration": 3.581,
+      "text": "kann und Sie experimentelle Software"
+    },
+    {
+      "start": 506.564,
+      "duration": 2.613,
+      "text": "akzeptieren, ist CalyxOS einen Blick"
+    },
+    {
+      "start": 508.354,
+      "duration": 2.195,
+      "text": "wert."
+    },
+    {
+      "start": 509.177,
+      "duration": 4.04,
+      "text": "Aber wenn Sie heute Anrufe brauchen,"
+    },
+    {
+      "start": 510.549,
+      "duration": 2.668,
+      "text": "warten Sie lieber."
+    }
+  ]
+}

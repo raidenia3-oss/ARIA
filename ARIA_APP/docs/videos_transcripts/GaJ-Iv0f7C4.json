@@ -1,0 +1,2889 @@
+{
+  "success": true,
+  "video_id": "GaJ-Iv0f7C4",
+  "language": "es",
+  "auto_generated": true,
+  "segment_count": 576,
+  "segments": [
+    {
+      "start": 0.039,
+      "duration": 2.841,
+      "text": "Hola, mi gente. ¿Qué tal? ¿Cómo se"
+    },
+    {
+      "start": 1.12,
+      "duration": 4.36,
+      "text": "encuentran? Aquí Raxol nuevamente con"
+    },
+    {
+      "start": 2.88,
+      "duration": 5.88,
+      "text": "ustedes. ¿Quieres transformar tu Cachios"
+    },
+    {
+      "start": 5.48,
+      "duration": 5.999,
+      "text": "de esto a esto? Pues te presento My"
+    },
+    {
+      "start": 8.76,
+      "duration": 4.479,
+      "text": "Linux for Work Light Crimson, un dotfile"
+    },
+    {
+      "start": 11.479,
+      "duration": 3.241,
+      "text": "basado en My Linux for Work, el cual"
+    },
+    {
+      "start": 13.239,
+      "duration": 3.961,
+      "text": "está personalizado y, como pueden ver,"
+    },
+    {
+      "start": 14.72,
+      "duration": 4.4,
+      "text": "tiene un aspecto totalmente único. Así"
+    },
+    {
+      "start": 17.2,
+      "duration": 3.32,
+      "text": "que vamos a verlo a detalle. Vamos a ver"
+    },
+    {
+      "start": 19.12,
+      "duration": 3.359,
+      "text": "su instalación, acerca de sus"
+    },
+    {
+      "start": 20.52,
+      "duration": 4.359,
+      "text": "características, las cosas buenas y las"
+    },
+    {
+      "start": 22.479,
+      "duration": 4.721,
+      "text": "cosas malas que encontré. Así que vamos"
+    },
+    {
+      "start": 24.879,
+      "duration": 3.561,
+      "text": "para allá. E igualmente, antes que nada,"
+    },
+    {
+      "start": 27.2,
+      "duration": 3.32,
+      "text": "quiero agradecer a los miembros del"
+    },
+    {
+      "start": 28.44,
+      "duration": 4.318,
+      "text": "canal por ser parte de este poderoso"
+    },
+    {
+      "start": 30.52,
+      "duration": 4.36,
+      "text": "canal y por ayudarme cada día más con un"
+    },
+    {
+      "start": 32.758,
+      "duration": 4.282,
+      "text": "poquito de su apoyo. Gracias por hacer"
+    },
+    {
+      "start": 34.88,
+      "duration": 3.48,
+      "text": "crecer este canal y seguir apoyándome."
+    },
+    {
+      "start": 37.04,
+      "duration": 4.0,
+      "text": "Muchas gracias a todos. Espero que se la"
+    },
+    {
+      "start": 38.36,
+      "duration": 4.16,
+      "text": "pasen bien. Sigamos con el video. Y"
+    },
+    {
+      "start": 41.04,
+      "duration": 3.82,
+      "text": "bueno, mi gente, en este momento nos"
+    },
+    {
+      "start": 42.52,
+      "duration": 4.34,
+      "text": "encontramos ya en nuestro sistema. Es un"
+    },
+    {
+      "start": 44.86,
+      "duration": 3.439,
+      "text": "Cachis OS recién instalado, el cual"
+    },
+    {
+      "start": 46.86,
+      "duration": 3.32,
+      "text": "utilizaremos para realizar la"
+    },
+    {
+      "start": 48.299,
+      "duration": 4.081,
+      "text": "instalación. Vamos a abrir nuestro"
+    },
+    {
+      "start": 50.18,
+      "duration": 6.52,
+      "text": "navegador y vamos a escribir lo"
+    },
+    {
+      "start": 52.38,
+      "duration": 4.32,
+      "text": "siguiente. ML4W,"
+    },
+    {
+      "start": 56.9,
+      "duration": 5.48,
+      "text": "que es My Linux for Work, y vamos a"
+    },
+    {
+      "start": 59.22,
+      "duration": 5.04,
+      "text": "escribir después Light Crimson. Nos va a"
+    },
+    {
+      "start": 62.38,
+      "duration": 3.52,
+      "text": "aparecer el primer resultado, que es al"
+    },
+    {
+      "start": 64.26,
+      "duration": 3.799,
+      "text": "que vamos a entrar. No se preocupen si"
+    },
+    {
+      "start": 65.9,
+      "duration": 4.04,
+      "text": "no lo escriben bien, sí lo encuentra. Y"
+    },
+    {
+      "start": 68.059,
+      "duration": 3.601,
+      "text": "vamos a entrar a este primer resultado."
+    },
+    {
+      "start": 69.94,
+      "duration": 4.479,
+      "text": "Aquí podemos ver lo que es la página"
+    },
+    {
+      "start": 71.66,
+      "duration": 5.0,
+      "text": "como tal de este dotfile en GitHub. Y"
+    },
+    {
+      "start": 74.419,
+      "duration": 4.561,
+      "text": "aquí nos da lo que son las features,"
+    },
+    {
+      "start": 76.66,
+      "duration": 5.28,
+      "text": "wallpapers, nos habla de todo un poco. Y"
+    },
+    {
+      "start": 78.98,
+      "duration": 6.159,
+      "text": "en la parte inferior, hasta abajo, vamos"
+    },
+    {
+      "start": 81.94,
+      "duration": 5.079,
+      "text": "a ver lo que son los atajos y abajo de"
+    },
+    {
+      "start": 85.139,
+      "duration": 4.341,
+      "text": "ello vamos a encontrar lo que es la"
+    },
+    {
+      "start": 87.019,
+      "duration": 4.341,
+      "text": "instalación. Vamos a copiar ese pequeño"
+    },
+    {
+      "start": 89.48,
+      "duration": 3.92,
+      "text": "cuadrito, ahí como nos lo muestra, y"
+    },
+    {
+      "start": 91.36,
+      "duration": 3.479,
+      "text": "vamos a abrir nuestra consola. Ya que"
+    },
+    {
+      "start": 93.4,
+      "duration": 3.879,
+      "text": "tenemos nuestra consola, únicamente"
+    },
+    {
+      "start": 94.839,
+      "duration": 3.641,
+      "text": "vamos a pegar con control shift V y le"
+    },
+    {
+      "start": 97.279,
+      "duration": 3.64,
+      "text": "vamos a dar enter."
+    },
+    {
+      "start": 98.48,
+      "duration": 5.32,
+      "text": "Comenzará a descargar lo necesario para"
+    },
+    {
+      "start": 100.919,
+      "duration": 4.28,
+      "text": "realizar la instalación de este dotfile."
+    },
+    {
+      "start": 103.8,
+      "duration": 3.36,
+      "text": "Les recuerdo, este no requiere que"
+    },
+    {
+      "start": 105.199,
+      "duration": 4.36,
+      "text": "hagamos nosotros instalaciones previas,"
+    },
+    {
+      "start": 107.16,
+      "duration": 3.759,
+      "text": "todo lo hace en automático. Como pueden"
+    },
+    {
+      "start": 109.559,
+      "duration": 4.72,
+      "text": "ver, aquí ya menciona si queremos"
+    },
+    {
+      "start": 110.919,
+      "duration": 5.561,
+      "text": "instalarlo, le damos enter en sí y"
+    },
+    {
+      "start": 114.279,
+      "duration": 4.081,
+      "text": "continuamos con la instalación. Aquí"
+    },
+    {
+      "start": 116.48,
+      "duration": 4.352,
+      "text": "podemos ver cómo se va instalando. Vamos"
+    },
+    {
+      "start": 118.36,
+      "duration": 4.272,
+      "text": "a esperar a que termine para poder"
+    },
+    {
+      "start": 120.832,
+      "duration": 3.32,
+      "text": "Y bueno, mi gente, aquí ya concluyó la"
+    },
+    {
+      "start": 122.632,
+      "duration": 3.96,
+      "text": "instalación. Pasó algo raro, no me"
+    },
+    {
+      "start": 124.152,
+      "duration": 3.88,
+      "text": "mostró que don ni nada, entonces"
+    },
+    {
+      "start": 126.592,
+      "duration": 3.68,
+      "text": "únicamente se quedó como si estuviera"
+    },
+    {
+      "start": 128.032,
+      "duration": 4.08,
+      "text": "todavía tramitando algo, pero únicamente"
+    },
+    {
+      "start": 130.272,
+      "duration": 4.6,
+      "text": "está en la carpeta principal. ¿Qué es lo"
+    },
+    {
+      "start": 132.112,
+      "duration": 4.52,
+      "text": "que hice? Únicamente cerré la terminal"
+    },
+    {
+      "start": 134.872,
+      "duration": 4.6,
+      "text": "porque no me daba ni con control C para"
+    },
+    {
+      "start": 136.632,
+      "duration": 5.4,
+      "text": "cancelar ni nada. Entonces cerré y cerré"
+    },
+    {
+      "start": 139.472,
+      "duration": 5.28,
+      "text": "sesión. Entonces pues lo que hice para"
+    },
+    {
+      "start": 142.032,
+      "duration": 4.8,
+      "text": "poder avanzar, reiniciamos y aquí nos"
+    },
+    {
+      "start": 144.752,
+      "duration": 5.12,
+      "text": "muestra al entrar lo que es este"
+    },
+    {
+      "start": 146.832,
+      "duration": 4.96,
+      "text": "poderoso dotfiles, My Linux for Word OS,"
+    },
+    {
+      "start": 149.872,
+      "duration": 4.36,
+      "text": "que es lo que nos cambia. Y pues bueno,"
+    },
+    {
+      "start": 151.792,
+      "duration": 4.56,
+      "text": "aquí podemos ver directamente cómo se ve"
+    },
+    {
+      "start": 154.232,
+      "duration": 3.52,
+      "text": "a primera impresión. Como pueden ver, yo"
+    },
+    {
+      "start": 156.352,
+      "duration": 2.72,
+      "text": "tengo problemas de resolución de"
+    },
+    {
+      "start": 157.752,
+      "duration": 3.64,
+      "text": "pantalla, siempre que hago este tipo de"
+    },
+    {
+      "start": 159.072,
+      "duration": 4.28,
+      "text": "instalaciones se pone en una resolución"
+    },
+    {
+      "start": 161.392,
+      "duration": 4.6,
+      "text": "muy grande, pero pues aquí podemos ver"
+    },
+    {
+      "start": 163.352,
+      "duration": 4.52,
+      "text": "algunos atajos y podemos ver el lo que"
+    },
+    {
+      "start": 165.992,
+      "duration": 4.36,
+      "text": "es la bienvenida, [música] ¿no? Entonces"
+    },
+    {
+      "start": 167.872,
+      "duration": 4.32,
+      "text": "vamos a cerrar este recuadro y vamos a"
+    },
+    {
+      "start": 170.352,
+      "duration": 3.76,
+      "text": "primeramente configurar lo que es la"
+    },
+    {
+      "start": 172.192,
+      "duration": 3.36,
+      "text": "pantalla. Aquí estamos viendo algunos"
+    },
+    {
+      "start": 174.112,
+      "duration": 3.68,
+      "text": "atajos. Aquí tenemos la opción"
+    },
+    {
+      "start": 175.552,
+      "duration": 4.04,
+      "text": "directamente para entrar a monitores y"
+    },
+    {
+      "start": 177.792,
+      "duration": 3.6,
+      "text": "nos abre esta aplicación donde podemos"
+    },
+    {
+      "start": 179.592,
+      "duration": 4.28,
+      "text": "configurarlo. [música] Ponemos la"
+    },
+    {
+      "start": 181.392,
+      "duration": 4.44,
+      "text": "resolución correcta y recorremos un poco"
+    },
+    {
+      "start": 183.872,
+      "duration": 5.16,
+      "text": "el aplicativo para que nos dé la opción"
+    },
+    {
+      "start": 185.832,
+      "duration": 6.12,
+      "text": "de aplicar. Aplicamos y guardamos lo que"
+    },
+    {
+      "start": 189.032,
+      "duration": 5.58,
+      "text": "es la configuración para poder continuar"
+    },
+    {
+      "start": 191.952,
+      "duration": 4.58,
+      "text": "con el video. Así que sigamos adelante."
+    },
+    {
+      "start": 194.612,
+      "duration": 4.48,
+      "text": "Y bueno, mi gente, ya que tenemos la"
+    },
+    {
+      "start": 196.532,
+      "duration": 4.16,
+      "text": "configuración realizada del equipo del"
+    },
+    {
+      "start": 199.092,
+      "duration": 3.24,
+      "text": "escritorio, como pudieron ver, tuvimos"
+    },
+    {
+      "start": 200.692,
+      "duration": 3.8,
+      "text": "los atajos al principio, vamos a"
+    },
+    {
+      "start": 202.332,
+      "duration": 4.56,
+      "text": "analizar lo que es la interfaz de este"
+    },
+    {
+      "start": 204.492,
+      "duration": 4.32,
+      "text": "primer tema. Entonces aquí tenemos lo"
+    },
+    {
+      "start": 206.892,
+      "duration": 3.56,
+      "text": "que es nuestro acceso rápido. Aquí"
+    },
+    {
+      "start": 208.812,
+      "duration": 3.56,
+      "text": "podemos ver la configuración que se"
+    },
+    {
+      "start": 210.452,
+      "duration": 4.56,
+      "text": "encuentra acá arriba, información del"
+    },
+    {
+      "start": 212.372,
+      "duration": 5.08,
+      "text": "sistema, el disco duro, actualizaciones"
+    },
+    {
+      "start": 215.012,
+      "duration": 4.64,
+      "text": "y accesos rápidos. Como igualmente"
+    },
+    {
+      "start": 217.452,
+      "duration": 4.24,
+      "text": "podemos ver las opciones de apagado y"
+    },
+    {
+      "start": 219.652,
+      "duration": 4.0,
+      "text": "reinicio. De este lado podemos ver el"
+    },
+    {
+      "start": 221.692,
+      "duration": 4.16,
+      "text": "escritorio y aquí podemos ver con clic"
+    },
+    {
+      "start": 223.652,
+      "duration": 3.72,
+      "text": "derecho las opciones de la red. Aquí"
+    },
+    {
+      "start": 225.852,
+      "duration": 2.92,
+      "text": "tenemos lo que es el reproductor"
+    },
+    {
+      "start": 227.372,
+      "duration": 3.36,
+      "text": "multimedia. Como pueden ver, aquí está"
+    },
+    {
+      "start": 228.772,
+      "duration": 4.0,
+      "text": "el volumen, lo que se está reproduciendo"
+    },
+    {
+      "start": 230.732,
+      "duration": 3.76,
+      "text": "y el dispositivo que estamos utilizando."
+    },
+    {
+      "start": 232.772,
+      "duration": 3.92,
+      "text": "De este lado podemos ver el volumen del"
+    },
+    {
+      "start": 234.492,
+      "duration": 5.22,
+      "text": "micrófono, el brillo de la pantalla en"
+    },
+    {
+      "start": 236.692,
+      "duration": 5.18,
+      "text": "caso de laptops y el volumen en general."
+    },
+    {
+      "start": 239.712,
+      "duration": 4.102,
+      "text": "Si le damos en este caso únicamente"
+    },
+    {
+      "start": 241.872,
+      "duration": 4.222,
+      "text": "podemos mover lo que es volumen y el"
+    },
+    {
+      "start": 243.814,
+      "duration": 3.88,
+      "text": "dispositivo lo movemos desde acá. Aquí"
+    },
+    {
+      "start": 246.094,
+      "duration": 3.16,
+      "text": "tenemos igualmente podemos mover"
+    },
+    {
+      "start": 247.694,
+      "duration": 3.56,
+      "text": "directamente la distribución del"
+    },
+    {
+      "start": 249.254,
+      "duration": 4.72,
+      "text": "teclado. En este caso podemos buscar"
+    },
+    {
+      "start": 251.254,
+      "duration": 4.08,
+      "text": "alguna y agregarla y poner la que nos"
+    },
+    {
+      "start": 253.974,
+      "duration": 2.799,
+      "text": "guste rápidamente. Para hacerlo"
+    },
+    {
+      "start": 255.334,
+      "duration": 4.68,
+      "text": "únicamente, por ejemplo, si quieres"
+    },
+    {
+      "start": 256.773,
+      "duration": 4.921,
+      "text": "español, le das espa o español, le le"
+    },
+    {
+      "start": 260.014,
+      "duration": 3.4,
+      "text": "das en buscar y lo va a encontrar"
+    },
+    {
+      "start": 261.694,
+      "duration": 3.9,
+      "text": "directamente o lo puedes igualmente"
+    },
+    {
+      "start": 263.414,
+      "duration": 4.24,
+      "text": "buscar acá arriba, español, ¿no?"
+    },
+    {
+      "start": 265.594,
+      "duration": 4.1,
+      "text": "Y te debe de salir. Si no sale, le pones"
+    },
+    {
+      "start": 267.654,
+      "duration": 3.12,
+      "text": "únicamente es"
+    },
+    {
+      "start": 269.694,
+      "duration": 3.44,
+      "text": "y aquí, por ejemplo, aquí te da el"
+    },
+    {
+      "start": 270.774,
+      "duration": 4.16,
+      "text": "español de España."
+    },
+    {
+      "start": 273.134,
+      "duration": 3.84,
+      "text": "Y ya lo cambió, miren. Entonces aquí"
+    },
+    {
+      "start": 274.934,
+      "duration": 4.92,
+      "text": "puedes agregarlo igualmente. Entonces"
+    },
+    {
+      "start": 276.974,
+      "duration": 5.88,
+      "text": "luego le pones latam. Lo seleccionas y"
+    },
+    {
+      "start": 279.854,
+      "duration": 5.32,
+      "text": "ya te pone el teclado directamente en"
+    },
+    {
+      "start": 282.854,
+      "duration": 3.92,
+      "text": "ese idioma. Es algo muy rápido y no hay"
+    },
+    {
+      "start": 285.174,
+      "duration": 3.24,
+      "text": "que hacer muchas configuraciones como en"
+    },
+    {
+      "start": 286.774,
+      "duration": 3.8,
+      "text": "otras distribuciones."
+    },
+    {
+      "start": 288.414,
+      "duration": 3.2,
+      "text": "Aquí tenemos las notificaciones para que"
+    },
+    {
+      "start": 290.574,
+      "duration": 2.4,
+      "text": "las veas. Igualmente tenemos"
+    },
+    {
+      "start": 291.614,
+      "duration": 3.6,
+      "text": "configuración de acceso Wi-Fi,"
+    },
+    {
+      "start": 292.974,
+      "duration": 3.96,
+      "text": "Bluetooth, sonido y bloquear, ¿no? Y el"
+    },
+    {
+      "start": 295.214,
+      "duration": 3.88,
+      "text": "no molestar. Aquí tenemos otras"
+    },
+    {
+      "start": 296.934,
+      "duration": 3.8,
+      "text": "configuraciones que podemos ir viendo."
+    },
+    {
+      "start": 299.094,
+      "duration": 3.6,
+      "text": "De este lado tenemos lo que es nuestro"
+    },
+    {
+      "start": 300.734,
+      "duration": 3.6,
+      "text": "calendario y el clima. Aquí lo pueden"
+    },
+    {
+      "start": 302.694,
+      "duration": 3.8,
+      "text": "ver, lo detecta automáticamente, no he"
+    },
+    {
+      "start": 304.334,
+      "duration": 4.32,
+      "text": "movido nada. Y aquí tenemos igualmente"
+    },
+    {
+      "start": 306.494,
+      "duration": 4.72,
+      "text": "la red. En este caso no me muestra Wi-Fi"
+    },
+    {
+      "start": 308.654,
+      "duration": 3.32,
+      "text": "debido a que esta compu no tiene antena"
+    },
+    {
+      "start": 311.214,
+      "duration": 3.16,
+      "text": "Wi-Fi."
+    },
+    {
+      "start": 311.974,
+      "duration": 4.68,
+      "text": "Y aquí tenemos el menú de apagado. Muy"
+    },
+    {
+      "start": 314.374,
+      "duration": 4.56,
+      "text": "bien. De este lado en la parte inferior"
+    },
+    {
+      "start": 316.654,
+      "duration": 3.56,
+      "text": "contamos con el dock. El dock cuenta con"
+    },
+    {
+      "start": 318.934,
+      "duration": 3.28,
+      "text": "el botón para la búsqueda de"
+    },
+    {
+      "start": 320.214,
+      "duration": 3.64,
+      "text": "aplicaciones que nos abre un Rofi para"
+    },
+    {
+      "start": 322.214,
+      "duration": 3.96,
+      "text": "que podemos buscar las aplicaciones que"
+    },
+    {
+      "start": 323.854,
+      "duration": 5.36,
+      "text": "queremos utilizar. Asimismo contamos con"
+    },
+    {
+      "start": 326.174,
+      "duration": 5.64,
+      "text": "Firefox y Kitty directamente anclados en"
+    },
+    {
+      "start": 329.214,
+      "duration": 4.7,
+      "text": "la terminal. Ahora, si nos vamos a las"
+    },
+    {
+      "start": 331.814,
+      "duration": 4.58,
+      "text": "configuraciones,"
+    },
+    {
+      "start": 333.914,
+      "duration": 4.72,
+      "text": "aquí tenemos algo bastante bueno. Aquí"
+    },
+    {
+      "start": 336.394,
+      "duration": 4.36,
+      "text": "tenemos lo que es igualmente el Wi-Fi,"
+    },
+    {
+      "start": 338.634,
+      "duration": 4.08,
+      "text": "la red, el firewall. Si queremos"
+    },
+    {
+      "start": 340.754,
+      "duration": 4.12,
+      "text": "modificarlo, nos pide de inmediato lo"
+    },
+    {
+      "start": 342.714,
+      "duration": 4.28,
+      "text": "que es la contraseña. Entonces metemos"
+    },
+    {
+      "start": 344.874,
+      "duration": 3.4,
+      "text": "la contraseña para que nos permita ver."
+    },
+    {
+      "start": 346.994,
+      "duration": 3.96,
+      "text": "Y bueno, aquí podemos ver la"
+    },
+    {
+      "start": 348.274,
+      "duration": 4.48,
+      "text": "configuración del Wi- del firewall,"
+    },
+    {
+      "start": 350.954,
+      "duration": 2.75,
+      "text": "perdón."
+    },
+    {
+      "start": 352.754,
+      "duration": 4.16,
+      "text": "Aquí podemos ver la configuración"
+    },
+    {
+      "start": 353.704,
+      "duration": 6.57,
+      "text": "[música] de Bluetooth, los displays, en"
+    },
+    {
+      "start": 356.914,
+      "duration": 5.28,
+      "text": "este caso o las pantallas, sonido, aquí"
+    },
+    {
+      "start": 360.274,
+      "duration": 4.821,
+      "text": "también podemos verla. [música]"
+    },
+    {
+      "start": 362.194,
+      "duration": 5.181,
+      "text": "En este caso poder, podemos ponerle en"
+    },
+    {
+      "start": 365.095,
+      "duration": 4.44,
+      "text": "en poca energía, balanceado o"
+    },
+    {
+      "start": 367.375,
+      "duration": 3.68,
+      "text": "performance, el game mode, si lo"
+    },
+    {
+      "start": 369.535,
+      "duration": 3.64,
+      "text": "queremos desactivar o activar, la"
+    },
+    {
+      "start": 371.055,
+      "duration": 3.76,
+      "text": "apariencia, aquí viene algo de lo que"
+    },
+    {
+      "start": 373.175,
+      "duration": 3.32,
+      "text": "más me gusta, lo que es la apariencia"
+    },
+    {
+      "start": 374.815,
+      "duration": 3.56,
+      "text": "como tal. [música] Y en este caso"
+    },
+    {
+      "start": 376.495,
+      "duration": 3.92,
+      "text": "podemos ponerlo directamente en modo"
+    },
+    {
+      "start": 378.375,
+      "duration": 4.0,
+      "text": "oscuro, ya se pone el modo oscuro para"
+    },
+    {
+      "start": 380.415,
+      "duration": 3.56,
+      "text": "que no nos queme las retinas y podemos"
+    },
+    {
+      "start": 382.375,
+      "duration": 4.48,
+      "text": "seleccionar el wallpaper, ¿no? Tenemos"
+    },
+    {
+      "start": 383.975,
+      "duration": 5.24,
+      "text": "variedad de wallpapers, pero como tal el"
+    },
+    {
+      "start": 386.855,
+      "duration": 4.24,
+      "text": "dotfile nos dice que pues está basado"
+    },
+    {
+      "start": 389.215,
+      "duration": 4.48,
+      "text": "para usemos alguna chica de anime, ¿no?"
+    },
+    {
+      "start": 391.095,
+      "duration": 4.76,
+      "text": "Y aquí se van cambiando los wallpapers."
+    },
+    {
+      "start": 393.695,
+      "duration": 4.16,
+      "text": "Ahora, en la parte inferior también"
+    },
+    {
+      "start": 395.855,
+      "duration": 5.88,
+      "text": "contamos lo que es el efecto de"
+    },
+    {
+      "start": 397.855,
+      "duration": 5.56,
+      "text": "transición, el folder wallpapers y para"
+    },
+    {
+      "start": 401.735,
+      "duration": 4.6,
+      "text": "limpiar la caché."
+    },
+    {
+      "start": 403.415,
+      "duration": 5.12,
+      "text": "Asimismo podemos poner un fondo de"
+    },
+    {
+      "start": 406.335,
+      "duration": 4.68,
+      "text": "pantalla por cada workspace que estemos"
+    },
+    {
+      "start": 408.535,
+      "duration": 5.52,
+      "text": "utilizando, seleccionándolos aquí y"
+    },
+    {
+      "start": 411.015,
+      "duration": 4.96,
+      "text": "podemos seleccionar en workspace 2 y"
+    },
+    {
+      "start": 414.055,
+      "duration": 4.04,
+      "text": "seleccionamos el wallpaper. ¿Y qué va a"
+    },
+    {
+      "start": 415.975,
+      "duration": 6.24,
+      "text": "estar pasando? Por ejemplo, si cierro la"
+    },
+    {
+      "start": 418.095,
+      "duration": 6.16,
+      "text": "configuración y me voy al segundo"
+    },
+    {
+      "start": 422.215,
+      "duration": 4.18,
+      "text": "workspace, de inmediato se mueve el"
+    },
+    {
+      "start": 424.255,
+      "duration": 4.12,
+      "text": "wallpaper. Es bastante"
+    },
+    {
+      "start": 426.395,
+      "duration": 3.82,
+      "text": "es bastante icónico esto, ¿no? Nos"
+    },
+    {
+      "start": 428.375,
+      "duration": 4.76,
+      "text": "permite hacer varias cosas. Ya me gusta"
+    },
+    {
+      "start": 430.215,
+      "duration": 4.96,
+      "text": "esta función como tal. Y por poco, algo"
+    },
+    {
+      "start": 433.135,
+      "duration": 4.64,
+      "text": "que casi se me olvidaba en esta sección"
+    },
+    {
+      "start": 435.175,
+      "duration": 4.8,
+      "text": "de lo que son este apariencia."
+    },
+    {
+      "start": 437.775,
+      "duration": 4.24,
+      "text": "En este caso podemos agregarle efectos a"
+    },
+    {
+      "start": 439.975,
+      "duration": 4.12,
+      "text": "lo que son los"
+    },
+    {
+      "start": 442.015,
+      "duration": 3.88,
+      "text": "los wallpapers y dependiendo el efecto"
+    },
+    {
+      "start": 444.095,
+      "duration": 4.48,
+      "text": "que le pongamos puede que se cambien lo"
+    },
+    {
+      "start": 445.895,
+      "duration": 4.32,
+      "text": "que son las los wallpapers y también"
+    },
+    {
+      "start": 448.575,
+      "duration": 3.72,
+      "text": "pues está aquí, ¿no? Otra de las"
+    },
+    {
+      "start": 450.215,
+      "duration": 3.68,
+      "text": "funciones que tiene ya por default es"
+    },
+    {
+      "start": 452.295,
+      "duration": 3.64,
+      "text": "mutagen. ¿Qué es mutagen? Que"
+    },
+    {
+      "start": 453.895,
+      "duration": 5.92,
+      "text": "dependiendo el wallpaper que pongamos de"
+    },
+    {
+      "start": 455.935,
+      "duration": 6.28,
+      "text": "fondo, nuestro color de eh interfaz va a"
+    },
+    {
+      "start": 459.815,
+      "duration": 4.16,
+      "text": "cambiar dependiendo lo que es el"
+    },
+    {
+      "start": 462.215,
+      "duration": 3.12,
+      "text": "wallpaper, ¿no? Con su color principal,"
+    },
+    {
+      "start": 463.975,
+      "duration": 3.56,
+      "text": "entonces es algo que es bastante"
+    },
+    {
+      "start": 465.335,
+      "duration": 5.24,
+      "text": "interesante en esa parte. Te ahorra el"
+    },
+    {
+      "start": 467.535,
+      "duration": 5.38,
+      "text": "tiempo de estar verificando que todo sea"
+    },
+    {
+      "start": 470.575,
+      "duration": 3.96,
+      "text": "del mismo color o que se lleve, ¿no?"
+    },
+    {
+      "start": 472.915,
+      "duration": 3.46,
+      "text": "[música] Entonces otra de las funciones"
+    },
+    {
+      "start": 474.535,
+      "duration": 4.4,
+      "text": "que me gustó que también tiene."
+    },
+    {
+      "start": 476.375,
+      "duration": 4.72,
+      "text": "Y pues bueno, algo bastante bastante"
+    },
+    {
+      "start": 478.935,
+      "duration": 4.12,
+      "text": "cómodo, yo diría."
+    },
+    {
+      "start": 481.095,
+      "duration": 4.36,
+      "text": "Ahora, si nos vamos a temas, aquí"
+    },
+    {
+      "start": 483.055,
+      "duration": 3.96,
+      "text": "contamos con una de las características"
+    },
+    {
+      "start": 485.455,
+      "duration": 3.822,
+      "text": "más interesantes de lo que es este"
+    },
+    {
+      "start": 487.015,
+      "duration": 3.622,
+      "text": "dotfile. Tenemos los temas Light"
+    },
+    {
+      "start": 489.277,
+      "duration": 3.52,
+      "text": "Crimson, que es el que estábamos viendo,"
+    },
+    {
+      "start": 490.637,
+      "duration": 4.92,
+      "text": "el que estábamos utilizando, y tenemos"
+    },
+    {
+      "start": 492.797,
+      "duration": 4.52,
+      "text": "Vea Inspired. Si le ponemos switch, le"
+    },
+    {
+      "start": 495.557,
+      "duration": 3.92,
+      "text": "ponemos switch now, se cambia"
+    },
+    {
+      "start": 497.317,
+      "duration": 3.76,
+      "text": "directamente otra vez. Miren, aquí ya"
+    },
+    {
+      "start": 499.477,
+      "duration": 4.32,
+      "text": "está y nos vuelve a mostrar la pantalla"
+    },
+    {
+      "start": 501.077,
+      "duration": 5.68,
+      "text": "de inicio de My Linux Hot Work OS, ¿no?"
+    },
+    {
+      "start": 503.797,
+      "duration": 4.72,
+      "text": "Eh, le damos close para que puedan verlo"
+    },
+    {
+      "start": 506.757,
+      "duration": 3.8,
+      "text": "y este pues es totalmente diferente,"
+    },
+    {
+      "start": 508.517,
+      "duration": 2.04,
+      "text": "¿no?"
+    },
+    {
+      "start": 510.797,
+      "duration": 3.52,
+      "text": "Entonces, aquí pues podemos ver"
+    },
+    {
+      "start": 512.237,
+      "duration": 5.64,
+      "text": "igualmente lo mismo, el menú, el"
+    },
+    {
+      "start": 514.317,
+      "duration": 5.04,
+      "text": "workspace, la red, lo de medios, pero"
+    },
+    {
+      "start": 517.877,
+      "duration": 2.48,
+      "text": "pues ahora está como dividido en"
+    },
+    {
+      "start": 519.357,
+      "duration": 4.56,
+      "text": "bloques, ¿no?"
+    },
+    {
+      "start": 520.357,
+      "duration": 5.0,
+      "text": "Entonces, es bastante parecido, pero"
+    },
+    {
+      "start": 523.917,
+      "duration": 3.76,
+      "text": "aquí tenemos, por ejemplo, el menú, que"
+    },
+    {
+      "start": 525.357,
+      "duration": 4.0,
+      "text": "es lo que cambia, y podemos mover"
+    },
+    {
+      "start": 527.677,
+      "duration": 4.08,
+      "text": "algunas cosillas, ¿no? Tiene cambia un"
+    },
+    {
+      "start": 529.357,
+      "duration": 3.88,
+      "text": "poquito la apariencia, pero en sí sigue"
+    },
+    {
+      "start": 531.757,
+      "duration": 3.18,
+      "text": "siendo igualito al que era"
+    },
+    {
+      "start": 533.237,
+      "duration": 3.58,
+      "text": "anteriormente, ¿no? Si nos metemos otra"
+    },
+    {
+      "start": 534.937,
+      "duration": 4.56,
+      "text": "vez a la apariencia, lo podemos meter"
+    },
+    {
+      "start": 536.817,
+      "duration": 5.48,
+      "text": "otra vez en oscuro y hacer una"
+    },
+    {
+      "start": 539.497,
+      "duration": 4.64,
+      "text": "configuración directa, ¿no? Ah, creo que"
+    },
+    {
+      "start": 542.297,
+      "duration": 5.68,
+      "text": "este no se puede poner en oscuro."
+    },
+    {
+      "start": 544.137,
+      "duration": 3.84,
+      "text": "A ver, déjenme ver."
+    },
+    {
+      "start": 549.417,
+      "duration": 3.52,
+      "text": "No, este no se pone en oscuro."
+    },
+    {
+      "start": 551.337,
+      "duration": 4.44,
+      "text": "Entonces, este no se pone en oscuro,"
+    },
+    {
+      "start": 552.937,
+      "duration": 5.36,
+      "text": "gente. No sé si sea un un bug o bien que"
+    },
+    {
+      "start": 555.777,
+      "duration": 3.64,
+      "text": "no permita hacerlo directamente, ¿no? Y"
+    },
+    {
+      "start": 558.297,
+      "duration": 3.4,
+      "text": "pues si nos vamos [música] otra vez a"
+    },
+    {
+      "start": 559.417,
+      "duration": 3.28,
+      "text": "temas, tenemos lo que es el otro tema,"
+    },
+    {
+      "start": 561.697,
+      "duration": 3.84,
+      "text": "HyperBA."
+    },
+    {
+      "start": 562.697,
+      "duration": 5.194,
+      "text": "Si lo ponemos en switch, se va a cambiar"
+    },
+    {
+      "start": 565.537,
+      "duration": 3.84,
+      "text": "directamente nuevamente."
+    },
+    {
+      "start": 567.891,
+      "duration": 2.686,
+      "text": "[música] Y pues bueno, vuelve a abrir"
+    },
+    {
+      "start": 569.377,
+      "duration": 3.754,
+      "text": "como si acabáramos de empezar"
+    },
+    {
+      "start": 570.577,
+      "duration": 6.04,
+      "text": "nuevamente. Ahora, aquí, como pueden"
+    },
+    {
+      "start": 573.131,
+      "duration": 5.686,
+      "text": "[música] ver, es totalmente diferente."
+    },
+    {
+      "start": 576.617,
+      "duration": 5.684,
+      "text": "Este es totalmente diferente y de aquí"
+    },
+    {
+      "start": 578.817,
+      "duration": 4.72,
+      "text": "tenemos que eh nos estorba lo que es el"
+    },
+    {
+      "start": 582.301,
+      "duration": 2.996,
+      "text": "[música]"
+    },
+    {
+      "start": 583.537,
+      "duration": 3.52,
+      "text": "el dock, ¿no? Lo que podemos hacer es"
+    },
+    {
+      "start": 585.297,
+      "duration": 4.36,
+      "text": "eliminarlo directamente, le damos click"
+    },
+    {
+      "start": 587.057,
+      "duration": 5.2,
+      "text": "derecho, [música]"
+    },
+    {
+      "start": 589.657,
+      "duration": 4.2,
+      "text": "settings del dock"
+    },
+    {
+      "start": 592.257,
+      "duration": 4.52,
+      "text": "y le ponemos autohide. Aquí ya se"
+    },
+    {
+      "start": 593.857,
+      "duration": 4.24,
+      "text": "esconde y aquí ya no nos estorba, ¿no?"
+    },
+    {
+      "start": 596.777,
+      "duration": 4.04,
+      "text": "Entonces, no hay problema, aquí se"
+    },
+    {
+      "start": 598.097,
+      "duration": 4.72,
+      "text": "esconde únicamente eh porque no nos"
+    },
+    {
+      "start": 600.817,
+      "duration": 4.32,
+      "text": "permite hacerlo, pero pues aquí está"
+    },
+    {
+      "start": 602.817,
+      "duration": 4.24,
+      "text": "todo, ¿no? Aquí está para que podamos"
+    },
+    {
+      "start": 605.137,
+      "duration": 3.52,
+      "text": "ejecutar todo. ¿Qué tiene de diferente"
+    },
+    {
+      "start": 607.057,
+      "duration": 3.761,
+      "text": "este? Pues bueno, aquí nos muestra lo"
+    },
+    {
+      "start": 608.657,
+      "duration": 3.961,
+      "text": "que es el uso de de memoria RAM. Aquí"
+    },
+    {
+      "start": 610.818,
+      "duration": 3.72,
+      "text": "tenemos igualmente el micrófono, el"
+    },
+    {
+      "start": 612.618,
+      "duration": 4.56,
+      "text": "brillo y el volumen, eh la distribución"
+    },
+    {
+      "start": 614.538,
+      "duration": 4.44,
+      "text": "del teclado, el reloj y el calendario,"
+    },
+    {
+      "start": 617.178,
+      "duration": 3.52,
+      "text": "la conexión a internet. Aquí tenemos"
+    },
+    {
+      "start": 618.978,
+      "duration": 4.36,
+      "text": "otra vez lo que son los atajos rápidos,"
+    },
+    {
+      "start": 620.698,
+      "duration": 4.32,
+      "text": "el portapapeles, las notificaciones, el"
+    },
+    {
+      "start": 623.338,
+      "duration": 3.4,
+      "text": "menú de aplicaciones, como pueden ver es"
+    },
+    {
+      "start": 625.018,
+      "duration": 3.84,
+      "text": "muy diferente."
+    },
+    {
+      "start": 626.738,
+      "duration": 4.24,
+      "text": "Y pues bueno, aquí podemos cambiar el"
+    },
+    {
+      "start": 628.858,
+      "duration": 4.44,
+      "text": "wallpaper rápidamente."
+    },
+    {
+      "start": 630.978,
+      "duration": 3.92,
+      "text": "Podemos ver este lo que es el wallpaper"
+    },
+    {
+      "start": 633.298,
+      "duration": 3.72,
+      "text": "directamente,"
+    },
+    {
+      "start": 634.898,
+      "duration": 4.28,
+      "text": "hacer una captura. Tenemos aquí las"
+    },
+    {
+      "start": 637.018,
+      "duration": 5.04,
+      "text": "notificaciones, las notas, si queremos"
+    },
+    {
+      "start": 639.178,
+      "duration": 5.8,
+      "text": "hacer alguna nota rápida, las tareas."
+    },
+    {
+      "start": 642.058,
+      "duration": 3.88,
+      "text": "Y agregamos alguna, el portapapeles."
+    },
+    {
+      "start": 644.978,
+      "duration": 3.2,
+      "text": "Aquí tenemos lo que se está"
+    },
+    {
+      "start": 645.938,
+      "duration": 5.52,
+      "text": "reproduciendo en la música, tenemos las"
+    },
+    {
+      "start": 648.178,
+      "duration": 4.76,
+      "text": "apps. Aquí tenemos el controlador de"
+    },
+    {
+      "start": 651.458,
+      "duration": 3.36,
+      "text": "archivos o el administrador de archivos,"
+    },
+    {
+      "start": 652.938,
+      "duration": 3.4,
+      "text": "en este caso está bugueado, debería de"
+    },
+    {
+      "start": 654.818,
+      "duration": 3.24,
+      "text": "abrir Nautilus."
+    },
+    {
+      "start": 656.338,
+      "duration": 4.32,
+      "text": "Aquí podemos ejecutar nuestra terminal,"
+    },
+    {
+      "start": 658.058,
+      "duration": 4.2,
+      "text": "aquí la pueden ver."
+    },
+    {
+      "start": 660.658,
+      "duration": 3.28,
+      "text": "Eh, aquí podemos ejecutar nuestro"
+    },
+    {
+      "start": 662.258,
+      "duration": 3.04,
+      "text": "navegador,"
+    },
+    {
+      "start": 663.938,
+      "duration": 3.66,
+      "text": "que igualmente como pueden ver está un"
+    },
+    {
+      "start": 665.298,
+      "duration": 4.4,
+      "text": "poquito bugueado, hay que repararlo."
+    },
+    {
+      "start": 667.598,
+      "duration": 3.98,
+      "text": "Podemos ver otra vez las notificaciones."
+    },
+    {
+      "start": 669.698,
+      "duration": 3.72,
+      "text": "Vamos a elegir nuestro wallpaper de"
+    },
+    {
+      "start": 671.578,
+      "duration": 4.92,
+      "text": "manera rápida. [música] Como pueden ver"
+    },
+    {
+      "start": 673.418,
+      "duration": 5.2,
+      "text": "aquí está. Esta es bastante buena esta"
+    },
+    {
+      "start": 676.498,
+      "duration": 3.96,
+      "text": "parte. Podemos ingresar directamente a"
+    },
+    {
+      "start": 678.618,
+      "duration": 3.12,
+      "text": "las configuraciones"
+    },
+    {
+      "start": 680.458,
+      "duration": 2.92,
+      "text": "y pues cambiar directamente la"
+    },
+    {
+      "start": 681.738,
+      "duration": 4.92,
+      "text": "apariencia. Este sí permite fondo"
+    },
+    {
+      "start": 683.378,
+      "duration": 5.72,
+      "text": "oscuro. Miren, este sí permite. Eh, aquí"
+    },
+    {
+      "start": 686.658,
+      "duration": 4.28,
+      "text": "igualmente podemos mover los temas. E"
+    },
+    {
+      "start": 689.098,
+      "duration": 3.96,
+      "text": "igualmente otra de las cosas que podemos"
+    },
+    {
+      "start": 690.938,
+      "duration": 4.56,
+      "text": "hacer aquí en nuestra pantalla de temas"
+    },
+    {
+      "start": 693.058,
+      "duration": 4.76,
+      "text": "es crear nuestros temas personalizados,"
+    },
+    {
+      "start": 695.498,
+      "duration": 3.6,
+      "text": "ponerles nombre y también hacer snapshot"
+    },
+    {
+      "start": 697.818,
+      "duration": 3.2,
+      "text": "de los mismos. ¿Qué quiero decir? Que le"
+    },
+    {
+      "start": 699.098,
+      "duration": 4.2,
+      "text": "tengamos un respaldo de ellos o hagamos"
+    },
+    {
+      "start": 701.018,
+      "duration": 4.88,
+      "text": "un guardado para utilizarlos cuando"
+    },
+    {
+      "start": 703.298,
+      "duration": 4.68,
+      "text": "nosotros queramos, ¿no? Entonces nos"
+    },
+    {
+      "start": 705.898,
+      "duration": 4.32,
+      "text": "permite personalizar, nos permite"
+    },
+    {
+      "start": 707.978,
+      "duration": 3.92,
+      "text": "agregar lo que queramos y dejarlos tal y"
+    },
+    {
+      "start": 710.218,
+      "duration": 3.4,
+      "text": "como nos gusten para guardarlos y si"
+    },
+    {
+      "start": 711.898,
+      "duration": 3.84,
+      "text": "queremos probar otra configuración"
+    },
+    {
+      "start": 713.618,
+      "duration": 3.76,
+      "text": "hacerlo y si no nos gusta regresarnos a"
+    },
+    {
+      "start": 715.738,
+      "duration": 3.84,
+      "text": "la que ya tenía."
+    },
+    {
+      "start": 717.378,
+      "duration": 5.28,
+      "text": "Y pues bueno, aquí también podemos ver"
+    },
+    {
+      "start": 719.578,
+      "duration": 4.8,
+      "text": "este lo que son nuestros workspace, ¿no?"
+    },
+    {
+      "start": 722.658,
+      "duration": 4.16,
+      "text": "Y como pueden ver este es el que más me"
+    },
+    {
+      "start": 724.378,
+      "duration": 4.88,
+      "text": "gusta a mí, es bastante diferente y pues"
+    },
+    {
+      "start": 726.818,
+      "duration": 5.4,
+      "text": "es bastante vistoso, ¿no? No tiene, no"
+    },
+    {
+      "start": 729.258,
+      "duration": 5.561,
+      "text": "es excesivamente vistoso, tiene lo"
+    },
+    {
+      "start": 732.218,
+      "duration": 4.665,
+      "text": "suficiente, no es ni tan tan ni muy muy,"
+    },
+    {
+      "start": 734.819,
+      "duration": 3.44,
+      "text": "pero pues es algo que me gusta bastante."
+    },
+    {
+      "start": 736.883,
+      "duration": 3.016,
+      "text": "[música]"
+    },
+    {
+      "start": 738.259,
+      "duration": 3.56,
+      "text": "Otra cosa de la que me di cuenta"
+    },
+    {
+      "start": 739.899,
+      "duration": 3.88,
+      "text": "mientras utilizaba esto, es que en las"
+    },
+    {
+      "start": 741.819,
+      "duration": 3.18,
+      "text": "esquinas inferiores, aquí tenemos los"
+    },
+    {
+      "start": 743.779,
+      "duration": 2.6,
+      "text": "quick settings."
+    },
+    {
+      "start": 744.999,
+      "duration": 3.5,
+      "text": "Aquí los podemos ver también, como"
+    },
+    {
+      "start": 746.379,
+      "duration": 5.08,
+      "text": "pueden ver. Y del otro lado, a la"
+    },
+    {
+      "start": 748.499,
+      "duration": 6.28,
+      "text": "derecha, contamos con el quick menu para"
+    },
+    {
+      "start": 751.459,
+      "duration": 5.04,
+      "text": "la captura. Entonces, está completito. Y"
+    },
+    {
+      "start": 754.779,
+      "duration": 3.96,
+      "text": "en la parte inferior [música] tenemos"
+    },
+    {
+      "start": 756.499,
+      "duration": 3.6,
+      "text": "también lo que es el menú de inicio o el"
+    },
+    {
+      "start": 758.739,
+      "duration": 2.64,
+      "text": "menú de aplicaciones."
+    },
+    {
+      "start": 760.099,
+      "duration": 3.76,
+      "text": "Es de las [música] cosas que, pues"
+    },
+    {
+      "start": 761.379,
+      "duration": 4.36,
+      "text": "bueno, tiene bastante curiosas y que se"
+    },
+    {
+      "start": 763.859,
+      "duration": 5.08,
+      "text": "me hacen más interesantes también de"
+    },
+    {
+      "start": 765.739,
+      "duration": 5.08,
+      "text": "esta menú que se llama HyperBA. Como"
+    },
+    {
+      "start": 768.939,
+      "duration": 3.94,
+      "text": "tal, esto es a grandes rasgos lo que es"
+    },
+    {
+      "start": 770.819,
+      "duration": 4.26,
+      "text": "la vista, ¿no? Si seguimos viendo lo que"
+    },
+    {
+      "start": 772.879,
+      "duration": 3.8,
+      "text": "son los settings, aquí podemos"
+    },
+    {
+      "start": 775.079,
+      "duration": 5.44,
+      "text": "configurar nuestro teclado y poner"
+    },
+    {
+      "start": 776.679,
+      "duration": 6.054,
+      "text": "alternativas, [música] impresoras."
+    },
+    {
+      "start": 780.519,
+      "duration": 4.08,
+      "text": "Aquí tenemos las opciones del sistema,"
+    },
+    {
+      "start": 782.733,
+      "duration": 3.266,
+      "text": "[música] sistema operativo, procesador y"
+    },
+    {
+      "start": 784.599,
+      "duration": 4.8,
+      "text": "todo. Aquí nos da lo que es nuestro"
+    },
+    {
+      "start": 785.999,
+      "duration": 6.56,
+      "text": "sistema como tal. Y aquí nos deja este"
+    },
+    {
+      "start": 789.399,
+      "duration": 5.04,
+      "text": "instalar Hypermod. Le damos que que sí."
+    },
+    {
+      "start": 792.559,
+      "duration": 3.68,
+      "text": "[música] Perdón, le damos que sí."
+    },
+    {
+      "start": 794.439,
+      "duration": 4.6,
+      "text": "Y en un momento más nos va a descargar"
+    },
+    {
+      "start": 796.239,
+      "duration": 5.56,
+      "text": "esta aplicación. [música] Ya instalado"
+    },
+    {
+      "start": 799.039,
+      "duration": 4.2,
+      "text": "Hypermod, entonces al darle click, lo"
+    },
+    {
+      "start": 801.799,
+      "duration": 3.76,
+      "text": "que va a pasar, se va a abrir esta nueva"
+    },
+    {
+      "start": 803.239,
+      "duration": 4.12,
+      "text": "ventanita que nos permite configurar"
+    },
+    {
+      "start": 805.559,
+      "duration": 3.48,
+      "text": "Hyperland a gran escala. Entonces"
+    },
+    {
+      "start": 807.359,
+      "duration": 3.72,
+      "text": "podemos personalizar varias cosas,"
+    },
+    {
+      "start": 809.039,
+      "duration": 5.0,
+      "text": "podemos mover la decoración, las"
+    },
+    {
+      "start": 811.079,
+      "duration": 5.52,
+      "text": "animaciones, el cursor, los keybindings,"
+    },
+    {
+      "start": 814.039,
+      "duration": 4.98,
+      "text": "aquí los podemos ver también. Eh también"
+    },
+    {
+      "start": 816.599,
+      "duration": 5.38,
+      "text": "los device, el teclado y toda la cosa."
+    },
+    {
+      "start": 819.019,
+      "duration": 5.44,
+      "text": "Monitores nuevamente, workspace, eh para"
+    },
+    {
+      "start": 821.979,
+      "duration": 3.84,
+      "text": "añadir reglas, los layouts. Aquí podemos"
+    },
+    {
+      "start": 824.459,
+      "duration": 3.4,
+      "text": "ver todo lo que es la configuración de"
+    },
+    {
+      "start": 825.819,
+      "duration": 4.733,
+      "text": "Hyperland de manera rápida y sencilla."
+    },
+    {
+      "start": 827.859,
+      "duration": 5.32,
+      "text": "El autostart, las las variables de"
+    },
+    {
+      "start": 830.552,
+      "duration": 4.467,
+      "text": "desarrollo, los profiles y los settings,"
+    },
+    {
+      "start": 833.179,
+      "duration": 3.32,
+      "text": "¿no? Donde se guardan. En este caso es"
+    },
+    {
+      "start": 835.019,
+      "duration": 3.28,
+      "text": "una aplicación que nos permite ver toda"
+    },
+    {
+      "start": 836.499,
+      "duration": 3.24,
+      "text": "esta parte y la veo bastante bien, ¿no?"
+    },
+    {
+      "start": 838.299,
+      "duration": 2.64,
+      "text": "Para que no estar entrando en archivos"
+    },
+    {
+      "start": 839.739,
+      "duration": 2.64,
+      "text": "de texto."
+    },
+    {
+      "start": 840.939,
+      "duration": 3.48,
+      "text": "Como pueden ver, pues ahí está esta"
+    },
+    {
+      "start": 842.379,
+      "duration": 4.52,
+      "text": "parte. Y pues bueno, en la configuración"
+    },
+    {
+      "start": 844.419,
+      "duration": 5.04,
+      "text": "de esta parte sería todo. Y como pueden"
+    },
+    {
+      "start": 846.899,
+      "duration": 4.8,
+      "text": "ver, es bastante bueno. Ahora, vamos"
+    },
+    {
+      "start": 849.459,
+      "duration": 4.8,
+      "text": "para ver las cosas buenas y las cosas"
+    },
+    {
+      "start": 851.699,
+      "duration": 5.782,
+      "text": "malas que tiene este dotfile. Entonces"
+    },
+    {
+      "start": 854.259,
+      "duration": 5.182,
+      "text": "vamos a comenzar con ellas. Muy bien,"
+    },
+    {
+      "start": 857.481,
+      "duration": 4.08,
+      "text": "ahora de las cosas buenas, me gusta que"
+    },
+    {
+      "start": 859.441,
+      "duration": 4.76,
+      "text": "tenga tres temas como tal, está bastante"
+    },
+    {
+      "start": 861.561,
+      "duration": 4.24,
+      "text": "bien esa parte, que tenga los tres temas"
+    },
+    {
+      "start": 864.201,
+      "duration": 3.84,
+      "text": "como tal para aplicarlos, es como si"
+    },
+    {
+      "start": 865.801,
+      "duration": 3.8,
+      "text": "tuviéramos dos dotfiles y medio porque"
+    },
+    {
+      "start": 868.041,
+      "duration": 3.36,
+      "text": "pues dos son muy parecidos y el tercero"
+    },
+    {
+      "start": 869.601,
+      "duration": 3.88,
+      "text": "es el que ya es un poco diferente."
+    },
+    {
+      "start": 871.401,
+      "duration": 4.24,
+      "text": "Contamos con la estabilidad de My Linux"
+    },
+    {
+      "start": 873.481,
+      "duration": 4.44,
+      "text": "for Work, que tengamos en cuenta que es"
+    },
+    {
+      "start": 875.641,
+      "duration": 4.16,
+      "text": "una personalización del mismo y pues"
+    },
+    {
+      "start": 877.921,
+      "duration": 5.0,
+      "text": "está bastante bien esa parte, ¿no?"
+    },
+    {
+      "start": 879.801,
+      "duration": 4.92,
+      "text": "Asimismo que el dotfile o el tema que"
+    },
+    {
+      "start": 882.921,
+      "duration": 4.28,
+      "text": "más me gustó es este, el HyperBA, que"
+    },
+    {
+      "start": 884.721,
+      "duration": 4.76,
+      "text": "está bastante bien optimizado, bastante"
+    },
+    {
+      "start": 887.201,
+      "duration": 4.0,
+      "text": "cómodo. Contamos con todo lo visual sin"
+    },
+    {
+      "start": 889.481,
+      "duration": 3.92,
+      "text": "que se rompa visualmente, o sea, sin que"
+    },
+    {
+      "start": 891.201,
+      "duration": 4.72,
+      "text": "se exagere lo visualizado [música] e"
+    },
+    {
+      "start": 893.401,
+      "duration": 4.04,
+      "text": "igualmente en cuanto a rendimiento pues"
+    },
+    {
+      "start": 895.921,
+      "duration": 4.28,
+      "text": "nos toca ver cuánto es lo que estamos"
+    },
+    {
+      "start": 897.441,
+      "duration": 5.36,
+      "text": "utilizando, ¿no? Así que vamos a ver"
+    },
+    {
+      "start": 900.201,
+      "duration": 4.48,
+      "text": "cuánto utiliza de RAM y todo al arrancar"
+    },
+    {
+      "start": 902.801,
+      "duration": 4.16,
+      "text": "e igualmente después de iniciar un"
+    },
+    {
+      "start": 904.681,
+      "duration": 4.76,
+      "text": "navegador y cerrar aplicaciones para ver"
+    },
+    {
+      "start": 906.961,
+      "duration": 5.16,
+      "text": "si no deja algunas cosas atoradas o las"
+    },
+    {
+      "start": 909.441,
+      "duration": 5.64,
+      "text": "sigue esperando para la ejecución, ¿no?"
+    },
+    {
+      "start": 912.121,
+      "duration": 4.68,
+      "text": "Entonces vamos a ver como tal. Muy bien,"
+    },
+    {
+      "start": 915.081,
+      "duration": 4.08,
+      "text": "en este caso reinicié para ver cuánto es"
+    },
+    {
+      "start": 916.801,
+      "duration": 3.88,
+      "text": "lo que estamos usando en sistema y pues"
+    },
+    {
+      "start": 919.161,
+      "duration": 3.08,
+      "text": "bueno, aquí podemos ver en lo que es"
+    },
+    {
+      "start": 920.681,
+      "duration": 4.04,
+      "text": "nuestro fastfetch que nos da desde un"
+    },
+    {
+      "start": 922.241,
+      "duration": 4.68,
+      "text": "inicio, que estamos utilizando nuestro"
+    },
+    {
+      "start": 924.721,
+      "duration": 5.2,
+      "text": "equipo de pruebas, ya saben, el Core i5"
+    },
+    {
+      "start": 926.921,
+      "duration": 5.4,
+      "text": "6500 con 16 de RAM, ¿no?"
+    },
+    {
+      "start": 929.921,
+      "duration": 6.0,
+      "text": "Estamos viendo en este momento que de"
+    },
+    {
+      "start": 932.321,
+      "duration": 5.88,
+      "text": "memoria RAM estamos usando 2.21 GB, es"
+    },
+    {
+      "start": 935.921,
+      "duration": 4.44,
+      "text": "un poquito alto como tal, pero nada del"
+    },
+    {
+      "start": 938.201,
+      "duration": 4.08,
+      "text": "otro mundo. Y pues ahora, si nos vamos"
+    },
+    {
+      "start": 940.361,
+      "duration": 4.76,
+      "text": "al btop como tal, aquí tenemos lo que"
+    },
+    {
+      "start": 942.281,
+      "duration": 6.2,
+      "text": "estamos utilizando, ¿no? Podemos ver que"
+    },
+    {
+      "start": 945.121,
+      "duration": 5.88,
+      "text": "nuestra GPU apenas se está utilizando"
+    },
+    {
+      "start": 948.481,
+      "duration": 4.6,
+      "text": "e igualmente eh nuestro procesador igual"
+    },
+    {
+      "start": 951.001,
+      "duration": 5.08,
+      "text": "no está utilizando nada. Y aquí cambia"
+    },
+    {
+      "start": 953.081,
+      "duration": 5.56,
+      "text": "el consumo de RAM, únicamente es de 1.73"
+    },
+    {
+      "start": 956.081,
+      "duration": 4.68,
+      "text": "GB, cambia un poco. Entonces es un"
+    },
+    {
+      "start": 958.641,
+      "duration": 3.565,
+      "text": "consumo bueno de RAM, no es exagerado,"
+    },
+    {
+      "start": 960.761,
+      "duration": 3.08,
+      "text": "lo cual nos permite trabajar de bastante"
+    },
+    {
+      "start": 962.206,
+      "duration": 4.075,
+      "text": "[música] bien. Ahora vamos a trabajar un"
+    },
+    {
+      "start": 963.841,
+      "duration": 5.24,
+      "text": "rato con ella y vemos después el consumo"
+    },
+    {
+      "start": 966.281,
+      "duration": 4.44,
+      "text": "de memoria RAM. Bueno, en este momento"
+    },
+    {
+      "start": 969.081,
+      "duration": 5.04,
+      "text": "ya abrí lo que es el navegador, ya"
+    },
+    {
+      "start": 970.721,
+      "duration": 4.4,
+      "text": "estuve trabajando un poco con ella, este"
+    },
+    {
+      "start": 974.121,
+      "duration": 3.12,
+      "text": "y estuve haciendo algunas"
+    },
+    {
+      "start": 975.121,
+      "duration": 3.521,
+      "text": "configuraciones para reparar algunas"
+    },
+    {
+      "start": 977.241,
+      "duration": 3.361,
+      "text": "cosas que nos estaban fallando aquí."
+    },
+    {
+      "start": 978.642,
+      "duration": 3.48,
+      "text": "También estuve consultando y pues el"
+    },
+    {
+      "start": 980.602,
+      "duration": 4.68,
+      "text": "consumo de RAM sube apenas 100 [música]"
+    },
+    {
+      "start": 982.122,
+      "duration": 4.96,
+      "text": "megas, entonces bastante bien. Eh,"
+    },
+    {
+      "start": 985.282,
+      "duration": 3.2,
+      "text": "cierra bien las aplicaciones, no es como"
+    },
+    {
+      "start": 987.082,
+      "duration": 3.76,
+      "text": "otros dotfiles que a veces se quedan"
+    },
+    {
+      "start": 988.482,
+      "duration": 4.4,
+      "text": "esperando órdenes o algo y sube el"
+    },
+    {
+      "start": 990.842,
+      "duration": 4.36,
+      "text": "consumo de RAM hasta un giga. Pero no,"
+    },
+    {
+      "start": 992.882,
+      "duration": 4.694,
+      "text": "todo bien, todo funciona bastante bien y"
+    },
+    {
+      "start": 995.202,
+      "duration": 2.92,
+      "text": "lo veo bastante cómodo para trabajar."
+    },
+    {
+      "start": 997.576,
+      "duration": 2.906,
+      "text": "[música]"
+    },
+    {
+      "start": 998.122,
+      "duration": 3.88,
+      "text": "Ahora, en cuanto a uso diario y"
+    },
+    {
+      "start": 1000.482,
+      "duration": 3.36,
+      "text": "comodidad, es bastante cómodo. Las"
+    },
+    {
+      "start": 1002.002,
+      "duration": 4.24,
+      "text": "configuraciones son bastante buenas, nos"
+    },
+    {
+      "start": 1003.842,
+      "duration": 4.16,
+      "text": "dejan hacer bastantes cosas sin estar"
+    },
+    {
+      "start": 1006.242,
+      "duration": 3.88,
+      "text": "batallando con archivos de texto ni"
+    },
+    {
+      "start": 1008.002,
+      "duration": 4.56,
+      "text": "configuraciones. Una de las cosas que me"
+    },
+    {
+      "start": 1010.122,
+      "duration": 4.36,
+      "text": "gustó es lo de displays, muchos dotfiles"
+    },
+    {
+      "start": 1012.562,
+      "duration": 4.56,
+      "text": "no lo tienen, entonces no nos permiten"
+    },
+    {
+      "start": 1014.482,
+      "duration": 4.709,
+      "text": "configurar rápidamente el monitor."
+    },
+    {
+      "start": 1017.122,
+      "duration": 2.68,
+      "text": "Igualmente pues lo que es los temas"
+    },
+    {
+      "start": 1019.191,
+      "duration": 2.771,
+      "text": "[música]"
+    },
+    {
+      "start": 1019.802,
+      "duration": 4.319,
+      "text": "que nos deja personalizarlos, cuenta con"
+    },
+    {
+      "start": 1021.962,
+      "duration": 5.4,
+      "text": "tres temas, la apariencia que nos deja"
+    },
+    {
+      "start": 1024.121,
+      "duration": 6.52,
+      "text": "moverla, eh agregar más cosas, entonces"
+    },
+    {
+      "start": 1027.362,
+      "duration": 5.32,
+      "text": "me parece bastante bueno. E igualmente"
+    },
+    {
+      "start": 1030.641,
+      "duration": 3.721,
+      "text": "podemos agregar wallpapers de"
+    },
+    {
+      "start": 1032.682,
+      "duration": 3.52,
+      "text": "movimiento, entonces ahorita les muestro"
+    },
+    {
+      "start": 1034.362,
+      "duration": 3.16,
+      "text": "el modo ya ejecutado. Y bueno, mi gente,"
+    },
+    {
+      "start": 1036.202,
+      "duration": 3.32,
+      "text": "entonces validando lo del live"
+    },
+    {
+      "start": 1037.522,
+      "duration": 4.52,
+      "text": "wallpaper, sí se pueden utilizar."
+    },
+    {
+      "start": 1039.522,
+      "duration": 4.28,
+      "text": "Debería de traer la opción de fábrica"
+    },
+    {
+      "start": 1042.042,
+      "duration": 4.24,
+      "text": "desde que lo instalan, sin embargo, yo"
+    },
+    {
+      "start": 1043.802,
+      "duration": 5.28,
+      "text": "tuve un pequeño error. El error fue que"
+    },
+    {
+      "start": 1046.282,
+      "duration": 4.2,
+      "text": "eh se arrancaba el wallpaper, pero este"
+    },
+    {
+      "start": 1049.082,
+      "duration": 3.54,
+      "text": "no se movía, o sea, solo se veía"
+    },
+    {
+      "start": 1050.482,
+      "duration": 4.42,
+      "text": "estático. Aquí el error fue que"
+    },
+    {
+      "start": 1052.622,
+      "duration": 4.28,
+      "text": "posiblemente no se me instaló algún este"
+    },
+    {
+      "start": 1054.902,
+      "duration": 5.72,
+      "text": "aplicativo. En este caso tuve que volver"
+    },
+    {
+      "start": 1056.902,
+      "duration": 6.4,
+      "text": "a reinstalar Socat y MPV Wallpaper, que"
+    },
+    {
+      "start": 1060.622,
+      "duration": 3.84,
+      "text": "es el que MPV Paper, perdón, que son las"
+    },
+    {
+      "start": 1063.302,
+      "duration": 2.96,
+      "text": "herramientas que se encargan de esta"
+    },
+    {
+      "start": 1064.462,
+      "duration": 3.8,
+      "text": "parte. Posiblemente algo hubo alguna"
+    },
+    {
+      "start": 1066.262,
+      "duration": 3.68,
+      "text": "falla durante mi instalación, no la"
+    },
+    {
+      "start": 1068.262,
+      "duration": 4.16,
+      "text": "percibí y por eso no se movían."
+    },
+    {
+      "start": 1069.942,
+      "duration": 4.44,
+      "text": "Entonces, como tal, sí debería ser"
+    },
+    {
+      "start": 1072.422,
+      "duration": 3.72,
+      "text": "compatible con live wallpapers desde un"
+    },
+    {
+      "start": 1074.382,
+      "duration": 3.64,
+      "text": "inicio, sin embargo, hay que validar"
+    },
+    {
+      "start": 1076.142,
+      "duration": 3.84,
+      "text": "esta parte, ¿no? Que se hayan instalado"
+    },
+    {
+      "start": 1078.022,
+      "duration": 3.76,
+      "text": "correctamente todas las dependencias."
+    },
+    {
+      "start": 1079.982,
+      "duration": 4.08,
+      "text": "Puede que haya tenido algún problema."
+    },
+    {
+      "start": 1081.782,
+      "duration": 4.52,
+      "text": "Entonces sí los podemos utilizar."
+    },
+    {
+      "start": 1084.062,
+      "duration": 5.68,
+      "text": "Igualmente otra función curiosa que"
+    },
+    {
+      "start": 1086.302,
+      "duration": 6.08,
+      "text": "cuenta este dotfile es que al apretar"
+    },
+    {
+      "start": 1089.742,
+      "duration": 4.6,
+      "text": "Windows + R nos sale este menú radial,"
+    },
+    {
+      "start": 1092.382,
+      "duration": 3.48,
+      "text": "el cual podemos seleccionar para abrir"
+    },
+    {
+      "start": 1094.342,
+      "duration": 3.84,
+      "text": "varias aplicaciones."
+    },
+    {
+      "start": 1095.862,
+      "duration": 6.321,
+      "text": "Y pues bueno, está bastante bien. Este"
+    },
+    {
+      "start": 1098.182,
+      "duration": 6.241,
+      "text": "menú radial me recuerda al Logitech"
+    },
+    {
+      "start": 1102.183,
+      "duration": 5.44,
+      "text": "que tiene este menú radial con lo que es"
+    },
+    {
+      "start": 1104.423,
+      "duration": 5.64,
+      "text": "el el el botón háptico. Y pues me"
+    },
+    {
+      "start": 1107.623,
+      "duration": 4.04,
+      "text": "imagino que si tienes este mouse, puedes"
+    },
+    {
+      "start": 1110.063,
+      "duration": 3.56,
+      "text": "utilizarlo sin ningún inconveniente,"
+    },
+    {
+      "start": 1111.663,
+      "duration": 4.08,
+      "text": "únicamente adaptando la función del"
+    },
+    {
+      "start": 1113.623,
+      "duration": 5.24,
+      "text": "mouse a que abra esta aplicación."
+    },
+    {
+      "start": 1115.743,
+      "duration": 5.08,
+      "text": "Entonces, bastante buena esta parte. Muy"
+    },
+    {
+      "start": 1118.863,
+      "duration": 4.44,
+      "text": "bien, ahora vamos por las cosas malas."
+    },
+    {
+      "start": 1120.823,
+      "duration": 4.28,
+      "text": "Algo de lo que no me gustó como tal, es"
+    },
+    {
+      "start": 1123.303,
+      "duration": 2.96,
+      "text": "que los atajos estos no sirvieran desde"
+    },
+    {
+      "start": 1125.103,
+      "duration": 3.04,
+      "text": "un principio."
+    },
+    {
+      "start": 1126.263,
+      "duration": 3.36,
+      "text": "Estos dos, el de files y el de browser."
+    },
+    {
+      "start": 1128.143,
+      "duration": 3.84,
+      "text": "¿Qué es lo que estaba esperando? El"
+    },
+    {
+      "start": 1129.623,
+      "duration": 4.64,
+      "text": "dotfiles que estuviéramos instalado Nemo"
+    },
+    {
+      "start": 1131.983,
+      "duration": 4.22,
+      "text": "y Zen Browser, ¿no? En este caso, ¿qué"
+    },
+    {
+      "start": 1134.263,
+      "duration": 3.98,
+      "text": "hice yo para corregir esta parte? Me"
+    },
+    {
+      "start": 1136.203,
+      "duration": 4.32,
+      "text": "tuve que meter a mi navegador de"
+    },
+    {
+      "start": 1138.243,
+      "duration": 3.96,
+      "text": "archivos, en este caso ya funciona. Y lo"
+    },
+    {
+      "start": 1140.523,
+      "duration": 4.0,
+      "text": "que tuve que hacer es irme a la carpeta"
+    },
+    {
+      "start": 1142.203,
+      "duration": 6.12,
+      "text": "personal, desbloquear las carpetas"
+    },
+    {
+      "start": 1144.523,
+      "duration": 6.8,
+      "text": "ocultas, irme a configuración, meterme a"
+    },
+    {
+      "start": 1148.323,
+      "duration": 3.76,
+      "text": "lo que es la carpeta de My Linux For"
+    },
+    {
+      "start": 1151.323,
+      "duration": 2.96,
+      "text": "Work."
+    },
+    {
+      "start": 1152.083,
+      "duration": 4.84,
+      "text": "Y ya aquí lo que tuve que hacer fue"
+    },
+    {
+      "start": 1154.283,
+      "duration": 6.04,
+      "text": "meterme a la carpeta [música]"
+    },
+    {
+      "start": 1156.923,
+      "duration": 5.88,
+      "text": "de settings. Y en este caso, buscar lo"
+    },
+    {
+      "start": 1160.323,
+      "duration": 4.44,
+      "text": "que era browser, abrirlo con algún"
+    },
+    {
+      "start": 1162.803,
+      "duration": 2.9,
+      "text": "editor de texto, en este caso Kate, por"
+    },
+    {
+      "start": 1164.763,
+      "duration": 2.96,
+      "text": "ejemplo."
+    },
+    {
+      "start": 1165.703,
+      "duration": 4.14,
+      "text": "Y cambiar aquí el nombre de [música]"
+    },
+    {
+      "start": 1167.723,
+      "duration": 4.64,
+      "text": "Brave a Firefox, ¿no? E hice tuve que"
+    },
+    {
+      "start": 1169.843,
+      "duration": 5.2,
+      "text": "hacer lo mismo en este caso con lo que"
+    },
+    {
+      "start": 1172.363,
+      "duration": 4.56,
+      "text": "es el file manager. Aquí igual lo"
+    },
+    {
+      "start": 1175.043,
+      "duration": 4.84,
+      "text": "tenemos. Lo que tuve que hacer es"
+    },
+    {
+      "start": 1176.923,
+      "duration": 4.44,
+      "text": "cambiarlo de Nemo a Dolphin. Ya"
+    },
+    {
+      "start": 1179.883,
+      "duration": 3.2,
+      "text": "guardando estos dos archivos de texto,"
+    },
+    {
+      "start": 1181.363,
+      "duration": 3.92,
+      "text": "de inmediato funcionaron los atajos de"
+    },
+    {
+      "start": 1183.083,
+      "duration": 4.0,
+      "text": "acá abajo e igualmente funcionaron los"
+    },
+    {
+      "start": 1185.283,
+      "duration": 2.8,
+      "text": "atajos del teclado porque tampoco"
+    },
+    {
+      "start": 1187.083,
+      "duration": 3.12,
+      "text": "funcionaban."
+    },
+    {
+      "start": 1188.083,
+      "duration": 5.08,
+      "text": "Windows [música] B de bueno, que nos da"
+    },
+    {
+      "start": 1190.203,
+      "duration": 4.53,
+      "text": "el navegador y Windows E que nos daba el"
+    },
+    {
+      "start": 1193.163,
+      "duration": 2.2,
+      "text": "el navegador de archivos. Entonces,"
+    },
+    {
+      "start": 1194.733,
+      "duration": 2.67,
+      "text": "[música]"
+    },
+    {
+      "start": 1195.363,
+      "duration": 4.28,
+      "text": "como tal esa parte, pues bueno, tuve que"
+    },
+    {
+      "start": 1197.403,
+      "duration": 4.12,
+      "text": "repararla como tal. E igualmente, como"
+    },
+    {
+      "start": 1199.643,
+      "duration": 4.16,
+      "text": "les decía, tuve que reparar lo que es el"
+    },
+    {
+      "start": 1201.523,
+      "duration": 4.8,
+      "text": "wallpaper, pero pues son cosas que hay"
+    },
+    {
+      "start": 1203.803,
+      "duration": 4.28,
+      "text": "que estar checando en esta parte. Y pues"
+    },
+    {
+      "start": 1206.323,
+      "duration": 3.52,
+      "text": "bueno, son de los problemas que he"
+    },
+    {
+      "start": 1208.083,
+      "duration": 4.0,
+      "text": "llegado a tener como tal. Lo demás"
+    },
+    {
+      "start": 1209.843,
+      "duration": 4.28,
+      "text": "funciona bien, es bastante estable, me"
+    },
+    {
+      "start": 1212.083,
+      "duration": 4.12,
+      "text": "gustó mucho. Y pues bueno, mi gente,"
+    },
+    {
+      "start": 1214.123,
+      "duration": 4.84,
+      "text": "espero que de mi parte que les haya"
+    },
+    {
+      "start": 1216.203,
+      "duration": 5.96,
+      "text": "gustado este video donde presentamos"
+    },
+    {
+      "start": 1218.963,
+      "duration": 5.782,
+      "text": "este poderoso dotfile My Linux For Work"
+    },
+    {
+      "start": 1222.163,
+      "duration": 3.822,
+      "text": "Light Crimson. Entonces, si les gustó,"
+    },
+    {
+      "start": 1224.745,
+      "duration": 2.8,
+      "text": "déjenme en los comentarios qué les"
+    },
+    {
+      "start": 1225.985,
+      "duration": 3.32,
+      "text": "pareció y muchas gracias por haber visto"
+    },
+    {
+      "start": 1227.545,
+      "duration": 3.2,
+      "text": "este video. Les agradezco a todos los"
+    },
+    {
+      "start": 1229.305,
+      "duration": 2.56,
+      "text": "que lo han visto. Cuídense, lávense y"
+    },
+    {
+      "start": 1230.745,
+      "duration": 5.84,
+      "text": "séquenselo. Nos vemos hasta la"
+    },
+    {
+      "start": 1231.865,
+      "duration": 4.72,
+      "text": "siguiente. Raxol se despide. Bye bye."
+    }
+  ]
+}

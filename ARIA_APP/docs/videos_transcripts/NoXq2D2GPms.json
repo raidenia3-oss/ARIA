@@ -1,0 +1,849 @@
+{
+  "success": true,
+  "video_id": "NoXq2D2GPms",
+  "language": "es",
+  "auto_generated": true,
+  "segment_count": 168,
+  "segments": [
+    {
+      "start": 0.0,
+      "duration": 4.8,
+      "text": "Hemos construido nuestro propio chat GPT"
+    },
+    {
+      "start": 2.5,
+      "duration": 6.0,
+      "text": "sin librerías pochas de Python. Hemos"
+    },
+    {
+      "start": 4.8,
+      "duration": 5.599,
+      "text": "usado C++ y un agente de código muy majo"
+    },
+    {
+      "start": 8.5,
+      "duration": 6.3,
+      "text": "que ha carrileado todo este proyecto."
+    },
+    {
+      "start": 10.399,
+      "duration": 6.301,
+      "text": "No me lo puedo creer. ¿Qué es eso?"
+    },
+    {
+      "start": 14.8,
+      "duration": 4.099,
+      "text": "Por favor, solo te pido que te suscribas"
+    },
+    {
+      "start": 16.7,
+      "duration": 4.0,
+      "text": "y me dejes un like. Déjamelo. Y puedo"
+    },
+    {
+      "start": 18.899,
+      "duration": 4.701,
+      "text": "decir que después de entrenarlo con"
+    },
+    {
+      "start": 20.7,
+      "duration": 5.3,
+      "text": "poemas de Luis de Góngora conseguí algo"
+    },
+    {
+      "start": 23.6,
+      "duration": 4.699,
+      "text": "increíble. Una pinchada en un"
+    },
+    {
+      "start": 26.0,
+      "duration": 3.899,
+      "text": "palo. Eh, no. A ver, no no no tan así en"
+    },
+    {
+      "start": 28.299,
+      "duration": 4.201,
+      "text": "verdad, pero digamos que se volvió un"
+    },
+    {
+      "start": 29.899,
+      "duration": 4.501,
+      "text": "poeta hasta arriba de LSD. Dietilamida"
+    },
+    {
+      "start": 32.5,
+      "duration": 3.799,
+      "text": "de ácido lisérgico, clase de química"
+    },
+    {
+      "start": 34.4,
+      "duration": 3.399,
+      "text": "online. Así que el plan es el siguiente."
+    },
+    {
+      "start": 36.299,
+      "duration": 3.601,
+      "text": "Primero vamos a migrar todos los"
+    },
+    {
+      "start": 37.799,
+      "duration": 4.3,
+      "text": "cálculos a CUDA para poder aprovechar la"
+    },
+    {
+      "start": 39.9,
+      "duration": 4.3,
+      "text": "potencia de nuestra GPU. Después"
+    },
+    {
+      "start": 42.099,
+      "duration": 3.901,
+      "text": "crearemos un dataloader capaz de"
+    },
+    {
+      "start": 44.2,
+      "duration": 3.599,
+      "text": "procesar todas las conversaciones con"
+    },
+    {
+      "start": 46.0,
+      "duration": 3.599,
+      "text": "las que entrenaremos al GPT y"
+    },
+    {
+      "start": 47.799,
+      "duration": 4.101,
+      "text": "aumentaremos sus millones de parámetros"
+    },
+    {
+      "start": 49.599,
+      "duration": 4.301,
+      "text": "para darle más capacidad de aprendizaje."
+    },
+    {
+      "start": 51.9,
+      "duration": 4.0,
+      "text": "Pero aún no te he dicho lo mejor. Vamos"
+    },
+    {
+      "start": 53.9,
+      "duration": 4.3,
+      "text": "a darle voz a nuestra creación. Vamos a"
+    },
+    {
+      "start": 55.9,
+      "duration": 4.1,
+      "text": "usar la API de Fish Audio, una"
+    },
+    {
+      "start": 58.2,
+      "duration": 6.099,
+      "text": "plataforma de inteligencia artificial"
+    },
+    {
+      "start": 60.0,
+      "duration": 4.299,
+      "text": "que permite convertir texto en voz."
+    },
+    {
+      "start": 65.5,
+      "duration": 3.699,
+      "text": "[grito]"
+    },
+    {
+      "start": 67.4,
+      "duration": 3.5,
+      "text": "Y que, por cierto, está patrocinando"
+    },
+    {
+      "start": 69.199,
+      "duration": 3.9,
+      "text": "este vídeo. Así que muchas gracias,"
+    },
+    {
+      "start": 70.9,
+      "duration": 4.799,
+      "text": "cabrones. Anteriormente para llegar a"
+    },
+    {
+      "start": 73.099,
+      "duration": 4.901,
+      "text": "los 1000 pasos teníamos que tirarnos un"
+    },
+    {
+      "start": 75.699,
+      "duration": 4.601,
+      "text": "día entero hasta que terminara. Bueno,"
+    },
+    {
+      "start": 78.0,
+      "duration": 4.9,
+      "text": "quizá exagero un poco, no tanto. Él los"
+    },
+    {
+      "start": 80.3,
+      "duration": 4.6,
+      "text": "bajaba a pedales. Así se me quitaban las"
+    },
+    {
+      "start": 82.9,
+      "duration": 4.5,
+      "text": "ganas de seguir. Así que decidí migrar"
+    },
+    {
+      "start": 84.9,
+      "duration": 4.6,
+      "text": "nuestro GPT a CUDA, una plataforma de"
+    },
+    {
+      "start": 87.4,
+      "duration": 4.0,
+      "text": "NVIDIA que permite utilizar la GPU para"
+    },
+    {
+      "start": 89.5,
+      "duration": 4.0,
+      "text": "ejecutar muchísimas operaciones en"
+    },
+    {
+      "start": 91.4,
+      "duration": 4.299,
+      "text": "paralelo. Gracias, NVIDIA. Porque"
+    },
+    {
+      "start": 93.5,
+      "duration": 3.9,
+      "text": "resulta que entrenar redes neuronales"
+    },
+    {
+      "start": 95.699,
+      "duration": 3.4,
+      "text": "requiere una cantidad absurda de"
+    },
+    {
+      "start": 97.4,
+      "duration": 4.9,
+      "text": "operaciones matriciales. Y mientras mi"
+    },
+    {
+      "start": 99.099,
+      "duration": 5.1,
+      "text": "GPU estaba sufriendo, mi RTX 3050"
+    },
+    {
+      "start": 102.3,
+      "duration": 4.1,
+      "text": "observaba cómo el mundo ardía. Pero"
+    },
+    {
+      "start": 104.199,
+      "duration": 4.201,
+      "text": "ahora le toca a ella. Eso sí, Cuba no"
+    },
+    {
+      "start": 106.4,
+      "duration": 3.4,
+      "text": "consiste en escribir esto."
+    },
+    {
+      "start": 108.4,
+      "duration": 3.699,
+      "text": "Y marchar a todo a dormir. Tuvimos que"
+    },
+    {
+      "start": 109.8,
+      "duration": 4.399,
+      "text": "cambiar de compilador, configurar CMake,"
+    },
+    {
+      "start": 112.099,
+      "duration": 4.201,
+      "text": "instalar el toolkit de NVIDIA, adaptar"
+    },
+    {
+      "start": 114.199,
+      "duration": 4.0,
+      "text": "todos los cálculos de nuestro GPT y yo"
+    },
+    {
+      "start": 116.3,
+      "duration": 3.792,
+      "text": "haciéndome una paja. Kimi se encargó de"
+    },
+    {
+      "start": 118.199,
+      "duration": 4.993,
+      "text": "migrar las multiplicaciones los"
+    },
+    {
+      "start": 120.092,
+      "duration": 5.2,
+      "text": "embeddings, la atención, el"
+    },
+    {
+      "start": 123.192,
+      "duration": 4.6,
+      "text": "y hasta el optimizador"
+    },
+    {
+      "start": 125.292,
+      "duration": 4.799,
+      "text": "Mereció cada token. Al principio"
+    },
+    {
+      "start": 127.792,
+      "duration": 4.9,
+      "text": "la mejora fue bastante mierdosa. Pasar"
+    },
+    {
+      "start": 130.091,
+      "duration": 4.501,
+      "text": "de 30 tokens por segundo a 60 no es la"
+    },
+    {
+      "start": 132.692,
+      "duration": 3.6,
+      "text": "gran cosa, pero tenemos la solución."
+    },
+    {
+      "start": 134.592,
+      "duration": 3.9,
+      "text": "Estábamos copiando continuamente"
+    },
+    {
+      "start": 136.292,
+      "duration": 4.0,
+      "text": "información entre la CPU y la GPU, así"
+    },
+    {
+      "start": 138.492,
+      "duration": 4.4,
+      "text": "que le pedí a Kimi que mantuviera los"
+    },
+    {
+      "start": 140.292,
+      "duration": 4.6,
+      "text": "pesos, las activaciones y los gradientes"
+    },
+    {
+      "start": 142.892,
+      "duration": 5.4,
+      "text": "directamente en la memoria de la"
+    },
+    {
+      "start": 144.892,
+      "duration": 5.6,
+      "text": "gráfica. Y entonces vino la luz. Pasamos"
+    },
+    {
+      "start": 148.292,
+      "duration": 5.9,
+      "text": "de unos 42 tokens por segundo entrenando"
+    },
+    {
+      "start": 150.492,
+      "duration": 6.7,
+      "text": "con la CPU optimizada a más de 1200 con"
+    },
+    {
+      "start": 154.192,
+      "duration": 4.8,
+      "text": "CUDA, casi 30 veces más rápido. Ahora"
+    },
+    {
+      "start": 157.192,
+      "duration": 4.3,
+      "text": "sí, estamos en modo sexo. Tengo que"
+    },
+    {
+      "start": 158.992,
+      "duration": 4.1,
+      "text": "decir que da placer ver como de rápido"
+    },
+    {
+      "start": 161.492,
+      "duration": 3.6,
+      "text": "es el entrenamiento. Pero a ver, a ver,"
+    },
+    {
+      "start": 163.092,
+      "duration": 3.7,
+      "text": "a ver, aún repetía fragmentos rotos de"
+    },
+    {
+      "start": 165.092,
+      "duration": 3.7,
+      "text": "poemas. Queremos que despierte de su"
+    },
+    {
+      "start": 166.792,
+      "duration": 5.0,
+      "text": "mundo de fantasía. ¿Qué hice? Destruir"
+    },
+    {
+      "start": 168.792,
+      "duration": 4.3,
+      "text": "los poemas de Góngora. Lo siento."
+    },
+    {
+      "start": 171.792,
+      "duration": 3.1,
+      "text": "Y buscar en"
+    },
+    {
+      "start": 173.092,
+      "duration": 3.8,
+      "text": "un dataset con unas 50.000"
+    },
+    {
+      "start": 174.892,
+      "duration": 4.8,
+      "text": "conversaciones en español. El problema"
+    },
+    {
+      "start": 176.892,
+      "duration": 4.6,
+      "text": "es que venía en JSON L, JSON Lines, un"
+    },
+    {
+      "start": 179.692,
+      "duration": 3.3,
+      "text": "formato donde cada línea contiene una"
+    },
+    {
+      "start": 181.492,
+      "duration": 3.5,
+      "text": "conversación estructurada con los"
+    },
+    {
+      "start": 182.992,
+      "duration": 4.2,
+      "text": "mensajes del usuario y del asistente."
+    },
+    {
+      "start": 184.992,
+      "duration": 3.9,
+      "text": "Necesitábamos adaptar nuestro sistema"
+    },
+    {
+      "start": 187.192,
+      "duration": 3.7,
+      "text": "para interpretar esas conversaciones y"
+    },
+    {
+      "start": 188.892,
+      "duration": 3.6,
+      "text": "convertirlas en tokens. Pero un"
+    },
+    {
+      "start": 190.892,
+      "duration": 3.4,
+      "text": "pequeñito problema que surgió, solo un"
+    },
+    {
+      "start": 192.492,
+      "duration": 3.6,
+      "text": "pequeñito, ¿eh? No, no es Me he fundido"
+    },
+    {
+      "start": 194.292,
+      "duration": 4.3,
+      "text": "los tokens de Kimi."
+    },
+    {
+      "start": 196.092,
+      "duration": 4.4,
+      "text": "¡No! Eso me pasa por ser ambicioso. Debí"
+    },
+    {
+      "start": 198.592,
+      "duration": 4.1,
+      "text": "de quedarme dormido, pero bueno, aún me"
+    },
+    {
+      "start": 200.492,
+      "duration": 4.0,
+      "text": "queda mi viejo amigo Codex. ¿Has usado"
+    },
+    {
+      "start": 202.692,
+      "duration": 4.5,
+      "text": "alguna vez un agente de código?"
+    },
+    {
+      "start": 204.492,
+      "duration": 4.6,
+      "text": "Coméntame cuál usas. Solo responderé a"
+    },
+    {
+      "start": 207.192,
+      "duration": 4.7,
+      "text": "los mejores. Le pedí que implementara un"
+    },
+    {
+      "start": 209.092,
+      "duration": 4.2,
+      "text": "lector de JSON L en C++ que identificara"
+    },
+    {
+      "start": 211.892,
+      "duration": 3.4,
+      "text": "quién estaba hablando y que aprovechara"
+    },
+    {
+      "start": 213.292,
+      "duration": 3.6,
+      "text": "los tokens especiales que ya habíamos"
+    },
+    {
+      "start": 215.292,
+      "duration": 3.1,
+      "text": "creado para separar los mensajes."
+    },
+    {
+      "start": 216.892,
+      "duration": 3.1,
+      "text": "También añadimos una opción llamada"
+    },
+    {
+      "start": 218.392,
+      "duration": 3.6,
+      "text": "Assistant Only para que el modelo"
+    },
+    {
+      "start": 219.992,
+      "duration": 4.3,
+      "text": "utilizara las preguntas del usuario como"
+    },
+    {
+      "start": 221.992,
+      "duration": 4.0,
+      "text": "contexto y aprendiera a predecir las"
+    },
+    {
+      "start": 224.292,
+      "duration": 3.9,
+      "text": "respuestas del asistente. Es decir, si"
+    },
+    {
+      "start": 225.992,
+      "duration": 3.8,
+      "text": "le pregunto cuánto es 2 + 2, quiero que"
+    },
+    {
+      "start": 228.192,
+      "duration": 3.2,
+      "text": "aprenda a responder cuatro. No quiero"
+    },
+    {
+      "start": 229.792,
+      "duration": 3.5,
+      "text": "que aprenda a predecir la siguiente"
+    },
+    {
+      "start": 231.392,
+      "duration": 3.8,
+      "text": "estupidez que voy a preguntar. Así que"
+    },
+    {
+      "start": 233.292,
+      "duration": 5.1,
+      "text": "tras comprobar que funcionaba, creamos"
+    },
+    {
+      "start": 235.192,
+      "duration": 4.4,
+      "text": "un nuevo vocabulario BPE,"
+    },
+    {
+      "start": 238.392,
+      "duration": 2.6,
+      "text": "y empezamos a entrenarlo con las"
+    },
+    {
+      "start": 239.592,
+      "duration": 3.602,
+      "text": "conversaciones. Y los primeros"
+    },
+    {
+      "start": 240.992,
+      "duration": 4.202,
+      "text": "resultados, bueno, parecían"
+    },
+    {
+      "start": 243.194,
+      "duration": 4.9,
+      "text": "El loss bajaba rapidísimo, todo iba"
+    },
+    {
+      "start": 245.194,
+      "duration": 5.018,
+      "text": "rapidísimo. Sospechoso. Así que decidí"
+    },
+    {
+      "start": 248.094,
+      "duration": 3.0,
+      "text": "hablar con él. Grave error."
+    },
+    {
+      "start": 250.212,
+      "duration": 3.082,
+      "text": "[quejido]"
+    },
+    {
+      "start": 251.094,
+      "duration": 2.2,
+      "text": "Hola."
+    },
+    {
+      "start": 261.194,
+      "duration": 3.8,
+      "text": "Un loss bajo no significa necesariamente"
+    },
+    {
+      "start": 263.294,
+      "duration": 3.3,
+      "text": "que el modelo sepa conversar, así que"
+    },
+    {
+      "start": 264.994,
+      "duration": 3.5,
+      "text": "tocó revisar las máscaras, los"
+    },
+    {
+      "start": 266.594,
+      "duration": 3.7,
+      "text": "gradientes, el cálculo del error y"
+    },
+    {
+      "start": 268.494,
+      "duration": 3.3,
+      "text": "comprobar que realmente estuviera"
+    },
+    {
+      "start": 270.294,
+      "duration": 3.5,
+      "text": "aprendiendo de las respuestas. Cabe"
+    },
+    {
+      "start": 271.794,
+      "duration": 3.9,
+      "text": "aclarar que nuestro GPT seguía siendo"
+    },
+    {
+      "start": 273.794,
+      "duration": 3.4,
+      "text": "bastante pequeño, unos 4 millones de"
+    },
+    {
+      "start": 275.694,
+      "duration": 3.4,
+      "text": "parámetros que sí, puede parecer mucho,"
+    },
+    {
+      "start": 277.194,
+      "duration": 3.5,
+      "text": "pero en verdad no lo es. Por eso empecé"
+    },
+    {
+      "start": 279.094,
+      "duration": 2.9,
+      "text": "a experimentar con la arquitectura,"
+    },
+    {
+      "start": 280.694,
+      "duration": 2.7,
+      "text": "aumenté las dimensiones de los"
+    },
+    {
+      "start": 281.994,
+      "duration": 3.3,
+      "text": "embeddings, el número de bloques"
+    },
+    {
+      "start": 283.394,
+      "duration": 3.3,
+      "text": "Transformer y bueno, ya sabéis, cosas de"
+    },
+    {
+      "start": 285.294,
+      "duration": 4.7,
+      "text": "inteligentes. De 4 millones de"
+    },
+    {
+      "start": 286.694,
+      "duration": 4.8,
+      "text": "parámetros a 17, luego 50 millones,"
+    },
+    {
+      "start": 289.994,
+      "duration": 3.5,
+      "text": "además de hacer un preentrenamiento para"
+    },
+    {
+      "start": 291.494,
+      "duration": 3.9,
+      "text": "que aprendiera español y luego un fine"
+    },
+    {
+      "start": 293.494,
+      "duration": 4.4,
+      "text": "tuning conversacional."
+    },
+    {
+      "start": 295.394,
+      "duration": 3.5,
+      "text": "Ya está, Y al final conseguimos"
+    },
+    {
+      "start": 297.894,
+      "duration": 2.7,
+      "text": "esto."
+    },
+    {
+      "start": 298.894,
+      "duration": 2.6,
+      "text": "¿Cuál es la capital de España? A ver. La"
+    },
+    {
+      "start": 300.594,
+      "duration": 2.9,
+      "text": "capital de España es la capital de"
+    },
+    {
+      "start": 301.494,
+      "duration": 4.4,
+      "text": "España. Bueno, vale, bueno, eh, pero lo"
+    },
+    {
+      "start": 303.494,
+      "duration": 4.9,
+      "text": "ha respondido bien."
+    },
+    {
+      "start": 305.894,
+      "duration": 2.5,
+      "text": "A secas."
+    },
+    {
+      "start": 311.294,
+      "duration": 2.4,
+      "text": "Y la línea inicial es un enfoque"
+    },
+    {
+      "start": 312.394,
+      "duration": 3.5,
+      "text": "educativo que busca aprender sobre una"
+    },
+    {
+      "start": 313.694,
+      "duration": 3.6,
+      "text": "persona, que es lo que se Esto es algo"
+    },
+    {
+      "start": 315.894,
+      "duration": 3.3,
+      "text": "increíble. Se siente como tener una"
+    },
+    {
+      "start": 317.294,
+      "duration": 3.6,
+      "text": "mascota, pero que habla."
+    },
+    {
+      "start": 319.194,
+      "duration": 3.3,
+      "text": "A veces responde a algo razonable, otras"
+    },
+    {
+      "start": 320.894,
+      "duration": 2.9,
+      "text": "me insulta sin venir a cuento. Bueno, ya"
+    },
+    {
+      "start": 322.494,
+      "duration": 2.6,
+      "text": "sabéis, chicos, cosas de la vida,"
+    },
+    {
+      "start": 323.794,
+      "duration": 3.1,
+      "text": "¿verdad? Cosas entre amigos. Pero"
+    },
+    {
+      "start": 325.094,
+      "duration": 4.2,
+      "text": "faltaba, a lo mejor, darle cuerdas"
+    },
+    {
+      "start": 326.894,
+      "duration": 3.9,
+      "text": "vocales a mi nuevo amigo. Y aquí entra"
+    },
+    {
+      "start": 329.294,
+      "duration": 3.0,
+      "text": "Fish Audio que, como ya dije"
+    },
+    {
+      "start": 330.794,
+      "duration": 3.5,
+      "text": "anteriormente, nos va a permitir"
+    },
+    {
+      "start": 332.294,
+      "duration": 3.8,
+      "text": "convertir el texto en voz. Y con su"
+    },
+    {
+      "start": 334.294,
+      "duration": 4.0,
+      "text": "último modelo vamos a darle un poco de"
+    },
+    {
+      "start": 336.094,
+      "duration": 5.219,
+      "text": "dramatismo al asunto. Y este es el"
+    },
+    {
+      "start": 338.294,
+      "duration": 3.019,
+      "text": "resultado. [risas]"
+    },
+    {
+      "start": 342.094,
+      "duration": 7.0,
+      "text": "El cielo es una figura muy grande que"
+    },
+    {
+      "start": 345.194,
+      "duration": 6.7,
+      "text": "contiene el cielo, las nubes brillantes"
+    },
+    {
+      "start": 349.094,
+      "duration": 5.7,
+      "text": "y azules."
+    },
+    {
+      "start": 351.894,
+      "duration": 6.4,
+      "text": "La capital es Francia."
+    },
+    {
+      "start": 354.794,
+      "duration": 6.0,
+      "text": "Algunos gatos tienen diferentes colores,"
+    },
+    {
+      "start": 358.294,
+      "duration": 8.2,
+      "text": "pero generalmente son de forma más"
+    },
+    {
+      "start": 360.794,
+      "duration": 5.7,
+      "text": "natural y menos común en algunos casos."
+    }
+  ]
+}

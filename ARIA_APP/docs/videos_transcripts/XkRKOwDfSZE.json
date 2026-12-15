@@ -1,0 +1,1384 @@
+{
+  "success": true,
+  "video_id": "XkRKOwDfSZE",
+  "language": "en",
+  "auto_generated": true,
+  "segment_count": 275,
+  "segments": [
+    {
+      "start": 0.0,
+      "duration": 4.5,
+      "text": "So, what you're looking at here is a web"
+    },
+    {
+      "start": 2.0,
+      "duration": 5.3,
+      "text": "app on my MacBook doing object detection"
+    },
+    {
+      "start": 4.5,
+      "duration": 5.2,
+      "text": "on my webcam feed in real time. There's"
+    },
+    {
+      "start": 7.3,
+      "duration": 4.8,
+      "text": "no cloud API involved here because"
+    },
+    {
+      "start": 9.7,
+      "duration": 4.5,
+      "text": "everything runs locally on the laptop"
+    },
+    {
+      "start": 12.1,
+      "duration": 5.3,
+      "text": "and it's powered by a tiny model that's"
+    },
+    {
+      "start": 14.2,
+      "duration": 5.8,
+      "text": "only 22 megabytes in size. And this one"
+    },
+    {
+      "start": 17.4,
+      "duration": 5.8,
+      "text": "tiny model can name every object it"
+    },
+    {
+      "start": 20.0,
+      "duration": 6.0,
+      "text": "sees, draw masks around each object, do"
+    },
+    {
+      "start": 23.2,
+      "duration": 4.8,
+      "text": "live OCR, figure out how the objects"
+    },
+    {
+      "start": 26.0,
+      "duration": 4.2,
+      "text": "relate to each other, and it can even"
+    },
+    {
+      "start": 28.0,
+      "duration": 4.9,
+      "text": "answer structured questions about the"
+    },
+    {
+      "start": 30.2,
+      "duration": 5.2,
+      "text": "scene all in one single pass. So, the"
+    },
+    {
+      "start": 32.9,
+      "duration": 4.6,
+      "text": "model I'm talking about is called Mirage"
+    },
+    {
+      "start": 35.4,
+      "duration": 4.4,
+      "text": "and it comes from Cactus Compute, the"
+    },
+    {
+      "start": 37.5,
+      "duration": 4.3,
+      "text": "same team behind small edge models like"
+    },
+    {
+      "start": 39.8,
+      "duration": 4.1,
+      "text": "Needle and Whistle, which I've already"
+    },
+    {
+      "start": 41.8,
+      "duration": 3.9,
+      "text": "covered in my previous videos on this"
+    },
+    {
+      "start": 43.9,
+      "duration": 4.1,
+      "text": "channel. In today's video, we're going"
+    },
+    {
+      "start": 45.7,
+      "duration": 4.5,
+      "text": "to take a look at what Mirage is, how it"
+    },
+    {
+      "start": 48.0,
+      "duration": 4.3,
+      "text": "manages to do so much in such a small"
+    },
+    {
+      "start": 50.2,
+      "duration": 4.5,
+      "text": "package, and then we're going to run it"
+    },
+    {
+      "start": 52.3,
+      "duration": 4.3,
+      "text": "locally on my MacBook and do some tests"
+    },
+    {
+      "start": 54.7,
+      "duration": 3.595,
+      "text": "on it. It's going to be a lot of fun, so"
+    },
+    {
+      "start": 56.6,
+      "duration": 3.715,
+      "text": "let's dive into it."
+    },
+    {
+      "start": 58.295,
+      "duration": 2.02,
+      "text": "[music]"
+    },
+    {
+      "start": 62.4,
+      "duration": 5.1,
+      "text": "So, Mirage is a small vision model that"
+    },
+    {
+      "start": 64.8,
+      "duration": 5.0,
+      "text": "Cactus Compute released on November 6th"
+    },
+    {
+      "start": 67.5,
+      "duration": 4.5,
+      "text": "and it's built for phones, wearables,"
+    },
+    {
+      "start": 69.8,
+      "duration": 4.7,
+      "text": "robots, and other devices that don't"
+    },
+    {
+      "start": 72.0,
+      "duration": 4.6,
+      "text": "have much compute to spare. And the idea"
+    },
+    {
+      "start": 74.5,
+      "duration": 4.4,
+      "text": "is that you give it a single image and"
+    },
+    {
+      "start": 76.6,
+      "duration": 4.0,
+      "text": "it gives you back one structured JSON"
+    },
+    {
+      "start": 78.9,
+      "duration": 3.8,
+      "text": "record that covers pretty much"
+    },
+    {
+      "start": 80.6,
+      "duration": 3.8,
+      "text": "everything you'd want to know about that"
+    },
+    {
+      "start": 82.7,
+      "duration": 4.2,
+      "text": "image. You get a description of the"
+    },
+    {
+      "start": 84.4,
+      "duration": 4.4,
+      "text": "scene, like the setting, the lighting,"
+    },
+    {
+      "start": 86.9,
+      "duration": 4.1,
+      "text": "and the surface, and you get a list of"
+    },
+    {
+      "start": 88.8,
+      "duration": 4.2,
+      "text": "objects with bounding boxes and"
+    },
+    {
+      "start": 91.0,
+      "duration": 4.4,
+      "text": "attributes like color, shape, or"
+    },
+    {
+      "start": 93.0,
+      "duration": 4.6,
+      "text": "material. And the object names aren't"
+    },
+    {
+      "start": 95.4,
+      "duration": 4.1,
+      "text": "limited to a fixed list either. So, this"
+    },
+    {
+      "start": 97.6,
+      "duration": 4.1,
+      "text": "model can name pretty much anything it"
+    },
+    {
+      "start": 99.5,
+      "duration": 5.2,
+      "text": "sees. And on top of that, it draws a"
+    },
+    {
+      "start": 101.7,
+      "duration": 5.3,
+      "text": "mask around each object, reads any text"
+    },
+    {
+      "start": 104.7,
+      "duration": 3.9,
+      "text": "in an image, and tells you how the"
+    },
+    {
+      "start": 107.0,
+      "duration": 4.1,
+      "text": "objects relate to each other. For"
+    },
+    {
+      "start": 108.6,
+      "duration": 4.5,
+      "text": "example, it understands that a sign is"
+    },
+    {
+      "start": 111.1,
+      "duration": 4.2,
+      "text": "attached to a pole. There's also a very"
+    },
+    {
+      "start": 113.1,
+      "duration": 4.8,
+      "text": "useful feature called Forms, where you"
+    },
+    {
+      "start": 115.3,
+      "duration": 5.192,
+      "text": "can hand Mirage a small schema, for"
+    },
+    {
+      "start": 117.9,
+      "duration": 5.192,
+      "text": "example, a field that has to be of these"
+    },
+    {
+      "start": 120.492,
+      "duration": 5.6,
+      "text": "choices or a number between zero and"
+    },
+    {
+      "start": 123.092,
+      "duration": 5.1,
+      "text": "ten, and it fills that form in and gives"
+    },
+    {
+      "start": 126.092,
+      "duration": 4.1,
+      "text": "you probabilities for each option. So"
+    },
+    {
+      "start": 128.192,
+      "duration": 4.0,
+      "text": "instead of parsing free text from a"
+    },
+    {
+      "start": 130.192,
+      "duration": 4.1,
+      "text": "vision language model and hoping it"
+    },
+    {
+      "start": 132.192,
+      "duration": 4.1,
+      "text": "comes back in the right format, you get"
+    },
+    {
+      "start": 134.292,
+      "duration": 3.9,
+      "text": "an answer you can drop straight into"
+    },
+    {
+      "start": 136.292,
+      "duration": 3.7,
+      "text": "your code. And the descriptions work in"
+    },
+    {
+      "start": 138.192,
+      "duration": 4.4,
+      "text": "seven languages and the whole thing is"
+    },
+    {
+      "start": 139.992,
+      "duration": 4.9,
+      "text": "released under Apache 2.0 license"
+    },
+    {
+      "start": 142.592,
+      "duration": 4.9,
+      "text": "including the runtime binaries. So how"
+    },
+    {
+      "start": 144.892,
+      "duration": 5.3,
+      "text": "does a model with 51 million parameters"
+    },
+    {
+      "start": 147.492,
+      "duration": 5.7,
+      "text": "do all of this? Well, they use an image"
+    },
+    {
+      "start": 150.192,
+      "duration": 4.7,
+      "text": "encoder that takes the picture at 512"
+    },
+    {
+      "start": 153.192,
+      "duration": 4.4,
+      "text": "pixels and runs it through a"
+    },
+    {
+      "start": 154.892,
+      "duration": 5.7,
+      "text": "convolutional stem at five stages until"
+    },
+    {
+      "start": 157.592,
+      "duration": 5.1,
+      "text": "it ends up with 16 by 16 grid of image"
+    },
+    {
+      "start": 160.592,
+      "duration": 4.2,
+      "text": "cells. That grid then goes through"
+    },
+    {
+      "start": 162.692,
+      "duration": 4.3,
+      "text": "attention blocks with grouped query"
+    },
+    {
+      "start": 164.792,
+      "duration": 4.5,
+      "text": "attention and a few register tokens"
+    },
+    {
+      "start": 166.992,
+      "duration": 4.0,
+      "text": "which helps the model keep a global view"
+    },
+    {
+      "start": 169.292,
+      "duration": 4.0,
+      "text": "of the whole scene. And another"
+    },
+    {
+      "start": 170.992,
+      "duration": 5.6,
+      "text": "interesting trick in the encoder is a"
+    },
+    {
+      "start": 173.292,
+      "duration": 5.2,
+      "text": "layer cactus calls H Conv Glue. So with"
+    },
+    {
+      "start": 176.592,
+      "duration": 5.8,
+      "text": "this method, instead of using the full"
+    },
+    {
+      "start": 178.492,
+      "duration": 6.8,
+      "text": "512 by 512 weight matrix, it wraps a few"
+    },
+    {
+      "start": 182.392,
+      "duration": 5.4,
+      "text": "small banded convolutions between fixed"
+    },
+    {
+      "start": 185.292,
+      "duration": 4.5,
+      "text": "Walsh-Hadamard transforms which makes"
+    },
+    {
+      "start": 187.792,
+      "duration": 3.9,
+      "text": "the channels without needing any learned"
+    },
+    {
+      "start": 189.792,
+      "duration": 6.1,
+      "text": "weights at all. And each one of those"
+    },
+    {
+      "start": 191.692,
+      "duration": 6.4,
+      "text": "layers only stores 512 by 65 weights"
+    },
+    {
+      "start": 195.892,
+      "duration": 4.4,
+      "text": "which is roughly eight times fewer than"
+    },
+    {
+      "start": 198.092,
+      "duration": 4.4,
+      "text": "a regular dense layer would need. And"
+    },
+    {
+      "start": 200.292,
+      "duration": 4.2,
+      "text": "from there, the features go into a few"
+    },
+    {
+      "start": 202.492,
+      "duration": 4.6,
+      "text": "specialized heads. There's a detection"
+    },
+    {
+      "start": 204.492,
+      "duration": 5.0,
+      "text": "head for the boxes, a mask head that"
+    },
+    {
+      "start": 207.092,
+      "duration": 5.0,
+      "text": "builds each object's mask from a set of"
+    },
+    {
+      "start": 209.492,
+      "duration": 4.5,
+      "text": "shared prototypes, and a text reader"
+    },
+    {
+      "start": 212.092,
+      "duration": 4.1,
+      "text": "that only runs on the regions the"
+    },
+    {
+      "start": 213.992,
+      "duration": 4.1,
+      "text": "detector marked as text which saves a"
+    },
+    {
+      "start": 216.192,
+      "duration": 3.7,
+      "text": "lot of work for images that don't have"
+    },
+    {
+      "start": 218.092,
+      "duration": 4.1,
+      "text": "any writing in them. And finally,"
+    },
+    {
+      "start": 219.892,
+      "duration": 4.4,
+      "text": "there's an eight layer decoder that"
+    },
+    {
+      "start": 222.192,
+      "duration": 4.1,
+      "text": "writes the JSON. And it comes from the"
+    },
+    {
+      "start": 224.292,
+      "duration": 4.3,
+      "text": "same family of layers that needle and"
+    },
+    {
+      "start": 226.292,
+      "duration": 5.1,
+      "text": "whistle use. And instead of spelling out"
+    },
+    {
+      "start": 228.592,
+      "duration": 5.2,
+      "text": "every box coordinate token by token, it"
+    },
+    {
+      "start": 231.392,
+      "duration": 4.8,
+      "text": "simply refers back to boxes that were"
+    },
+    {
+      "start": 233.792,
+      "duration": 4.3,
+      "text": "already detected, so it has a lot less"
+    },
+    {
+      "start": 236.192,
+      "duration": 3.7,
+      "text": "to generate. And the last piece is"
+    },
+    {
+      "start": 238.092,
+      "duration": 4.4,
+      "text": "quantization. Most of the weight"
+    },
+    {
+      "start": 239.892,
+      "duration": 4.702,
+      "text": "matrices are stored at just two bits."
+    },
+    {
+      "start": 242.492,
+      "duration": 4.002,
+      "text": "The embeddings and routing matrices are"
+    },
+    {
+      "start": 244.594,
+      "duration": 4.5,
+      "text": "kept at four bits and a handful of"
+    },
+    {
+      "start": 246.494,
+      "duration": 4.5,
+      "text": "sensitive tensors stay at 16 bit"
+    },
+    {
+      "start": 249.094,
+      "duration": 3.9,
+      "text": "floating point. And that's exactly how"
+    },
+    {
+      "start": 250.994,
+      "duration": 4.9,
+      "text": "they managed to get the whole thing down"
+    },
+    {
+      "start": 252.994,
+      "duration": 6.3,
+      "text": "to around 22 megabytes. And Cactus says"
+    },
+    {
+      "start": 255.894,
+      "duration": 7.0,
+      "text": "it runs in 74 milliseconds on the MPU of"
+    },
+    {
+      "start": 259.294,
+      "duration": 6.0,
+      "text": "a Samsung Galaxy S26 and in 107"
+    },
+    {
+      "start": 262.894,
+      "duration": 4.2,
+      "text": "milliseconds on its CPU. And the reason"
+    },
+    {
+      "start": 265.294,
+      "duration": 3.7,
+      "text": "why this model is so cool is that"
+    },
+    {
+      "start": 267.094,
+      "duration": 4.2,
+      "text": "getting all of this out of an image"
+    },
+    {
+      "start": 268.994,
+      "duration": 4.8,
+      "text": "today usually means stitching together"
+    },
+    {
+      "start": 271.294,
+      "duration": 5.5,
+      "text": "several models like an object detector,"
+    },
+    {
+      "start": 273.794,
+      "duration": 5.4,
+      "text": "an OCR engine, a segmentation model, and"
+    },
+    {
+      "start": 276.794,
+      "duration": 4.8,
+      "text": "maybe even a small vision language model"
+    },
+    {
+      "start": 279.194,
+      "duration": 5.3,
+      "text": "on top of that. But Mirage puts all of"
+    },
+    {
+      "start": 281.594,
+      "duration": 5.2,
+      "text": "that into one small file with one output"
+    },
+    {
+      "start": 284.494,
+      "duration": 4.7,
+      "text": "format and the runtime is available for"
+    },
+    {
+      "start": 286.794,
+      "duration": 5.1,
+      "text": "17 targets from Linux servers and"
+    },
+    {
+      "start": 289.194,
+      "duration": 4.9,
+      "text": "Windows machines to Android, iOS, and"
+    },
+    {
+      "start": 291.894,
+      "duration": 3.4,
+      "text": "even WebAssembly in the browser. Now,"
+    },
+    {
+      "start": 294.094,
+      "duration": 3.0,
+      "text": "you might be wondering how is this"
+    },
+    {
+      "start": 295.294,
+      "duration": 3.9,
+      "text": "different from something like YOLO,"
+    },
+    {
+      "start": 297.094,
+      "duration": 4.0,
+      "text": "which has been the go-to model for"
+    },
+    {
+      "start": 299.194,
+      "duration": 4.6,
+      "text": "object detection for years. For plain"
+    },
+    {
+      "start": 301.094,
+      "duration": 4.4,
+      "text": "detection, YOLO is still faster and more"
+    },
+    {
+      "start": 303.794,
+      "duration": 3.8,
+      "text": "proven and it comes with published"
+    },
+    {
+      "start": 305.494,
+      "duration": 4.7,
+      "text": "accuracy scores, which Mirage doesn't"
+    },
+    {
+      "start": 307.594,
+      "duration": 4.9,
+      "text": "have. But YOLO only knows the classes it"
+    },
+    {
+      "start": 310.194,
+      "duration": 5.4,
+      "text": "was trained on, which is usually a fixed"
+    },
+    {
+      "start": 312.494,
+      "duration": 5.6,
+      "text": "list of about 80 everyday objects. And a"
+    },
+    {
+      "start": 315.594,
+      "duration": 5.2,
+      "text": "standard YOLO model gives you boxes and"
+    },
+    {
+      "start": 318.094,
+      "duration": 5.3,
+      "text": "labels, but not much else. So if you"
+    },
+    {
+      "start": 320.794,
+      "duration": 4.7,
+      "text": "also want to read the text in the image,"
+    },
+    {
+      "start": 323.394,
+      "duration": 4.2,
+      "text": "understand how the objects relate to"
+    },
+    {
+      "start": 325.494,
+      "duration": 4.8,
+      "text": "each other or answer a question about a"
+    },
+    {
+      "start": 327.594,
+      "duration": 5.0,
+      "text": "scene, you'd have to add an OCR engine"
+    },
+    {
+      "start": 330.294,
+      "duration": 4.5,
+      "text": "and a bunch of your own logic on top of"
+    },
+    {
+      "start": 332.594,
+      "duration": 4.4,
+      "text": "it. So Mirage gives you all of that from"
+    },
+    {
+      "start": 334.794,
+      "duration": 4.8,
+      "text": "one call. So I would think of it as a"
+    },
+    {
+      "start": 336.994,
+      "duration": 4.6,
+      "text": "small all-in-one model for understanding"
+    },
+    {
+      "start": 339.594,
+      "duration": 3.9,
+      "text": "what's going on in an image. And that's"
+    },
+    {
+      "start": 341.594,
+      "duration": 4.5,
+      "text": "exactly what I wanted to test out, so I"
+    },
+    {
+      "start": 343.494,
+      "duration": 5.5,
+      "text": "built a small web app with Mirage that"
+    },
+    {
+      "start": 346.094,
+      "duration": 5.0,
+      "text": "runs locally on my M2 Max MacBook Pro."
+    },
+    {
+      "start": 348.994,
+      "duration": 4.3,
+      "text": "So in the app, you can upload a photo or"
+    },
+    {
+      "start": 351.094,
+      "duration": 4.4,
+      "text": "point the webcam at something and the"
+    },
+    {
+      "start": 353.294,
+      "duration": 4.1,
+      "text": "app draws everything the model returns"
+    },
+    {
+      "start": 355.494,
+      "duration": 4.2,
+      "text": "right on top of the image along with"
+    },
+    {
+      "start": 357.394,
+      "duration": 4.2,
+      "text": "information on how long each inference"
+    },
+    {
+      "start": 359.694,
+      "duration": 4.4,
+      "text": "takes. So let's start with the live"
+    },
+    {
+      "start": 361.594,
+      "duration": 7.801,
+      "text": "webcam. The page sends the model frames"
+    },
+    {
+      "start": 364.094,
+      "duration": 7.801,
+      "text": "at 640 by 360 and on my M2 Max Pro, each"
+    },
+    {
+      "start": 369.395,
+      "duration": 5.2,
+      "text": "frame takes somewhere between 120 and"
+    },
+    {
+      "start": 371.895,
+      "duration": 5.0,
+      "text": "210 milliseconds, which works out to be"
+    },
+    {
+      "start": 374.595,
+      "duration": 4.9,
+      "text": "roughly six or seven frames per second,"
+    },
+    {
+      "start": 376.895,
+      "duration": 4.8,
+      "text": "so it generally feels live. And some of"
+    },
+    {
+      "start": 379.495,
+      "duration": 4.3,
+      "text": "the results are pretty good. It finds me"
+    },
+    {
+      "start": 381.695,
+      "duration": 5.5,
+      "text": "in the frame almost every time with a"
+    },
+    {
+      "start": 383.795,
+      "duration": 5.9,
+      "text": "confidence of around 0.6 to 0.8. It"
+    },
+    {
+      "start": 387.195,
+      "duration": 4.6,
+      "text": "picks up my hand and when I hold things"
+    },
+    {
+      "start": 389.695,
+      "duration": 4.2,
+      "text": "up to the camera, it gets a lot of them"
+    },
+    {
+      "start": 391.795,
+      "duration": 4.2,
+      "text": "right. It recognized my camera and it"
+    },
+    {
+      "start": 393.895,
+      "duration": 3.6,
+      "text": "also understood what was going on"
+    },
+    {
+      "start": 395.995,
+      "duration": 3.9,
+      "text": "because the relations say that the"
+    },
+    {
+      "start": 397.495,
+      "duration": 4.5,
+      "text": "person is holding it. The OCR had some"
+    },
+    {
+      "start": 399.895,
+      "duration": 4.4,
+      "text": "nice moments too because when I held up"
+    },
+    {
+      "start": 401.995,
+      "duration": 4.2,
+      "text": "a notebook, it recognized for all your"
+    },
+    {
+      "start": 404.295,
+      "duration": 4.2,
+      "text": "good thoughts correctly and it pulled"
+    },
+    {
+      "start": 406.195,
+      "duration": 4.1,
+      "text": "words like essential and reading off a"
+    },
+    {
+      "start": 408.495,
+      "duration": 3.6,
+      "text": "cover of a book. But there are also a"
+    },
+    {
+      "start": 410.295,
+      "duration": 3.8,
+      "text": "lot of things it gets wrong. The"
+    },
+    {
+      "start": 412.095,
+      "duration": 5.0,
+      "text": "acoustic foam panels behind me got"
+    },
+    {
+      "start": 414.095,
+      "duration": 6.2,
+      "text": "called a staircase, a window, a curtain,"
+    },
+    {
+      "start": 417.095,
+      "duration": 5.4,
+      "text": "blinds, a shelf, a bookshelf, and even a"
+    },
+    {
+      "start": 420.295,
+      "duration": 4.5,
+      "text": "wooden door. And the label kept changing"
+    },
+    {
+      "start": 422.495,
+      "duration": 4.5,
+      "text": "from one frame to the next. My mug was"
+    },
+    {
+      "start": 424.795,
+      "duration": 4.5,
+      "text": "also labeled as a box and in another"
+    },
+    {
+      "start": 426.995,
+      "duration": 4.6,
+      "text": "frame, the model described it as a candy"
+    },
+    {
+      "start": 429.295,
+      "duration": 4.9,
+      "text": "cane. My computer mouse turned into a"
+    },
+    {
+      "start": 431.595,
+      "duration": 4.6,
+      "text": "green apple and at one point, it decided"
+    },
+    {
+      "start": 434.195,
+      "duration": 4.1,
+      "text": "I was holding a phone even though there"
+    },
+    {
+      "start": 436.195,
+      "duration": 4.5,
+      "text": "was no phone anywhere in the shot. The"
+    },
+    {
+      "start": 438.295,
+      "duration": 4.8,
+      "text": "Better Stack logo on my t-shirt also"
+    },
+    {
+      "start": 440.695,
+      "duration": 4.5,
+      "text": "came out wrong depending on the frame"
+    },
+    {
+      "start": 443.095,
+      "duration": 5.6,
+      "text": "and the OCR list is full of single"
+    },
+    {
+      "start": 445.195,
+      "duration": 5.3,
+      "text": "letter junk like W and Zero and it also"
+    },
+    {
+      "start": 448.695,
+      "duration": 3.6,
+      "text": "seems to make things up because in a"
+    },
+    {
+      "start": 450.495,
+      "duration": 4.3,
+      "text": "couple of frames, it labeled a piece of"
+    },
+    {
+      "start": 452.295,
+      "duration": 4.3,
+      "text": "text as John Smith and I don't think"
+    },
+    {
+      "start": 454.795,
+      "duration": 3.8,
+      "text": "that's written anywhere in my room. And"
+    },
+    {
+      "start": 456.595,
+      "duration": 4.7,
+      "text": "the masks are pretty rough too because"
+    },
+    {
+      "start": 458.595,
+      "duration": 4.7,
+      "text": "the wall masks leak all over my face and"
+    },
+    {
+      "start": 461.295,
+      "duration": 3.8,
+      "text": "the masks of the foam panels look like"
+    },
+    {
+      "start": 463.295,
+      "duration": 3.7,
+      "text": "splashes of paint instead of clean"
+    },
+    {
+      "start": 465.095,
+      "duration": 4.0,
+      "text": "outlines. And then I tried the form"
+    },
+    {
+      "start": 466.995,
+      "duration": 4.3,
+      "text": "feature on a few photos and this is"
+    },
+    {
+      "start": 469.095,
+      "duration": 4.6,
+      "text": "where it struggled the most. I used the"
+    },
+    {
+      "start": 471.295,
+      "duration": 4.8,
+      "text": "desk check form on three photos, an"
+    },
+    {
+      "start": 473.695,
+      "duration": 4.8,
+      "text": "empty desk, a tidy desk with a closed"
+    },
+    {
+      "start": 476.095,
+      "duration": 4.7,
+      "text": "laptop and a mug, and a really messy"
+    },
+    {
+      "start": 478.495,
+      "duration": 4.8,
+      "text": "desk with two or three mugs on it. And"
+    },
+    {
+      "start": 480.795,
+      "duration": 5.1,
+      "text": "on all three photos, Mirage picked a"
+    },
+    {
+      "start": 483.295,
+      "duration": 5.402,
+      "text": "blank answer for how messy the desk was"
+    },
+    {
+      "start": 485.895,
+      "duration": 4.502,
+      "text": "with around 85 to 90% instead of"
+    },
+    {
+      "start": 488.697,
+      "duration": 3.9,
+      "text": "choosing one of the options I supplied"
+    },
+    {
+      "start": 490.397,
+      "duration": 4.6,
+      "text": "it with. It counted zero mugs every"
+    },
+    {
+      "start": 492.597,
+      "duration": 4.6,
+      "text": "single time and it said the laptop was"
+    },
+    {
+      "start": 494.997,
+      "duration": 4.2,
+      "text": "open in all three of the photos,"
+    },
+    {
+      "start": 497.197,
+      "duration": 4.3,
+      "text": "including the photo where there was no"
+    },
+    {
+      "start": 499.197,
+      "duration": 4.4,
+      "text": "laptop at all. I also tried a fridge"
+    },
+    {
+      "start": 501.497,
+      "duration": 4.1,
+      "text": "form on a photo of a fully stocked"
+    },
+    {
+      "start": 503.597,
+      "duration": 4.2,
+      "text": "fridge and it said that there were zero"
+    },
+    {
+      "start": 505.597,
+      "duration": 4.1,
+      "text": "drinks even though the top shelf is"
+    },
+    {
+      "start": 507.797,
+      "duration": 4.1,
+      "text": "clearly full of bottles. Each of these"
+    },
+    {
+      "start": 509.697,
+      "duration": 4.4,
+      "text": "photos only took about 80 to 90"
+    },
+    {
+      "start": 511.897,
+      "duration": 4.6,
+      "text": "milliseconds, but the answers barely"
+    },
+    {
+      "start": 514.097,
+      "duration": 4.5,
+      "text": "changed from one photo to the next, so I"
+    },
+    {
+      "start": 516.497,
+      "duration": 3.8,
+      "text": "wouldn't trust the form feature for real"
+    },
+    {
+      "start": 518.597,
+      "duration": 4.1,
+      "text": "decisions yet. But to be fair, it's"
+    },
+    {
+      "start": 520.297,
+      "duration": 4.5,
+      "text": "possible that the forms aren't phrased"
+    },
+    {
+      "start": 522.697,
+      "duration": 4.6,
+      "text": "the way the model expects, but this was"
+    },
+    {
+      "start": 524.797,
+      "duration": 5.1,
+      "text": "surely the weakest part of my test. So"
+    },
+    {
+      "start": 527.297,
+      "duration": 4.7,
+      "text": "overall, Mirage is genuinely fast and"
+    },
+    {
+      "start": 529.897,
+      "duration": 4.2,
+      "text": "it's really good at big obvious things"
+    },
+    {
+      "start": 531.997,
+      "duration": 5.0,
+      "text": "in a scene like people, hands, and"
+    },
+    {
+      "start": 534.097,
+      "duration": 5.2,
+      "text": "objects you hold right up to the camera,"
+    },
+    {
+      "start": 536.997,
+      "duration": 4.5,
+      "text": "but it's not very precise yet because it"
+    },
+    {
+      "start": 539.297,
+      "duration": 4.8,
+      "text": "confuses objects it doesn't know. The"
+    },
+    {
+      "start": 541.497,
+      "duration": 4.9,
+      "text": "labels flicker from frame to frame. The"
+    },
+    {
+      "start": 544.097,
+      "duration": 4.7,
+      "text": "OCR is a hit and miss and the forms"
+    },
+    {
+      "start": 546.397,
+      "duration": 4.4,
+      "text": "didn't give me any answers I could rely"
+    },
+    {
+      "start": 548.797,
+      "duration": 4.5,
+      "text": "on. So I would say overall, I'm a bit"
+    },
+    {
+      "start": 550.797,
+      "duration": 4.6,
+      "text": "disappointed with these test results. So"
+    },
+    {
+      "start": 553.297,
+      "duration": 4.1,
+      "text": "Cactus hasn't published any standard"
+    },
+    {
+      "start": 555.397,
+      "duration": 5.0,
+      "text": "benchmark scores for detection,"
+    },
+    {
+      "start": 557.397,
+      "duration": 5.1,
+      "text": "segmentation, or OCR yet, so right now"
+    },
+    {
+      "start": 560.397,
+      "duration": 4.1,
+      "text": "the only way to judge it is to try it on"
+    },
+    {
+      "start": 562.497,
+      "duration": 4.4,
+      "text": "your own images like we just did. In"
+    },
+    {
+      "start": 564.497,
+      "duration": 4.7,
+      "text": "their own experiment, a small text model"
+    },
+    {
+      "start": 566.897,
+      "duration": 5.0,
+      "text": "answered questions about images just as"
+    },
+    {
+      "start": 569.197,
+      "duration": 4.5,
+      "text": "well without Mirage's reasoning trace as"
+    },
+    {
+      "start": 571.897,
+      "duration": 3.8,
+      "text": "with it. And they also point out that"
+    },
+    {
+      "start": 573.697,
+      "duration": 4.7,
+      "text": "the trace can contain details that the"
+    },
+    {
+      "start": 575.697,
+      "duration": 5.5,
+      "text": "model hallucinated. And the OCR also"
+    },
+    {
+      "start": 578.397,
+      "duration": 5.4,
+      "text": "only covers Latin script text, so it"
+    },
+    {
+      "start": 581.197,
+      "duration": 4.6,
+      "text": "won't help you with Japanese or Arabic"
+    },
+    {
+      "start": 583.797,
+      "duration": 5.0,
+      "text": "signs. But nonetheless, getting scene"
+    },
+    {
+      "start": 585.797,
+      "duration": 6.2,
+      "text": "descriptions, boxes, masks, text, and"
+    },
+    {
+      "start": 588.797,
+      "duration": 5.4,
+      "text": "structured answers all out of 122"
+    },
+    {
+      "start": 591.997,
+      "duration": 4.5,
+      "text": "megabyte model that runs comfortably on"
+    },
+    {
+      "start": 594.197,
+      "duration": 4.5,
+      "text": "a laptop is pretty impressive. And I"
+    },
+    {
+      "start": 596.497,
+      "duration": 4.2,
+      "text": "think it also opens up a lot of cool"
+    },
+    {
+      "start": 598.697,
+      "duration": 5.4,
+      "text": "possibilities to make projects that"
+    },
+    {
+      "start": 600.697,
+      "duration": 5.1,
+      "text": "historically needed a GPU or a paid API"
+    },
+    {
+      "start": 604.097,
+      "duration": 3.6,
+      "text": "to have these features. So there you"
+    },
+    {
+      "start": 605.797,
+      "duration": 3.5,
+      "text": "have it, folks. That is Mirage in a"
+    },
+    {
+      "start": 607.697,
+      "duration": 4.301,
+      "text": "nutshell. So I'm curious, what kind of"
+    },
+    {
+      "start": 609.297,
+      "duration": 4.201,
+      "text": "projects would you use Mirage for? And"
+    },
+    {
+      "start": 611.998,
+      "duration": 3.6,
+      "text": "where do you think this kind of model"
+    },
+    {
+      "start": 613.498,
+      "duration": 4.1,
+      "text": "might be most useful? Let us know in the"
+    },
+    {
+      "start": 615.598,
+      "duration": 3.5,
+      "text": "comment section down below. And folks,"
+    },
+    {
+      "start": 617.598,
+      "duration": 3.2,
+      "text": "if you like these types of technical"
+    },
+    {
+      "start": 619.098,
+      "duration": 3.4,
+      "text": "breakdowns, please let me know by"
+    },
+    {
+      "start": 620.798,
+      "duration": 3.6,
+      "text": "smashing that like button underneath the"
+    },
+    {
+      "start": 622.498,
+      "duration": 3.9,
+      "text": "video. And also, don't forget to"
+    },
+    {
+      "start": 624.398,
+      "duration": 3.8,
+      "text": "subscribe to our channel. This has been"
+    },
+    {
+      "start": 626.398,
+      "duration": 4.374,
+      "text": "Andreas from Better Stack, and I will"
+    },
+    {
+      "start": 628.198,
+      "duration": 4.594,
+      "text": "see you in the next videos."
+    },
+    {
+      "start": 630.772,
+      "duration": 2.02,
+      "text": ">> [music]"
+    },
+    {
+      "start": 635.357,
+      "duration": 2.02,
+      "text": "[music]"
+    }
+  ]
+}
