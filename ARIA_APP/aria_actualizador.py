@@ -147,19 +147,103 @@ def actualizar(base=_DIR, get=_get, raw=REPO_RAW, estado_ruta=ESTADO, forzar=Fal
     return res
 
 
-def resumen(r):
+def revisar(base=_DIR, get=_get, raw=REPO_RAW, estado_ruta=ESTADO):
+    """Dry-run: compara el manifiesto con la PC SIN escribir nada.
+    Devuelve el mismo dict que actualizar() (instalados/actualizados/conflictos/errores/reiniciar)."""
+    e = leer_estado(estado_ruta)
+    res = {
+        "instalados": [],
+        "actualizados": [],
+        "conflictos": [],
+        "errores": [],
+        "reiniciar": False,
+    }
+    try:
+        man = json.loads(get(raw + "manifest.json").decode("utf-8"))
+    except Exception as exc:
+        res["errores"].append("sin manifiesto (%s)" % exc)
+        return res
+    for rel, info in sorted((man.get("archivos") or {}).items()):
+        destino = ruta_segura(base, rel)
+        if not destino:
+            res["errores"].append("ruta rechazada: %s" % rel)
+            continue
+        d = decidir(
+            sha_archivo(destino),
+            info.get("sha256"),
+            e["instalados"].get(rel),
+            info.get("previos") or (),
+        )
+        if d == "instalar":
+            res["instalados"].append(rel)
+        elif d == "actualizar":
+            res["actualizados"].append(rel)
+        elif d == "conflicto":
+            res["conflictos"].append(rel)
+        if d in ("instalar", "actualizar") and rel.endswith(".py"):
+            res["reiniciar"] = True
+    return res
+
+
+def estado_texto(e=None, ahora=None):
+    """Texto de estado desde el estado guardado (sin red). PURO si se pasa e y ahora."""
+    if e is None:
+        e = leer_estado()
+    if ahora is None:
+        ahora = int(time.time())
+    ult = e.get("ultima") or 0
+    if ult:
+        dif = max(0, ahora - ult)
+        if dif < 3600:
+            hace = "hace %d min" % max(1, dif // 60)
+        elif dif < 86400:
+            hace = "hace %.1f h" % (dif / 3600)
+        else:
+            hace = "hace %.1f días" % (dif / 86400)
+        p = "Última revisión de actualizaciones %s." % hace
+    else:
+        p = "Aún no revisé actualizaciones en esta PC."
+    conf = e.get("conflictos") or []
+    if conf:
+        p += " Hay %d archivo(s) cambiado(s) en la PC que no piso: %s." % (
+            len(conf),
+            ", ".join(conf[:4]),
+        )
+    log = e.get("log") or []
+    if log:
+        u = log[-1]
+        p += " Último movimiento: %d instalado(s), %d actualizado(s)." % (
+            len(u.get("i") or []),
+            len(u.get("a") or []),
+        )
+    return p + " Di «actualízate» para buscar novedades."
+
+
+def resumen(r, dry=False):
     """Texto para el chat. PURO."""
     p = []
     if r["instalados"]:
-        p.append(
-            "instalé %d nuevo(s): %s"
-            % (len(r["instalados"]), ", ".join(r["instalados"][:6]))
-        )
+        if dry:
+            p.append(
+                "hay %d nuevo(s) por instalar: %s"
+                % (len(r["instalados"]), ", ".join(r["instalados"][:6]))
+            )
+        else:
+            p.append(
+                "instalé %d nuevo(s): %s"
+                % (len(r["instalados"]), ", ".join(r["instalados"][:6]))
+            )
     if r["actualizados"]:
-        p.append(
-            "actualicé %d: %s"
-            % (len(r["actualizados"]), ", ".join(r["actualizados"][:6]))
-        )
+        if dry:
+            p.append(
+                "hay %d por actualizar: %s"
+                % (len(r["actualizados"]), ", ".join(r["actualizados"][:6]))
+            )
+        else:
+            p.append(
+                "actualicé %d: %s"
+                % (len(r["actualizados"]), ", ".join(r["actualizados"][:6]))
+            )
     if r["conflictos"]:
         p.append(
             "no toqué %d que se cambiaron en la PC: %s"
@@ -170,7 +254,7 @@ def resumen(r):
     if not p:
         return "Estoy al día."
     return (
-        "Me actualicé: "
+        ("Hay novedades: " if dry else "Me actualicé: ")
         + "; ".join(p)
         + "."
         + (

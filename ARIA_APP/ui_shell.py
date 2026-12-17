@@ -3120,6 +3120,81 @@ if _QT:
                 return True
             return False
 
+        def _cmd_video_extract(self, t):
+            """«extraer video <url>» / «transcripción <url>» / «extraer web <url>» / «video plataformas»."""
+            n = t.strip().lower()
+            mUrl = _re.match(r"^(?:extraer\s+video|video\s+info|info\s+video)\s+(.+)$", n)
+            mTrans = _re.match(r"^(?:transcripci[oó]n|transcripcion)\s+(.+)$", n)
+            mWeb = _re.match(r"^(?:extraer\s+web|web\s+info)\s+(.+)$", n)
+            mPlat = _re.match(r"^(?:video\s+plataformas|plataformas\s+video)$", n)
+            if not (mUrl or mTrans or mWeb or mPlat):
+                return False
+            self.entrada.clear()
+            self._linea(t, "user")
+            from backend.skills.media_extractor.skill import run as _ve_run
+
+            if mPlat:
+                r = _ve_run({"action": "list_platforms"})
+                if r.get("status") == "ok":
+                    plats = r.get("platforms", [])
+                    self._linea(
+                        "📺 %d plataformas soportadas (yt-dlp). Ejemplos: %s"
+                        % (r.get("count", 0), ", ".join(plats[:12])),
+                        "aria",
+                    )
+                else:
+                    self._linea("No se pudieron listar plataformas: %s" % r.get("error", ""), "aria")
+                return True
+
+            url = (mUrl or mTrans or mWeb).group(1).strip()
+            if not url:
+                self._linea("URL requerida.", "aria")
+                return True
+
+            if mTrans:
+                self._linea("⏳ Extrayendo transcripción de %s…" % url, "sys")
+                r = _ve_run({"action": "extract_transcript", "url": url})
+            elif mWeb:
+                self._linea("⏳ Extrayendo contenido web de %s…" % url, "sys")
+                r = _ve_run({"action": "extract_web", "url": url})
+            else:
+                self._linea("⏳ Extrayendo metadatos de video de %s…" % url, "sys")
+                r = _ve_run({"action": "extract_video", "url": url})
+
+            if r.get("status") == "error":
+                self._linea("❌ Error: %s" % r.get("error", ""), "aria")
+                return True
+
+            if mTrans:
+                txt = r.get("transcript", "")[:1500]
+                self._linea(
+                    "📝 Transcripción (%d chars): %s…" % (r.get("transcript_length", 0), txt),
+                    "aria",
+                )
+            elif mWeb:
+                title = r.get("title") or ""
+                desc = (r.get("description") or "")[:300]
+                self._linea(
+                    "🌐 %s\n%s" % (title, desc),
+                    "aria",
+                )
+            else:
+                title = r.get("title") or ""
+                uploader = r.get("uploader") or ""
+                duration = r.get("duration_str") or ""
+                views = r.get("view_count")
+                views_str = ("%s vistas" % views) if views else ""
+                platform = r.get("extractor") or ""
+                self._linea(
+                    "🎬 %s\n👤 %s | ⏱ %s | 📊 %s | 📺 %s"
+                    % (title, uploader, duration, views_str, platform),
+                    "aria",
+                )
+                thumb = r.get("thumbnail")
+                if thumb:
+                    self._linea("🖼 %s" % thumb, "aria")
+            return True
+
         def _cmd_darkfactory(self, t):
             """«dark factory» / «df estado» / «df on» / «df off» / «df trabajos»."""
             n = t.strip().lower()
@@ -3483,7 +3558,7 @@ if _QT:
             for nombre in (
                 "ayuda", "escritorio", "habilidades", "voz_extra", "wiki", "taller",
                 "claude", "fondo", "rollercoin", "sesiones", "video", "correo", "orden",
-                "traspaso", "musa", "vista", "darkfactory", "navegador", "permisos",
+                "traspaso",                 "musa", "vista", "darkfactory", "navegador", "permisos", "video_extract",
             ):
                 fn = getattr(self, "_cmd_" + nombre, None)
                 if fn is not None and fn(t):
