@@ -7,7 +7,24 @@ boveda (vault) para auto-rellenar credenciales. Todo en proceso, salida.
 import os
 import json
 
-PROFILE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "aria_browser_profile_pw")
+_DIR = os.path.dirname(os.path.abspath(__file__))
+_PERFIL_PRIMARIO = os.path.join(_DIR, "data", "aria_browser_profile_pw")
+_PERFIL_ALTERNO = os.path.join(_DIR, "data", "aria_browser_profile_pw_alt")
+
+
+def _perfil_accesible(perfil: str) -> bool:
+    try:
+        os.makedirs(perfil, exist_ok=True)
+        probe = os.path.join(perfil, ".write_test")
+        with open(probe, "w") as f:
+            f.write("ok")
+        os.remove(probe)
+        return True
+    except Exception:
+        return False
+
+
+PROFILE_DIR = _PERFIL_PRIMARIO if _perfil_accesible(_PERFIL_PRIMARIO) else _PERFIL_ALTERNO
 os.makedirs(PROFILE_DIR, exist_ok=True)
 
 
